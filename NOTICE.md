@@ -1,0 +1,59 @@
+# Third-party notices
+
+Life-board is licensed under the **GNU Affero General Public License v3.0**
+(see `LICENSE`). Decision recorded 2026-12-22 by lee: Life-board is public
+("우리도 오픈할 것이다"), openGym code may be copied, and the AGPL
+obligations are accepted, so Life-board's license is aligned to AGPL-3.0.
+
+## openGym (AGPL-3.0)
+
+Parts of the strength system follow — and the body geometry file is copied
+from — **openGym** by Duarte Santos, licensed under the GNU AGPL v3.0:
+https://github.com/DuarteSantos8/openGym (geometry verified at commit
+`1160bc0`, `frontend/src/lib/body-paths.js` blob
+`7c9853a06560a2b03ff01f1fdeafcdd54b8c3046`).
+
+Copied verbatim: `vendor/opengym/body-paths.js` (also embedded in
+`index.html` so the single-file build works). No server/API connection;
+workout data never leaves the browser.
+
+## Body diagram geometry (MuscleMap, MIT)
+
+The muscle outlines in `vendor/opengym/body-paths.js` are derived from
+**MuscleMap** by Melih Colpan, used under the MIT License. MuscleMap ships
+its path data as Swift source rather than `.svg` files; openGym converted
+the paths to a JSON module and dropped its sub-group shapes. Life-board
+maps the original parts onto its nine muscle groups and colors them with
+its own palette; the artwork itself is unchanged.
+
+```
+MIT License
+
+Copyright (c) 2026 Melih Colpan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Exercise media (Gym visual) — NOT included
+
+openGym's exercise stills and animations are licensed by Gym visual
+(© Aliaksandr Makatserchyk, gymvisual.com) for use within openGym only.
+That license is separate from the AGPL and does not permit reuse in
+independent apps, so **no Gym visual photo or animation is included in
+Life-board**. Exercise visuals here are the muscle map and text chips only.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — original MuscleMap paths, AGPL-3.0
+- feat: muscle map now renders the original body geometry copied from openGym `frontend/src/lib/body-paths.js` (MuscleMap by Melih Colpan, MIT; male/female × front/back with a figure toggle persisted as `bodyFigure`), mapped to Life-board's nine muscle groups in Life-board colors; own simplified SVG removed
+- license: lee decision — openGym code may be copied, AGPL obligations accepted, Life-board relicensed to AGPL-3.0 (`LICENSE` added, `NOTICE.md` with openGym/MuscleMap notices); Gym visual exercise photos/animations remain excluded (separate license)
+- docs: SPEC §3.7/§3.8, PRODUCT §10, README synced with the license decision
+
 ## 2026-12-22 — uniform PC grid, detailed muscle map, spec sync
 - fix: PC columns are uniform (2-col 1:1 seams aligned, 3-col equal, form/stat/report 4-col, setup 5-col, equal collage tiles); card content flex-distributes so no dead space at card bottoms; sidebar cards pinned to bottom
 - fix: glass layer no longer washes out Schedule/Calories/Mobility color cards

@@ -56,5 +56,5 @@ lee가 지적하기 전에 스스로 폐기한다: 색만 바꾼 재설계, 타�
 ## 10. openGym 연결 원칙 (2026-12-22 lee 확정)
 - 연결은 서버/API 연동이 아니라 기능 구성 레퍼런스다. 데이터는 Life-board localStorage 안에서만 흐른다.
 - 디자인 일관성은 레이아웃·색만 Life-board를 따르고, 기능과 운동 에셋 수준은 openGym 수준을 유지한다.
-- 라이선스: openGym 코드 AGPL v3.0이라 복사하지 않고 자체 구현. 운동 사진/애니메이션은 Gym visual 전용이라 재사용 금지. 근육 도형 원본(MuscleMap MIT)은 출처 표기 시 사용 가능하나 실행 위험 검사 승인 전에는 자체 세분화 SVG를 쓴다. 상세는 SPEC.md §3.8.
+- 라이선스(2026-12-22 lee 확정): openGym 코드 복사를 허용하고 AGPL 의무를 수용해 Life-board도 AGPL-3.0으로 공개한다(`LICENSE`/`NOTICE.md`). 근육 도형 원본(MuscleMap MIT)은 고지와 함께 원본 패스를 쓴다. 운동 사진/애니메이션은 Gym visual 전용이라 AGPL과 별개로 가져오지 않는다. 상세는 SPEC.md §3.8.
 - 기능 명세는 구현 변경 때마다 SPEC.md/PRODUCT.md/CHANGELOG.md를 같은 커밋에서 최신화한다(lee 지시).

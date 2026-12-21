@@ -47,10 +47,13 @@ superset groups, rest timer), a 7/28-day muscle heatmap, PRs with estimated
 1RM, and a 12-week activity heatmap — same cream planner design language.
 Finished sessions also appear in the Workout log and weekly report.
 
-## openGym integration
-Strength studio follows openGym's feature structure (routines, guided sets,
-supersets, warm-ups, muscle map modes, PRs, activity heatmap) in Life-board's
-layout/colors. No server/API connection and no copied code: openGym code is
-AGPL-3.0, its exercise photos/animations are Gym visual-licensed for openGym
-only, and the muscle diagram is an own detailed SVG (original MuscleMap paths
-are MIT; see SPEC.md §3.8 for the full integration/license/data-flow note).
+## openGym integration & license
+Life-board is **AGPL-3.0** (see `LICENSE`, `NOTICE.md`). Strength studio
+follows openGym's feature structure (routines, guided sets, supersets,
+warm-ups, muscle map modes, PRs, activity heatmap) in Life-board's
+layout/colors, and the muscle map uses the original body geometry copied
+from openGym (`vendor/opengym/body-paths.js`, derived from MuscleMap by
+Melih Colpan under MIT — male/female × front/back, mapped to nine muscle
+groups). No server/API connection; data stays in the browser. openGym's
+exercise photos/animations are Gym visual-licensed for openGym only and are
+**not** included. See SPEC.md §3.8 for the full integration/license note.

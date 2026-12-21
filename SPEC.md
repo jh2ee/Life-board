@@ -195,8 +195,8 @@
 - Phase 5 Effects: 레퍼런스 릴스(code.xr Dashboard V22)의 글래스모피즘·파란 글로우·광택 pill 내비 느낌을 자체 CSS/JS로 구현. 카드 포인터 스포트라이트, 샤인 스윕, 활성 내비 블루 글로우, 모바일 내비 블러. reduced-motion 존중, hover는 fine pointer만, 모바일은 그림자 축소·플로팅 애니메이션 끔.
 
 
-### 3.7 Strength studio (openGym-inspired, own implementation)
-- 레퍼런스 릴스의 openGym 기능군(루틴·가이드 운동·세트/슈퍼세트/워밍업·근육 히트맵·PR·활동 히트맵)을 Life-board 디자인 언어(크림 카드·브라운/핑크/그린 토큰·Fraunces 제목)로 번역해 Health 화면 상단에 구현한다. 외부 툴의 코드·자산·문장은 가져오지 않는다.
+### 3.7 Strength studio (openGym 기능군 + 원본 근육 패스)
+- 레퍼런스 릴스의 openGym 기능군(루틴·가이드 운동·세트/슈퍼세트/워밍업·근육 히트맵·PR·활동 히트맵)을 Life-board 디자인 언어(크림 카드·브라운/핑크/그린 토큰·Fraunces 제목)로 구현한다. 디자인 일관성은 레이아웃·색만 해당하고 기능·운동 에셋은 openGym 원본 수준을 유지한다(lee 확정).
 - 루틴: 기본 루틴 3종(Pull + chest / Lower strength / Push + arms), 시작·삭제(실행취소), 빈 세션에서 만든 구성을 새 루틴으로 저장.
 - 가이드 운동: 종목 추가(직접 입력·빠른 추가 칩), 근육 부위, 슈퍼세트 그룹(A/B/C, 같은 문자끼리 묶음 표시), 워밍업/본세트 추가·삭제, kg·reps 인라인 수정, 세트 완료 체크 시 90초 휴식 타이머 자동 시작(60/90/180초 수동 선택 가능), 세션 취소·완료 저장.
 - 볼륨/PR: 본세트 완료분만 볼륨(kg×reps)과 PR에 반영하고 워밍업은 제외한다. PR은 종목별 최대 kg×reps, 추정 1RM(Epley), 날짜를 표시하며 완료 시 새 PR을 토스트로 알린다.
@@ -207,17 +207,15 @@
 ### 3.8 openGym 연결 방식 (2026-12-22 lee 지시로 명시)
 연결 방식: openGym 서버/계정/API와 연결하지 않는다. Life-board는 단일 HTML + localStorage 앱으로 독립 동작하고, openGym은 기능 구성의 레퍼런스로만 사용했다. 데이터 흐름은 Life-board 내부에서만 돈다: 루틴 시작 → 가이드 세션(activeStrength) → 세트 완료 체크 → 완료 시 strengthSessions 저장 + Workout 로그/주간 리포트/전역 검색/동기화 패킷에 반영. 외부로 나가는 데이터는 없다.
 
-가져온 것(기능 구성):
-- 루틴(기본 3종·저장·삭제), 가이드 운동(종목 추가·빠른 추가, 슈퍼세트 그룹, 워밍업/본세트, kg·reps 인라인 수정, 세트 완료 시 휴식 타이머)
-- 근육 맵 3모드: Volume(기간 볼륨), Recovering(최근 2일 훈련 부위), Untrained(기간 내 미훈련 부위 명시) + 7/28일 기간 전환
-- PR(종목별 최대·추정 1RM·새 PR 알림), 12주 활동 히트맵, 워밍업 볼륨/PR 제외
-- 디자인 일관성의 범위(lee 확정): 레이아웃·색만 Life-board 디자인(크림 카드·브라운/핑크/그린 토큰·Fraunces 제목)을 따르고, 기능 자체와 운동 에셋 수준은 openGym 수준을 유지한다.
+가져온 것:
+- 기능 구성: 루틴(기본 3종·저장·삭제), 가이드 운동(종목 추가·빠른 추가, 슈퍼세트 그룹, 워밍업/본세트, kg·reps 인라인 수정, 세트 완료 시 휴식 타이머), 근육 맵 3모드(Volume/Recovering/Untrained + 7/28일), PR(종목별 최대·추정 1RM·새 PR 알림), 12주 활동 히트맵, 워밍업 볼륨/PR 제외
+- 원본 소스/에셋(2026-12-22 lee 승인): openGym `frontend/src/lib/body-paths.js` 원본을 `vendor/opengym/body-paths.js`에 그대로 복사하고 단일 파일 빌드를 위해 `index.html`에도 임베드했다. 남성/여성 × 전면/후면 4뷰 원본 패스를 Life-board 9개 근육 그룹(Chest/Back/Shoulders/Arms/Core/Quads/Glutes/Hamstrings/Calves)에 매핑해 색만 Life-board 팔레트로 칠한다. 머리·손·발 등 비근육 부위는 실루엣으로만 그린다. 남/여 토글 선택은 `bodyFigure`로 localStorage에 저장한다.
+- 디자인 일관성의 범위(lee 확정): 레이아웃·색만 Life-board 디자인(크림 카드·브라운/핑크/그린 토큰·Fraunces 제목)을 따르고, 기능 자체와 운동 에셋은 openGym 원본을 유지한다.
 
-안 가져온 것 / 라이선스:
-- openGym 자체 코드: GNU AGPL v3.0. 복사해 넣으면 Life-board 전체에 AGPL 의무(네트워크 서비스 시 소스 제공 등)가 생기므로 코드는 복사하지 않고 자체 구현했다. 저장소: https://github.com/DuarteSantos8/openGym (확인 커밋 1160bc0)
-- 운동 사진·애니메이션: Gym visual(© Aliaksandr Makatserchyk) 라이선스로 openGym 전용이며 독립 앱/웹사이트 재사용이 금지돼 있다(NOTICE.md). 가져오지 않았고, 필요하면 gymvisual.com에서 별도 라이선스를 받아야 한다. 현재 종목 시각 요소는 빠른 추가 칩과 근육 맵으로 대체한다.
-- 근육 도형: openGym의 body-paths.js는 MuscleMap(Melih Colpan) MIT 라이선스 파생이라 출처 표기 시 원본 패스 사용이 허용된다. 다만 이번 작업에서는 외부 소스 파일이 실행 위험 검사를 통과하지 못해 원본 패스를 복사하지 않았고, 해부학적으로 세분화한 자체 SVG(전면: 승모·삼각·대흉·이두·전완·복직근 6칸·복사근·대퇴사두 3분할·전경골/가자미; 후면: 승모·후면삼각·광배·척추기립·삼두·전완·둔근·햄스트링 2분할·비복근 2두)를 사용한다. lee가 실행 위험 검사를 승인하면 MIT 고지와 함께 원본 패스로 교체할 수 있다.
-- 운동 메타데이터/설명 텍스트(ExerciseDB 유래분 MIT, 그 외 AGPL)도 복사하지 않았다. 종목 라이브러리는 자체 목록이다.
+라이선스 결정 (2026-12-22 lee 확정):
+- lee 지시: "openGym 코드 복사해 써도 된다. 우리도 오픈할 것이다." AGPL 의무를 수용하고 Life-board 라이선스를 **GNU AGPL v3.0**으로 맞춘다. 저장소 루트 `LICENSE`에 AGPL 전문, `NOTICE.md`에 openGym/MuscleMap 고지를 둔다. 저장소: https://github.com/DuarteSantos8/openGym (확인 커밋 1160bc0, body-paths blob 7c9853a)
+- 근육 도형 원본은 MuscleMap(Melih Colpan) MIT 파생이라 MIT 고지를 `NOTICE.md`에 전문 포함했다.
+- 운동 사진·애니메이션: Gym visual(© Aliaksandr Makatserchyk) 전용 라이선스는 AGPL과 별개로 독립 앱 재사용이 금지돼 있어 **가져오지 않는다**(lee 지시). 종목 시각 요소는 근육 맵과 빠른 추가 칩으로 대체한다.
 
 ### 3.9 PC 그리드 균일화 (2026-12-22)
 - 문제: grid-top 1.55:1과 grid-mid 1:1의 이음선 불일치, Strength 1:1.25, auto-fit 마지막 행 확장, 행 높이 차이로 생긴 카드 하단 빈 공간, 유리 효과 레이어가 Schedule/Calories/Mobility 컬러 카드 배경을 덮어 흰 글자가 씻기던 문제.
