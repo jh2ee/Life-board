@@ -12,7 +12,7 @@ python3 -m http.server 8787
 ```
 Phone: same network via PC IP, or HTTPS static hosting + Add to Home Screen.
 
-Views: Today / Plan / Health / Growth / Pose check. Records in localStorage
+Views: Today / Plan / Health / Growth / Pose check. Starts empty (no dummy data; starter routines/habits are opt-in) with one-line Quick add and a draggable weekly time-grid planner with .ics export/import and Google Calendar add links. Records in localStorage
 (`lee.health.cream.v1`). Pose video processed on-device via MediaPipe
 (tasks-vision CDN + model download on first use). Collage/vision tiles are
 local generated assets in `assets/` — replace with your own photos in Growth.

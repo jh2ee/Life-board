@@ -29,7 +29,8 @@
 
 ## 5. 정보구조
 - Today: 인사말 → 시작 체크리스트(미완료 시) → 주간 미니/링 → 우선순위/습관 → Training 요약 → Journal
-- Plan: 주간 보드, 이벤트 추가/완료
+- Plan: 주간 시간 그리드, 블록 드래그 이동/길이 조절(마우스·터치), 빠른 입력·반복 추가, .ics 내보내기/가져오기·Google Calendar 링크 (계정 동기화는 OAuth/CalDAV 서버 결정 전 차단)
+- 시작 상태: 더미 데이터 없이 빈 상태+온보딩, 기존 사용자 데이터 보존, 스타터는 opt-in
 - Health: Strength studio(루틴/가이드 운동/근육 맵 3모드/PR/활동 히트맵) → Training/Fueling/Body/Readiness/Goals + Apple Health/동기화
 - Growth: Challenges, Big goal, Weekly reset/report, Timer, Year, Vision, Search
 - Pose: 종목 선택 → 영상 → 각도/피드백/반복 → 세션 리포트

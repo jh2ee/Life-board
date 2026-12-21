@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — empty state, quick add, weekly time-grid calendar, ICS interop
+- fix: removed all initial dummy data and pseudo-random activity; first run/reset start empty with onboarding, existing localStorage data is preserved (normalize-only), starter routines/suggested habits are explicit opt-in
+- feat: Today Quick add one-line parser (plan/meal/workout/priority/habit/steps/body/sleep, `;` multi-add), one-tap chips, repeat-from-history, Enter-to-add everywhere, planner defaults (today/next hour/type inference/60m), add-tomorrow and weekly ×4
+- feat: Plan is now a weekly time grid — draggable event blocks (mouse+touch, 15-min snap, undo), bottom-edge resize, overlap lanes, now line, template-chip drag-to-create, empty-slot tap-to-fill, keyboard move; Life-board layout/colors unchanged
+- feat: calendar interop — .ics export/import (Apple/Google) and per-event Google Calendar add links; account sync blocked pending OAuth/CalDAV + server decision (SPEC §3.13)
+
 ## 2026-12-22 — original MuscleMap paths, AGPL-3.0
 - feat: muscle map now renders the original body geometry copied from openGym `frontend/src/lib/body-paths.js` (MuscleMap by Melih Colpan, MIT; male/female × front/back with a figure toggle persisted as `bodyFigure`), mapped to Life-board's nine muscle groups in Life-board colors; own simplified SVG removed
 - license: lee decision — openGym code may be copied, AGPL obligations accepted, Life-board relicensed to AGPL-3.0 (`LICENSE` added, `NOTICE.md` with openGym/MuscleMap notices); Gym visual exercise photos/animations remain excluded (separate license)

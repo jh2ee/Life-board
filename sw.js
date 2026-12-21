@@ -1,4 +1,4 @@
-const CACHE = 'life-board-v6';
+const CACHE = 'life-board-v7';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'vendor/opengym/exercise-catalogue.js'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())
