@@ -60,3 +60,4 @@ lee가 지적하기 전에 스스로 폐기한다: 색만 바꾼 재설계, 타�
 - 기능 명세는 구현 변경 때마다 SPEC.md/PRODUCT.md/CHANGELOG.md를 같은 커밋에서 최신화한다(lee 지시).
 
 - Exercise catalogue: 41 exercises with original animated SVG form guides, search/filters/favorites, and add-to-session. No Gym visual media is copied.
+- Phase 6 Remaining: Device check(실기기 측정·설치 프롬프트), 콜라주 개인 사진 타일별 교체, lee 소유 HTTPS 엔드포인트 대상 AES-GCM 암호화 자동 동기화(세션 자격, 평문 업로드 없음), Pages 배포 조건 문서화(`DEPLOY.md`, private 저장소는 Pro 이상 + 사이트 공개 주의).

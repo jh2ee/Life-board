@@ -29,10 +29,10 @@ Spec: `SPEC.md` §3. Implemented locally, no account/server:
 - Apple Health `export.xml` import (steps/weight/body fat/sleep/workouts, preview → confirm, parsed on-device; direct HealthKit needs a native iOS app)
 - Meal photo attachment (shrunk to ≤800px JPEG, stored only in this browser; no auto nutrition estimation)
 - Pose report: left–right gap, avg tempo/rep, depth consistency, previous-session comparison
-- Sync packet export/import with ID merge + conflict preview (automatic cloud sync needs an account/server decision)
+- Sync packet export/import with ID merge + conflict preview (plus encrypted auto-sync to a user-owned HTTPS endpoint)
 - Weekly report vs previous week, copy/download as markdown
 
-Git: public repository https://github.com/jh2ee/Life-board
+Git: private repository https://github.com/jh2ee/Life-board
 Reference frames and personal exports are gitignored; never commit personal health data.
 
 ## Life-board phases (2026-12-22)
@@ -59,3 +59,9 @@ exercise photos/animations are Gym visual-licensed for openGym only and are
 **not** included. See SPEC.md §3.8 for the full integration/license note.
 
 - Exercise catalogue: 41 exercises with original animated SVG form guides, search/filters/favorites, and add-to-session. No Gym visual media is copied.
+
+## Remaining development (2026-12-22)
+- Growth → Device check measures the actual phone/PC (viewport, touch, standalone, offline shell, storage, overflow) and offers PWA install where supported.
+- Tap any Today collage tile to replace it with a personal photo (on-device only, reset in Vision board).
+- Encrypted auto-sync: user-owned HTTPS GET/PUT endpoint, AES-GCM in-browser, session-only credentials, no plaintext upload.
+- GitHub Pages from this private repo needs GitHub Pro or higher and the published site is still public by default — see `DEPLOY.md`.

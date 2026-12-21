@@ -38,3 +38,9 @@
 - Added 41-exercise catalogue with search, muscle/equipment filters, sorting, favorites, and add-to-session.
 - Added original animated SVG form guides for every catalogue exercise (no Gym visual media copied), with cues, tempo, mistakes, and progression notes.
 - Upgraded device sync packet to v4: checksum verification, record counts, clipboard copy/paste import, favorites/custom-exercise merge, last-merge status.
+
+## 2026-12-22 — device check, personal collage, encrypted auto-sync, Pages readiness
+- feat: Growth Device check measures viewport/touch/standalone/offline shell/storage/camera/overflow on the actual device; install prompt button and iOS home-screen guidance; PNG 192/512 icons and apple-touch-icon; service worker cache v5
+- feat: each Today collage tile can be replaced with a personal photo (resized to 900px JPEG, stored only on-device in `collagePhotos`, reset in Vision board)
+- feat: encrypted auto-sync to a user-owned HTTPS GET/PUT endpoint (PBKDF2 + AES-GCM in-browser, credentials/passphrase session-only, 5-minute auto-push while tab is open, no plaintext upload path)
+- docs: `DEPLOY.md` — private-repo GitHub Pages requires GitHub Pro or higher for a personal account and the published site is still public by default; current token has no Pages permission (403), so activation needs lee plan/settings action

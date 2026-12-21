@@ -23,7 +23,7 @@ check(`no duplicate ids (${ids.length} ids)`, dup.length === 0);
 for (const token of ['Life-board', 'view-today', 'view-plan', 'view-health', 'view-growth', 'view-pose',
   'setupCard', 'globalSearch', 'dataHealth', 'manifest.webmanifest', 'prefers-reduced-motion',
   'routineList', 'activeStrength', 'muscleHeatmap', 'prList', 'strengthActivity', 'Superset', 'Warm-up',
-  'BODY_PATHS', 'bodyMap', 'data-body-figure', 'MuscleMap', 'AGPL-3.0', 'exerciseCatalogCard', 'catalogGrid', 'EXERCISE_CATALOG', 'exerciseArt', 'Original animated guide', 'makeSyncPacket', 'syncChecksum']) {
+  'BODY_PATHS', 'bodyMap', 'data-body-figure', 'MuscleMap', 'AGPL-3.0', 'exerciseCatalogCard', 'catalogGrid', 'EXERCISE_CATALOG', 'exerciseArt', 'Original animated guide', 'makeSyncPacket', 'syncChecksum', 'collagePhotos', 'deviceCheckCard', 'autoSyncUrl', 'life-board-encrypted-sync', 'icon-192.png']) {
   check(`contains ${token}`, html.includes(token));
 }
 check('discarded hybrid garden absent', !/softhour|orchard/i.test(html));
@@ -35,6 +35,8 @@ check('vendor body-paths exists', existsSync(new URL('../vendor/opengym/body-pat
 const manifest = JSON.parse(readFileSync(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
 check('manifest name is Life-board', manifest.name.startsWith('Life-board'));
 check('manifest theme is brown', manifest.theme_color === '#211309');
+check('png icons exist', existsSync(new URL('../icon-192.png', import.meta.url)) && existsSync(new URL('../icon-512.png', import.meta.url)));
+check('nojekyll exists', existsSync(new URL('../.nojekyll', import.meta.url)));
 check('icon exists', existsSync(new URL('../icon.svg', import.meta.url)));
 
 // No secrets / personal exports in tracked app file

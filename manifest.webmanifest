@@ -1,1 +1,30 @@
-{"name": "Life-board — Health, Habits & Pose", "short_name": "Life-board", "description": "Workout, meals, body, habits, plan and on-device pose check. Your data stays in your browser.", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#f1ede5", "theme_color": "#211309", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
+{
+  "name": "Life-board — Health, Habits & Pose",
+  "short_name": "Life-board",
+  "description": "Workout, meals, body, habits, plan and on-device pose check. Your data stays in your browser.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f1ede5",
+  "theme_color": "#211309",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
