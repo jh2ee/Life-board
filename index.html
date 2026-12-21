@@ -514,6 +514,10 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 .exercise-card{border:1px solid #eee5d3;background:#fffdf9;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .exercise-art{height:150px;background:linear-gradient(160deg,#f7e8ef,#eef4e8 58%,#d9e7f3);position:relative;overflow:hidden}
 .exercise-art svg{width:100%;height:100%;display:block}
+.exercise-art .exercise-demo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;visibility:hidden}
+.exercise-art .exercise-demo.is-ready{visibility:visible}
+.exercise-art .art-badge{z-index:1}
+@media(prefers-reduced-motion:reduce){.exercise-art .exercise-demo.is-ready{visibility:hidden}}
 .exercise-art .art-badge{position:absolute;left:9px;top:9px;background:rgba(255,253,249,.92);border:1px solid var(--border);border-radius:99px;padding:4px 8px;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .exercise-body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
 .exercise-body b{font-size:14px}.exercise-meta{font-size:11px;color:var(--muted);line-height:1.45}
@@ -771,7 +775,7 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 
 
       <div class="card strength-card catalog-card" id="exerciseCatalogCard">
-        <div class="card-head"><div><h3>Exercise catalogue</h3><div class="sub">Search, watch the original animated form guide, then add it to your session</div></div><span class="pill-tag" id="catalogCount">0 exercises</span></div>
+        <div class="card-head"><div><h3>Exercise catalogue</h3><div class="sub">Search, see the exercise demonstration, then add it to your session</div></div><span class="pill-tag" id="catalogCount">0 exercises</span></div>
         <div class="catalog-tools">
           <input id="catalogSearch" type="search" placeholder="Search exercise, muscle or equipment…" aria-label="Search exercise catalogue">
           <select id="catalogMuscle" aria-label="Filter by muscle"><option value="">All muscles</option></select>
@@ -2023,6 +2027,66 @@ function exerciseArt(ex){
  const glow={Chest:[150,62],Back:[150,64],Shoulders:[150,48],Arms:[126,76],Core:[150,84],Quads:[142,122],Glutes:[150,104],Hamstrings:[142,126],Calves:[140,146]}[ex.muscle]||[150,70];
  return `<svg viewBox="0 0 300 180" role="img" aria-label="Animated ${esc(ex.name)} form guide"><circle cx="248" cy="34" r="20" fill="#f5e3c2"/><path d="M0 164 Q80 148 150 162 T300 158 V180 H0Z" fill="#d7ecdd"/><ellipse cx="150" cy="166" rx="72" ry="7" fill="#211309" opacity=".12"/>${equip}${ghost}${line(1,4,13,'#3a2415')}${line(1,5,13,'#3a2415')}${line(4,6,11,'#3a2415')}${line(5,7,11,'#3a2415')}<path d="${torsoA}" fill="#173d2a"><animate attributeName="d" values="${torsoA};${torsoB};${torsoA}" dur="${dur}" repeatCount="indefinite"/></path><circle cx="${glow[0]}" cy="${glow[1]}" r="17" fill="#cf1f5f" opacity=".28"><animate attributeName="r" values="14;20;14" dur="${dur}" repeatCount="indefinite"/></circle>${line(0,2,11,'#6d1230')}${line(0,3,11,'#6d1230')}<circle cx="${a[6][0]}" cy="${a[6][1]}" r="7" fill="#f0a6c0"/><circle cx="${a[7][0]}" cy="${a[7][1]}" r="7" fill="#f0a6c0"/><circle cx="${a[0][0]}" cy="${a[0][1]-18}" r="15" fill="#f3c6a5" stroke="#211309" stroke-width="4"><animate attributeName="cx" values="${a[0][0]};${b[0][0]};${a[0][0]}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="cy" values="${a[0][1]-18};${b[0][1]-18};${a[0][1]-18}" dur="${dur}" repeatCount="indefinite"/></circle><path d="M28 164 H272" stroke="#211309" stroke-width="4" stroke-linecap="round" opacity=".25"/></svg>`;
 }
+// Exact catalogue matches from ExerciseGymGifsDB v1.1.0; no media files are bundled.
+const CATALOG_DEMO_BASE='https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/';
+const CATALOG_DEMO_PATHS={
+  "cat-barbell-squat": "glutes/barbell-high-bar-squat",
+  "cat-goblet-squat": "quads/dumbbell-goblet-squat",
+  "cat-leg-press": "glutes/sled-45-leg-press",
+  "cat-romanian-deadlift": "glutes/barbell-romanian-deadlift",
+  "cat-deadlift": "glutes/barbell-deadlift",
+  "cat-lying-leg-curl": "hamstrings/lever-lying-leg-curl",
+  "cat-glute-bridge": "glutes/low-glute-bridge-on-floor",
+  "cat-cable-kickback": "glutes/cable-standing-hip-extension",
+  "cat-bench-press": "pectorals/barbell-bench-press",
+  "cat-incline-dumbbell-press": "pectorals/dumbbell-incline-bench-press",
+  "cat-machine-chest-press": "pectorals/lever-chest-press",
+  "cat-push-up": "pectorals/push-up",
+  "cat-cable-fly": "pectorals/cable-standing-fly",
+  "cat-lat-pulldown": "lats/cable-lat-pulldown-full-range-of-motion",
+  "cat-pull-up": "lats/pull-up",
+  "cat-seated-cable-row": "upper-back/cable-seated-row",
+  "cat-one-arm-dumbbell-row": "upper-back/dumbbell-one-arm-bent-over-row",
+  "cat-straight-arm-pulldown": "lats/cable-straight-arm-pulldown",
+  "cat-shoulder-press": "delts/dumbbell-seated-shoulder-press",
+  "cat-machine-shoulder-press": "delts/lever-shoulder-press",
+  "cat-lateral-raise": "delts/dumbbell-lateral-raise",
+  "cat-cable-lateral-raise": "delts/cable-lateral-raise",
+  "cat-cable-curl": "biceps/cable-curl",
+  "cat-incline-dumbbell-curl": "biceps/dumbbell-incline-biceps-curl",
+  "cat-hammer-curl": "biceps/dumbbell-hammer-curl",
+  "cat-triceps-pushdown": "triceps/cable-pushdown",
+  "cat-overhead-cable-extension": "triceps/cable-overhead-triceps-extension-rope-attachment",
+  "cat-standing-calf-raise": "calves/lever-standing-calf-raise",
+  "cat-seated-calf-raise": "calves/lever-seated-calf-raise",
+  "cat-dead-bug": "abs/dead-bug",
+  "cat-cable-crunch": "abs/cable-kneeling-crunch"
+};
+function catalogDemoUrl(id){
+ const path=Object.hasOwn(CATALOG_DEMO_PATHS,id)?CATALOG_DEMO_PATHS[id]:'';
+ return path?CATALOG_DEMO_BASE+path+'.gif':'';
+}
+function catalogExerciseArt(ex,detail=false){
+ const demoUrl=matchMedia('(prefers-reduced-motion: reduce)').matches?'':catalogDemoUrl(ex.id);
+ return `<div class="exercise-art"><span class="art-badge">${detail?'Original animated guide':esc(ex.equipment)+' · animated'}</span>${exerciseArt(ex)}${demoUrl?`<img class="exercise-demo" src="${demoUrl}" alt="${esc(ex.name)} exercise demonstration" referrerpolicy="no-referrer" loading="${detail?'eager':'lazy'}" decoding="async">`:''}</div>`;
+}
+function bindCatalogDemos(root){
+ root.querySelectorAll('.exercise-demo').forEach(demoImage=>{
+  const art=demoImage.parentElement;
+  function showDemo(){
+   if(!demoImage.naturalWidth)return;
+   demoImage.classList.add('is-ready');
+   art.querySelector('svg')?.setAttribute('aria-hidden','true');
+   art.querySelector('.art-badge').textContent='ExerciseGymGifsDB';
+  }
+  demoImage.onload=showDemo;
+  demoImage.onerror=()=>demoImage.remove();
+  if(demoImage.complete){
+   if(demoImage.naturalWidth)showDemo();
+   else demoImage.remove();
+  }
+ });
+}
 function renderCatalog(){
  const grid=$('#catalogGrid'); if(!grid)return;
  const q=($('#catalogSearch').value||'').toLowerCase(), mus=$('#catalogMuscle').value, eq=$('#catalogEquipment').value, sort=$('#catalogSort').value;
@@ -2030,10 +2094,12 @@ function renderCatalog(){
  let list=catalogAll().filter(ex=>(!mus||ex.muscle===mus)&&(!eq||ex.equipment===eq)&&(!q||`${ex.name} ${ex.muscle} ${ex.secondary} ${ex.equipment}`.toLowerCase().includes(q)));
  list.sort((a,b)=>sort==='muscle'?a.muscle.localeCompare(b.muscle)||a.name.localeCompare(b.name):sort==='level'?levelRank[a.level]-levelRank[b.level]||a.name.localeCompare(b.name):sort==='favorite'?(favs.has(b.id)-favs.has(a.id))||a.name.localeCompare(b.name):a.name.localeCompare(b.name));
  $('#catalogCount').textContent=list.length+' / '+catalogAll().length+' exercises';
- grid.innerHTML=list.length?list.map(ex=>`<article class="exercise-card"><div class="exercise-art"><span class="art-badge">${esc(ex.equipment)} · animated</span>${exerciseArt(ex)}</div><div class="exercise-body"><b>${esc(ex.name)}</b><div class="exercise-meta">${esc(ex.muscle)} · ${esc(ex.secondary)}<br>${esc(ex.level)} · tempo ${esc(ex.tempo)}</div><div class="exercise-actions"><button class="btn" data-catalog-add="${ex.id}">Add</button><button class="btn light" data-catalog-view="${ex.id}">Form</button><button class="fav-btn ${favs.has(ex.id)?'on':''}" data-catalog-fav="${ex.id}" aria-label="Favorite ${esc(ex.name)}" aria-pressed="${favs.has(ex.id)}">♥</button></div></div></article>`).join(''):'<div class="catalog-empty">No exercises match. Clear the search or filters.</div>';
+ grid.innerHTML=list.length?list.map(ex=>`<article class="exercise-card">${catalogExerciseArt(ex)}<div class="exercise-body"><b>${esc(ex.name)}</b><div class="exercise-meta">${esc(ex.muscle)} · ${esc(ex.secondary)}<br>${esc(ex.level)} · tempo ${esc(ex.tempo)}</div><div class="exercise-actions"><button class="btn" data-catalog-add="${ex.id}">Add</button><button class="btn light" data-catalog-view="${ex.id}">Form</button><button class="fav-btn ${favs.has(ex.id)?'on':''}" data-catalog-fav="${ex.id}" aria-label="Favorite ${esc(ex.name)}" aria-pressed="${favs.has(ex.id)}">♥</button></div></div></article>`).join(''):'<div class="catalog-empty">No exercises match. Clear the search or filters.</div>';
  const ex=catalogAll().find(x=>x.id===catalogSelected)||list[0]||catalogAll()[0]; catalogSelected=ex.id;
- $('#catalogDetail').innerHTML=`<div class="catalog-detail"><div class="exercise-art"><span class="art-badge">Original animated guide</span>${exerciseArt(ex)}</div><div><div class="eyebrow">${esc(ex.muscle)} · ${esc(ex.equipment)} · ${esc(ex.level)}</div><h4>${esc(ex.name)}</h4><div class="exercise-meta">Primary: ${esc(ex.muscle)} · Also works: ${esc(ex.secondary)}</div><ol class="cue-list">${ex.cue.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="detail-grid"><div><b>Tempo</b><br>${esc(ex.tempo)} (lower-pause-lift)</div><div><b>Watch out</b><br>${esc(ex.mistake)}</div><div><b>Start</b><br>Warm-up set, then 2–4 working sets</div><div><b>Progress</b><br>Add reps first, then the smallest load jump</div></div><div class="add-row"><button class="btn hot" data-catalog-add="${ex.id}">Add ${esc(ex.name)} to session</button></div></div></div>`;
- $$('[data-catalog-add]').forEach(b=>b.onclick=()=>{const item=catalogAll().find(x=>x.id===b.dataset.catalogAdd); if(item)addStrengthExercise(item.name,item.muscle,$('#strengthGroup').value);});
+ $('#catalogDetail').innerHTML=`<div class="catalog-detail">${catalogExerciseArt(ex,true)}<div><div class="eyebrow">${esc(ex.muscle)} · ${esc(ex.equipment)} · ${esc(ex.level)}</div><h4>${esc(ex.name)}</h4><div class="exercise-meta">Primary: ${esc(ex.muscle)} · Also works: ${esc(ex.secondary)}</div><ol class="cue-list">${ex.cue.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="detail-grid"><div><b>Tempo</b><br>${esc(ex.tempo)} (lower-pause-lift)</div><div><b>Watch out</b><br>${esc(ex.mistake)}</div><div><b>Start</b><br>Warm-up set, then 2–4 working sets</div><div><b>Progress</b><br>Add reps first, then the smallest load jump</div></div><div class="add-row"><button class="btn hot" data-catalog-add="${ex.id}">Add ${esc(ex.name)} to session</button></div></div></div>`;
+ bindCatalogDemos(grid);
+ bindCatalogDemos($('#catalogDetail'));
+ $('[data-catalog-add]').forEach(b=>b.onclick=()=>{const item=catalogAll().find(x=>x.id===b.dataset.catalogAdd); if(item)addStrengthExercise(item.name,item.muscle,$('#strengthGroup').value);});
  $$('[data-catalog-view]').forEach(b=>b.onclick=()=>{catalogSelected=b.dataset.catalogView;renderCatalog();$('#catalogDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});
  $$('[data-catalog-fav]').forEach(b=>b.onclick=()=>{S.favoriteExercises=S.favoriteExercises||[];const id=b.dataset.catalogFav;S.favoriteExercises=S.favoriteExercises.includes(id)?S.favoriteExercises.filter(x=>x!==id):[...S.favoriteExercises,id];save();renderCatalog();});
 }
