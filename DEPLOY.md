@@ -1,9 +1,10 @@
 # Life-board deployment
 
 ## Current state (checked 2026-12-22)
-- Repository `jh2ee/Life-board` is **private**.
+- Repository `jh2ee/Life-board` was made **public** again on 2026-12-22 at lee's instruction (verified `private: false`).
 - The app is static and Pages-ready: root `index.html`, `manifest.webmanifest`, `sw.js`, icons, `.nojekyll`.
-- The automation token available here has no Pages permission (`GET /repos/jh2ee/Life-board/pages` returned 403), so Pages cannot be enabled or inspected from this environment.
+- Pages is **not enabled yet** (`GET /repos/jh2ee/Life-board/pages` returns 404). Enabling it from this environment is blocked: `POST /repos/jh2ee/Life-board/pages` returns 403 "Resource not accessible by personal access token" — the automation token has no Pages permission. The Actions workaround is also blocked: creating `.github/workflows/pages.yml` (contents API and Git Data tree) returns the same 403 — the token has no Workflows permission.
+- To finish: either lee enables it manually (Settings → Pages → Deploy from a branch → `main` / `/ (root)`), or the token is reissued with Pages (write) and/or Workflows permission and reconnected. Expected site URL once enabled: `https://jh2ee.github.io/Life-board/`
 
 ## GitHub Pages from a private repository
 Per GitHub Docs ("Creating a GitHub Pages site"):
