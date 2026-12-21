@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 — glass-glow effects
+- feat: glassmorphism cards with blue glow, pointer spotlight, shine sweep on cards/buttons, glossy blue active nav, blurred mobile nav, gentle collage float; reduced-motion respected, hover effects fine-pointer only
+
 ## 2026-12-22 — Life-board phases 1–4
 - docs: product goals, design, success criteria and phase process in `PRODUCT.md`
 - feat: backup health in sidebar (record count, storage size, last backup, 7-day warning)

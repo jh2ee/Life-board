@@ -350,6 +350,30 @@ canvas.chart{width:100%;height:190px;margin-top:12px}
 .search-hit{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:12.5px}
 .search-hit small{color:var(--muted);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Glass-glow effect layer (own implementation, inspired by reference reel) */
+:root{--glow:#2f7bff;--glow2:#57c8ff}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(47,123,255,.12),transparent 60%),var(--bg)}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,253,249,.78));border-color:rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(47,90,160,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(47,123,255,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,-20%),rgba(87,200,255,.22),transparent 65%);opacity:0;transition:opacity .3s}
+.card::after{content:"";position:absolute;top:-60%;left:-30%;width:45%;height:220%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg) translateX(-220%);transition:transform .9s ease}
+@media(hover:hover) and (pointer:fine){
+ .card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(47,123,255,.18),0 0 0 1px rgba(87,200,255,.35),inset 0 1px 0 #fff}
+ .card:hover::before{opacity:1}
+ .card:hover::after{transform:rotate(18deg) translateX(420%)}
+}
+.nav-item,.mobile-nav button{position:relative;transition:transform .25s,background .25s,box-shadow .25s}
+.nav-item.active,.mobile-nav button.active{background:linear-gradient(160deg,#57c8ff,#1f6bff);color:#fff;box-shadow:0 8px 22px rgba(47,123,255,.45),inset 0 1px 0 rgba(255,255,255,.65)}
+.btn,.chip{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,filter .25s}
+.btn::after,.chip::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
+@media(hover:hover){.btn:hover,.chip:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,123,255,.28)}.btn:hover::after,.chip:hover::after{left:130%}}
+.mobile-nav{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:linear-gradient(160deg,rgba(43,26,12,.82),rgba(24,13,5,.78));border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 42px rgba(20,50,110,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.logo-mark{box-shadow:0 8px 22px rgba(207,31,95,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.collage img{animation:floaty 6s ease-in-out infinite}
+.collage img:nth-child(2){animation-delay:-1.5s}.collage img:nth-child(3){animation-delay:-3s}.collage img:nth-child(4){animation-delay:-2s}.collage img:nth-child(5){animation-delay:-4s}
+@media(max-width:760px){.card{box-shadow:0 6px 18px rgba(47,90,160,.09),inset 0 1px 0 rgba(255,255,255,.9)}.collage img{animation:none}}
+@media (prefers-reduced-motion:reduce){.card::after,.btn::after,.chip::after{display:none}.card:hover,.btn:hover,.chip:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -1909,6 +1933,26 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 }
 renderDataHealth(); renderSetup();
 setInterval(()=>{ renderDataHealth(); renderSetup(); }, 5000);
+</script>
+
+<script>
+// Pointer spotlight for glass cards (fine pointers only; respects reduced motion)
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let ticking=false;
+  document.addEventListener('pointermove',e=>{
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{
+      ticking=false;
+      const card=e.target.closest&&e.target.closest('.card');
+      if(!card) return;
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+  },{passive:true});
+})();
 </script>
 </body>
 </html>

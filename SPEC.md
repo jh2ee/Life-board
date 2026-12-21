@@ -191,3 +191,5 @@
 - 검증: `node tests/smoke.mjs` 전 항목 통과, 로컬 서버 index/manifest/sw HTTP 200.
 - 자체 비판으로 고친 것: 체크리스트 5초 재렌더가 포커스를 뺏을 수 있어 상태 서명이 바뀔 때만 다시 그림.
 - 미확인: lee 실기기 화면, 실제 운동 영상 자세 정확도, 실제 Apple Health 파일, GitHub Pages 배포 여부(lee 결정).
+
+- Phase 5 Effects: 레퍼런스 릴스(code.xr Dashboard V22)의 글래스모피즘·파란 글로우·광택 pill 내비 느낌을 자체 CSS/JS로 구현. 카드 포인터 스포트라이트, 샤인 스윕, 활성 내비 블루 글로우, 모바일 내비 블러. reduced-motion 존중, hover는 fine pointer만, 모바일은 그림자 축소·플로팅 애니메이션 끔.
