@@ -536,57 +536,109 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 .exercise-art .exercise-demo.is-ready{visibility:visible}
 .exercise-art .art-badge{z-index:1}
 
-/* Project planning (Kanbo-style board, Life-board palette) */
-.proj-tools label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700}.proj-tools input,.proj-tools select{width:100%;box-sizing:border-box}.proj-tools{display:grid;grid-template-columns:1.4fr .7fr .7fr .8fr auto;gap:10px;margin-top:12px}
-.proj-filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.proj-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;align-items:start}
-.proj-col{border-radius:18px;padding:12px;min-height:180px;border:1px solid rgba(60,40,20,.08)}
-.proj-col.backlog{background:#efe7f7}.proj-col.progress{background:#e3eefb}.proj-col.review{background:#fbf0d3}.proj-col.done{background:#e2f1e4}
+/* Project planning — Kanbo reference composition: inner project rail, sprint header, tabs, copilot hero + capacity gauge, pastel columns */
+#projectCard{padding:0;overflow:hidden;border-radius:24px;background:#fffdf8}
+.kanbo{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:640px}
+.kanbo-rail{background:linear-gradient(180deg,#f6e3da,#f3e8f5 55%,#e9e4f6);padding:16px 14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid rgba(60,40,20,.08)}
+.kanbo-brand{display:flex;align-items:center;gap:9px}.kanbo-brand .mark{width:34px;height:34px;border-radius:10px;background:#211309;color:#fff;display:grid;place-items:center;font-weight:900}
+.kanbo-brand b{font-size:19px;display:block;line-height:1}.kanbo-brand small{color:var(--muted);font-size:10.5px}
+.kanbo-search{width:100%;box-sizing:border-box;border:1px solid rgba(60,40,20,.1);background:rgba(255,255,255,.75);border-radius:999px;padding:9px 13px;font-size:12.5px}
+.kanbo-railnav{display:grid;gap:3px}.kanbo-railnav button{display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;padding:7px 9px;border-radius:10px;font-size:13px;font-weight:650;color:#4a3a2c;cursor:pointer;text-align:left}
+.kanbo-railnav button:hover{background:rgba(255,255,255,.65)}.kanbo-railnav .cnt{background:rgba(255,255,255,.85);border-radius:999px;padding:1px 7px;font-size:11px}.kanbo-railnav .dotlive{width:8px;height:8px;border-radius:50%;background:#e86a4a}
+.kanbo-railhead{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.14em;font-weight:850;color:#8a7460;margin-top:4px}
+.kanbo-railhead button{width:24px;height:24px;border-radius:8px;border:1px solid rgba(60,40,20,.12);background:rgba(255,255,255,.7);cursor:pointer;font-weight:900}
+.kanbo-projects{display:grid;gap:8px}
+.kanbo-proj{border:0;background:transparent;border-radius:15px;padding:10px 11px;text-align:left;cursor:pointer;width:100%}
+.kanbo-proj.active{background:#fff;box-shadow:0 8px 22px rgba(90,60,30,.13)}
+.kanbo-proj .row{display:flex;align-items:center;gap:7px;font-size:13px}.kanbo-proj .row b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kanbo-proj .pdot{width:9px;height:9px;border-radius:50%;flex:none}.kanbo-proj .pct{font-size:11px;color:var(--muted);font-weight:750}
+.kanbo-proj .track{display:block;height:5px;border-radius:99px;background:rgba(60,40,20,.12);margin:8px 0 5px;overflow:hidden}.kanbo-proj .track i{display:block;height:100%;border-radius:99px}
+.kanbo-proj small{color:var(--muted);font-size:10.5px}
+.kanbo-wrap{margin-top:auto;background:#fdf3d8;border:1px solid #f0dfae;border-radius:17px;padding:13px}
+.kanbo-wrap b{font-size:14px;line-height:1.3;display:block}.kanbo-wrap p{font-size:11.5px;color:#6b5a44;line-height:1.5;margin:6px 0}
+.kanbo-wrap .segs{display:flex;gap:4px;margin:9px 0 5px}.kanbo-wrap .segs i{height:5px;flex:1;border-radius:99px;background:rgba(60,40,20,.15)}.kanbo-wrap .segs i.on{background:#211309}
+.kanbo-wrap small{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px}
+.kanbo-main{padding:18px 20px 20px;min-width:0;background:linear-gradient(180deg,#fffdf8,#fffaf1)}
+.kanbo-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.kanbo-crumb{font-size:11.5px;color:var(--muted);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.kanbo-ontrack{background:#dff2df;color:#24713a;border-radius:999px;padding:2px 9px;font-weight:800;font-size:10.5px}
+.kanbo-title{display:flex;align-items:center;gap:12px;margin-top:7px}.kanbo-title .icon{width:48px;height:48px;border-radius:15px;background:#f7d9c4;border:2px solid #211309;display:grid;place-items:center;font-size:21px;box-shadow:3px 3px 0 #211309}
+.kanbo-title h3{font-size:30px;margin:0;letter-spacing:-.02em;line-height:1.05}
+.kanbo-metrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kanbo-metric{background:#fff;border:1px solid rgba(60,40,20,.09);border-radius:16px;padding:8px 13px;display:flex;gap:10px;align-items:center;box-shadow:0 5px 16px rgba(90,60,30,.07)}
+.kanbo-metric small{display:block;color:var(--muted);font-size:10px;font-weight:750}.kanbo-metric b{font-size:15px}
+.kanbo-ring{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;background:conic-gradient(#e86a4a var(--p,0%),#f1e2d2 0)}
+.kanbo-ring i{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
+.kanbo-days{display:flex;gap:4px;margin-top:4px}.kanbo-days i{width:8px;height:8px;border-radius:50%;background:#eadfce}.kanbo-days i.on{background:#211309}.kanbo-days i.hot{background:#e86a4a}
+.kanbo-avatars{display:flex}.kanbo-avatars span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:11px;font-weight:900;margin-left:-7px}
+.kanbo-invite{background:#171310;color:#fff;border:0;border-radius:999px;padding:10px 17px;font-weight:800;cursor:pointer}
+.kanbo-tabrow{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid rgba(60,40,20,.1);margin-top:14px;flex-wrap:wrap}
+.kanbo-tabs{display:flex;gap:22px}.kanbo-tabs button{border:0;background:none;padding:10px 2px;font-size:13.5px;font-weight:700;color:#8a7460;cursor:pointer;position:relative}
+.kanbo-tabs button.active{color:#211309}.kanbo-tabs button.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:99px;background:#211309}
+.kanbo-tabs .badge{background:#e86a4a;color:#fff;border-radius:999px;padding:0 6px;font-size:10px;margin-left:4px}
+.kanbo-scope{display:flex;gap:10px;align-items:center;padding-bottom:8px}
+.kanbo-seg{background:#f6efe3;border-radius:999px;padding:3px;display:flex}.kanbo-seg button{border:0;background:transparent;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:750;color:#8a7460;cursor:pointer}.kanbo-seg button.active{background:#fff;color:#211309;box-shadow:0 2px 8px rgba(90,60,30,.14)}
+.kanbo-new{background:#171310;color:#fff;border:0;border-radius:999px;padding:10px 17px;font-weight:850;cursor:pointer}
+.kanbo-hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;margin-top:16px}
+.kanbo-copilot{border-radius:21px;padding:18px;background:linear-gradient(115deg,#e9e2fb,#f8e8ef 55%,#fdf0dc);display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;overflow:hidden}
+.kanbo-orb{width:138px;height:138px;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle at 50% 45%,#fff7e8 0 12%,#f3b8d2 28%,#9b8cf2 58%,rgba(120,200,180,.0) 72%);box-shadow:inset 0 0 34px rgba(255,255,255,.85)}
+.kanbo-orb:before{content:"";position:absolute;inset:-6px;border-radius:50%;background-image:radial-gradient(#5f7f73 1.4px,transparent 1.5px);background-size:11px 11px;opacity:.55;mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
+.kanbo-orb:after{content:"LIFE-BOARD AI";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#fff;border-radius:7px;padding:2px 7px;font-size:8.5px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+.kanbo-copilot h4{margin:0 0 10px;font-size:16px}.kanbo-copilot h4 span{background:#e6defc;color:#5b4bc4;border-radius:999px;padding:3px 9px;font-size:10.5px;margin-left:7px}
+.kanbo-prompt{display:flex;gap:8px;background:#fff;border-radius:15px;padding:7px 7px 7px 15px;box-shadow:0 8px 24px rgba(90,60,90,.13);align-items:center}
+.kanbo-prompt input{flex:1;border:0;outline:0;font-size:13.5px;min-width:0;background:transparent}
+.kanbo-prompt button{width:38px;height:38px;border-radius:11px;border:0;background:#171310;color:#fff;font-size:17px;cursor:pointer;flex:none}
+.kanbo-read{margin-top:11px;display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.85);border:0;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:750;cursor:pointer}
+.kanbo-read i{width:19px;height:19px;border-radius:50%;background:#22a35a;color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px}
+.kanbo-capacity{border-radius:21px;padding:16px;color:#fff;background:radial-gradient(circle at 85% 0,#a78bfa,transparent 55%),linear-gradient(160deg,#7c4dff,#5b2ee5);position:relative;overflow:hidden}
+.kanbo-capacity small{font-weight:750;opacity:.9}.kanbo-capacity .gauge{width:150px;height:82px;margin:12px auto 0;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#ffd166 var(--p,0%),rgba(255,255,255,.28) 0 50%,transparent 50%);display:grid;place-items:end center}
+.kanbo-capacity .gauge{position:relative}.kanbo-capacity .gauge:before{content:"";position:absolute;left:15px;right:15px;top:15px;bottom:0;border-radius:150px 150px 0 0;background:linear-gradient(160deg,#7c4dff,#5b2ee5)}.kanbo-capacity .gauge b{font-size:34px;line-height:1;background:transparent;position:relative;z-index:1}
+.kanbo-capacity .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11.5px}
+.kanbo-capacity .foot button{background:#fff;color:#3b1d8f;border:0;border-radius:999px;padding:8px 14px;font-weight:850;cursor:pointer}
+.kanbo-composer{display:none;margin-top:14px;background:#fff;border:1px solid rgba(60,40,20,.1);border-radius:18px;padding:14px}
+.kanbo-composer.open{display:block}
+.proj-tools label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700}.proj-tools input,.proj-tools select{width:100%;box-sizing:border-box}.proj-tools{display:grid;grid-template-columns:1.4fr .7fr .7fr .8fr auto;gap:10px;margin-top:10px}
+.proj-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;align-items:start}
+.proj-col{border-radius:19px;padding:11px;min-height:230px;border:1px solid rgba(60,40,20,.06)}
+.proj-col.backlog{background:#efe7fb}.proj-col.progress{background:#e2edfc}.proj-col.review{background:#fdf2cf}.proj-col.done{background:#e0f2e2}
 .proj-col.drag-over{outline:2px dashed var(--ink);outline-offset:-6px}
-.proj-col h4{margin:0 0 4px;font-size:13px;display:flex;justify-content:space-between}
-.proj-col .col-sub{font-size:11px;opacity:.65;margin-bottom:10px}
-.proj-task{background:rgba(255,255,255,.92);border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 3px 10px rgba(60,40,20,.08);cursor:grab;transition:transform .35s}
-.proj-task:active{cursor:grabbing}
-.proj-task b{font-size:13px;display:block;line-height:1.35}
-.proj-task .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:10.5px}
-.proj-task .meta span{background:#f3ead9;border-radius:999px;padding:2px 8px;font-weight:700}
-.proj-task .meta span.overdue{background:#f6c9c9}
-.proj-task .ops{display:flex;gap:5px;margin-top:9px}
-.proj-task .ops button{border:1px solid rgba(60,40,20,.15);background:#fff;border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer}
+.proj-colhead{display:flex;align-items:center;gap:7px;margin:2px 2px 11px}.proj-colhead .cicon{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center;font-size:12px}
+.proj-colhead h4{margin:0;font-size:13.5px;flex:1}.proj-colhead .ccnt{background:rgba(255,255,255,.85);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:850}
+.proj-colhead button{border:0;background:transparent;font-weight:900;cursor:pointer;color:#6b5a44;padding:3px 5px}
+.proj-colhead .fanout{background:rgba(255,255,255,.85);border-radius:999px;padding:5px 10px;font-size:11px}
+.proj-task{background:rgba(255,255,255,.96);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 5px 16px rgba(60,40,20,.09);cursor:grab;transition:transform .35s;position:relative}
+.proj-task:active{cursor:grabbing}.proj-task.editing{outline:2px solid #8b6ff0}
+.proj-task .editing-tag{position:absolute;top:-10px;right:12px;background:#7c4dff;color:#fff;border-radius:999px;padding:3px 9px;font-size:9.5px;font-weight:850}
+.proj-task .tags{display:flex;gap:5px;align-items:center;margin-bottom:8px}.proj-task .tags span{border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800}
+.proj-task .tags .tid{margin-left:auto;background:none;color:#a08b74;font-weight:700}
+.proj-task b{font-size:13.5px;display:block;line-height:1.35}
+.proj-task .segs{display:flex;gap:4px;margin:11px 0 4px}.proj-task .segs i{height:5px;flex:1;border-radius:99px;background:#eadfce}.proj-task .segs i.on{background:#211309}.proj-task.done-task .segs i.on{background:#22a35a}
+.proj-task .seglabel{text-align:right;font-size:10px;color:var(--muted)}
+.proj-task .meta{display:flex;gap:9px;align-items:center;margin-top:8px;font-size:11px;color:#7a6752}
+.proj-task .due{border-radius:999px;padding:3px 8px;font-weight:800;background:#f6efe3}.proj-task .due.today{background:#fdf0b8}.proj-task .due.tomorrow{background:#ffe1d1}.proj-task .due.overdue{background:#ffd9d4;color:#a52a1c}
+.proj-task .avatar{margin-left:auto;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900}
+.proj-task .ops{display:flex;gap:5px;margin-top:9px}.proj-task .ops button{border:1px solid rgba(60,40,20,.14);background:#fff;border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer}
+.proj-col.done .proj-task{box-shadow:0 5px 0 rgba(255,255,255,.75),0 10px 0 rgba(255,255,255,.45),0 14px 20px rgba(60,40,20,.1)}
 .proj-col.done.fanned .proj-task:nth-child(odd){transform:rotate(-2.5deg) translateX(-3px)}
 .proj-col.done.fanned .proj-task:nth-child(even){transform:rotate(2.5deg) translateX(3px)}
-.proj-empty{font-size:12px;opacity:.6;padding:14px 4px;text-align:center}
-.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:start}
+.proj-empty{font-size:12px;opacity:.6;padding:18px 4px;text-align:center}
+.proj-shipped{background:rgba(255,255,255,.75);border-radius:16px;padding:13px;margin-top:4px}
+.proj-shipped small{color:#4c7a58;font-weight:750}.proj-shipped b{font-size:23px}.proj-shipped .bars{display:flex;gap:6px;align-items:end;height:52px;margin-top:9px}
+.proj-shipped .bars i{flex:1;background:#8fd0a2;border-radius:6px 6px 3px 3px;min-height:7px}.proj-shipped .bars i:last-child{background:#22a35a}
+.proj-shipped .blabels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:5px}
+.kanbo-panel{display:none;margin-top:16px}.kanbo-panel.open{display:block}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .road-row{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:12px}
 .road-track{height:16px;background:#f1e7d3;border-radius:999px;position:relative;overflow:hidden}
 .road-bar{position:absolute;top:3px;height:10px;border-radius:999px;background:linear-gradient(90deg,#f0a6c0,#8fc79c)}
-.work-row{margin:10px 0;font-size:12px}
-.work-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
-.work-bar{height:12px;background:#f1e7d3;border-radius:999px;overflow:hidden}
-.work-bar i{display:block;height:100%;background:#7fb3e8;border-radius:999px}
-.work-bar.next i{background:#c9b8e8}
-@media(max-width:1020px){.proj-board{grid-template-columns:1fr 1fr}.proj-grid{grid-template-columns:1fr}}
-@media(max-width:620px){.proj-board{grid-template-columns:1fr}.proj-tools{grid-template-columns:1fr 1fr}.road-row{grid-template-columns:96px 1fr 52px}}
+.work-row{margin:10px 0;font-size:12px}.work-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
+.work-bar{height:12px;background:#f1e7d3;border-radius:999px;overflow:hidden}.work-bar i{display:block;height:100%;background:#7fb3e8;border-radius:999px}.work-bar.next i{background:#c9b8e8}
+.kanbo-inbox-row{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid rgba(60,40,20,.09);border-radius:15px;padding:12px 14px;margin-bottom:9px}
+.kanbo-inbox-row b{flex:1;font-size:13.5px}
+@media(max-width:1180px){.proj-board{grid-template-columns:1fr 1fr}.kanbo-hero{grid-template-columns:1fr}.kanbo-capacity{min-height:170px}}
+@media(max-width:860px){.kanbo{grid-template-columns:minmax(0,1fr)}.kanbo-main{min-width:0}.kanbo-hero,.kanbo-copilot{min-width:0;max-width:100%}.kanbo-metrics{width:100%}.kanbo-summary-wrap{overflow-wrap:anywhere}.kanbo-rail{border-right:0;border-bottom:1px solid rgba(60,40,20,.08)}.kanbo-projects{display:flex;overflow-x:auto;padding-bottom:4px}.kanbo-proj{min-width:170px}.kanbo-wrap{display:none}.kanbo-railnav{grid-template-columns:repeat(3,1fr)}.kanbo-main{padding:15px 14px}.kanbo-title h3{font-size:24px}.kanbo-copilot{grid-template-columns:1fr}.kanbo-orb{width:104px;height:104px}}
+@media(max-width:620px){.proj-board{grid-template-columns:1fr}.proj-tools{grid-template-columns:1fr 1fr}.road-row{grid-template-columns:96px 1fr 52px}.proj-grid{grid-template-columns:1fr}.kanbo-tabs{gap:14px;overflow-x:auto}.kanbo-scope{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.proj-task{transition:none}}
-@media(prefers-reduced-motion:reduce){.exercise-art .exercise-demo.is-ready{visibility:hidden}}
-.exercise-art .art-badge{position:absolute;left:9px;top:9px;background:rgba(255,253,249,.92);border:1px solid var(--border);border-radius:99px;padding:4px 8px;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-.exercise-body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
-.exercise-body b{font-size:14px}.exercise-meta{font-size:11px;color:var(--muted);line-height:1.45}
-.exercise-actions{display:flex;gap:7px;margin-top:auto}.exercise-actions .btn{flex:1;padding:9px 10px}
-.fav-btn{width:40px;border:1px solid var(--border);background:#fff;border-radius:11px;font-size:17px;color:#b7a58c}.fav-btn.on{color:#cf1f5f;background:#fff0f5;border-color:#f0a6c0}
-.catalog-detail{margin-top:14px;border:1px solid #e8dcc8;background:#fffaf0;border-radius:18px;padding:14px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
-.catalog-detail .exercise-art{height:280px;border-radius:14px}
-.catalog-detail h4{font-family:Fraunces,Georgia,serif;font-size:28px;margin:2px 0 6px}
-.cue-list{margin:8px 0;padding-left:19px;line-height:1.65;font-size:13px}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.detail-grid div{background:#fff;border:1px solid #eee5d3;border-radius:12px;padding:10px;font-size:12px;line-height:1.5}
-.catalog-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px}
-.sync-extra{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.sync-extra textarea{width:100%;min-height:74px;border:1px solid var(--border);border-radius:11px;padding:10px;resize:vertical}
-@media(max-width:1020px){.catalog-grid{grid-template-columns:repeat(3,1fr)}}
-.collage img{cursor:pointer}.collage img:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.device-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.device-grid div{background:#fff;border:1px solid var(--border);border-radius:13px;padding:11px}.device-grid small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.device-grid b{display:block;margin-top:4px;font-size:13px;overflow-wrap:anywhere}
-.auto-sync{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.auto-sync input{width:100%;border:1px solid var(--border);border-radius:11px;padding:10px;background:#fff}.auto-sync .wide{grid-column:1/-1}
-@media(max-width:820px){.device-grid{grid-template-columns:1fr 1fr}.auto-sync{grid-template-columns:1fr}.catalog-tools{grid-template-columns:1fr 1fr}.catalog-grid{grid-template-columns:1fr 1fr}.catalog-detail{grid-template-columns:1fr}.sync-extra{grid-template-columns:1fr}}
-@media(max-width:520px){.catalog-grid{grid-template-columns:1fr}.exercise-art{height:170px}}
 @media(prefers-reduced-motion:reduce){.exercise-art animate,.exercise-art animateTransform{display:none}}
 </style>
 </head>
@@ -803,30 +855,89 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
     <div class="add-row"><input id="syncServerUrl" type="url" placeholder="Sync server URL (https://life-board-sync.…workers.dev)" style="flex:2"><input id="syncServerPass" type="password" placeholder="Server password" autocomplete="current-password"><button class="btn light" id="syncServerLogin" type="button">Connect server</button><button class="btn" id="syncNow" type="button">Sync now</button><span class="sub" id="syncServerStatus" style="align-self:center"></span></div>
     <div class="section-head" style="margin-top:22px"><h2>Projects <span class="serif">— board, roadmap, workload</span></h2></div>
     <div class="card" id="projectCard">
-      <div class="card-head"><div><h3>Project planning</h3><div class="sub" id="projSummary">Add a project, drop tasks into columns, and check whether next week still fits.</div></div>
-      <button class="btn light" id="projFanOut" type="button">Fan out done</button></div>
-      <div class="proj-tools">
-        <label>New project<input id="projName" placeholder="e.g. Life-board v2" maxlength="60"></label>
-        <label>Capacity h/week<input id="projCapH" type="number" min="1" max="80" value="20"></label>
-        <label>&nbsp;<button class="btn" id="projAdd" type="button" style="width:100%">Add project</button></label>
-        <label>Task for<select id="taskProject"></select></label>
-        <label>&nbsp;<button class="btn light" id="projDelete" type="button" style="width:100%">Delete project</button></label>
-      </div>
-      <div class="proj-tools">
-        <label>New task<input id="taskTitle" placeholder="e.g. Ship weekly calendar drag" maxlength="90"></label>
-        <label>Hours<input id="taskHours" type="number" min="0.5" max="80" step="0.5" value="2"></label>
-        <label>Due<input id="taskDue" type="date"></label>
-        <label>Tag<input id="taskTag" placeholder="Design / Dev / Research" maxlength="24"></label>
-        <label>&nbsp;<button class="btn hot" id="taskAdd" type="button" style="width:100%">Add task</button></label>
-      </div>
-      <div class="proj-filters" id="projFilters" aria-label="Filter by project"></div>
-      <div class="proj-board" id="projBoard" aria-label="Project kanban board. Drag cards between columns."></div>
-      <div class="proj-grid">
-        <div class="card" style="box-shadow:none"><div class="card-head"><div><h3>Roadmap</h3><div class="sub">Next 28 days, by due date</div></div></div><div id="projRoadmap"></div></div>
-        <div class="card" style="box-shadow:none"><div class="card-head"><div><h3>Workload</h3><div class="sub" id="projCapacity">This week vs next week, open task hours</div></div></div><div id="projWorkload"></div></div>
+      <div class="kanbo">
+        <aside class="kanbo-rail" aria-label="Projects">
+          <div class="kanbo-brand"><span class="mark">▦</span><span><b>Projects</b><small>Life-board · Personal</small></span></div>
+          <input class="kanbo-search" id="projSearch" placeholder="Search tasks…" maxlength="60" aria-label="Search project tasks">
+          <nav class="kanbo-railnav">
+            <button type="button" data-rail="mine">◎ My tasks <span class="cnt" id="railMine">0</span></button>
+            <button type="button" data-rail="activity">⌁ Activity <span class="dotlive"></span></button>
+            <button type="button" data-rail="starred">☆ Starred <span class="cnt" id="railStarred">0</span></button>
+          </nav>
+          <div class="kanbo-railhead"><span>PROJECTS</span><button type="button" id="projRailAdd" aria-label="Add project">+</button></div>
+          <div class="kanbo-projects" id="projSideList"></div>
+          <div class="kanbo-wrap" id="projWrap"></div>
+        </aside>
+        <div class="kanbo-main">
+          <div class="kanbo-top">
+            <div>
+              <div class="kanbo-crumb" id="projCrumb">Projects</div>
+              <div class="kanbo-title"><span class="icon">▣</span><h3 id="projTitle">Projects</h3></div>
+              <div class="sub" id="projSummary" class="sub kanbo-summary-wrap" style="margin-top:6px">Add a project, drop tasks into columns, and check whether next week still fits.</div>
+            </div>
+            <div class="kanbo-metrics">
+              <div class="kanbo-metric"><span class="kanbo-ring" id="projRing"><i id="projRingPct">0</i></span><span><small>Sprint progress</small><b id="projPts">0/0 pts</b></span></div>
+              <div class="kanbo-metric"><span><small>Days left</small><b id="projDays">–</b><span class="kanbo-days" id="projDayDots"></span></span></div>
+              <div class="kanbo-avatars" aria-hidden="true"><span style="background:#f7d9c4">L</span><span style="background:#d9e7f3">✦</span><span style="background:#e2f1e4">✓</span></div>
+              <button class="kanbo-invite" id="projInvite" type="button">＋ Invite</button>
+            </div>
+          </div>
+          <div class="kanbo-tabrow">
+            <div class="kanbo-tabs" id="projTabs" role="tablist">
+              <button type="button" class="active" data-proj-tab="board">▦ Board</button>
+              <button type="button" data-proj-tab="timeline">▤ Timeline</button>
+              <button type="button" data-proj-tab="team">👥 Team</button>
+              <button type="button" data-proj-tab="inbox">✉ Inbox<span class="badge" id="projInboxBadge" hidden>0</span></button>
+            </div>
+            <div class="kanbo-scope">
+              <div class="kanbo-seg" id="projScope"><button type="button" class="active" data-proj-scope="all">All</button><button type="button" data-proj-scope="mine">Mine</button><button type="button" data-proj-scope="bugs">Bugs</button></div>
+              <button class="kanbo-new" id="projNewTask" type="button">+ New task</button>
+            </div>
+          </div>
+          <div class="kanbo-composer" id="projComposer">
+            <div class="proj-tools" style="margin-top:0">
+              <label>New project<input id="projName" placeholder="e.g. Life-board v2" maxlength="60"></label>
+              <label>Capacity h/week<input id="projCapH" type="number" min="1" max="80" value="20"></label>
+              <label>&nbsp;<button class="btn" id="projAdd" type="button" style="width:100%">Add project</button></label>
+              <label>Task for<select id="taskProject"></select></label>
+              <label>&nbsp;<button class="btn light" id="projDelete" type="button" style="width:100%">Delete project</button></label>
+            </div>
+            <div class="proj-tools">
+              <label>New task<input id="taskTitle" placeholder="e.g. Ship weekly calendar drag" maxlength="90"></label>
+              <label>Hours<input id="taskHours" type="number" min="0.5" max="80" step="0.5" value="2"></label>
+              <label>Due<input id="taskDue" type="date"></label>
+              <label>Tag<input id="taskTag" placeholder="Design / Dev / Bug" maxlength="24"></label>
+              <label>&nbsp;<button class="btn hot" id="taskAdd" type="button" style="width:100%">Add task</button></label>
+            </div>
+          </div>
+          <div id="projBoardPanel">
+            <div class="kanbo-hero">
+              <div class="kanbo-copilot">
+                <div class="kanbo-orb" aria-hidden="true"></div>
+                <div>
+                  <h4>Copilot <span>✦ Planning next week…</span></h4>
+                  <div class="kanbo-prompt"><span aria-hidden="true">✦</span><input id="projHeroInput" placeholder="Plan next week from the backlog" maxlength="90" aria-label="Quick add a backlog task"><button id="projHeroAdd" type="button" aria-label="Add to backlog">↵</button></div>
+                  <button class="kanbo-read" id="projBacklogChip" type="button"><i>✓</i><span id="projBacklogText">Read 0 backlog items</span></button>
+                </div>
+              </div>
+              <div class="kanbo-capacity">
+                <small id="projCapLabel">Next week capacity</small>
+                <div class="gauge" id="projGauge"><b id="projGaugePct">0%</b></div>
+                <div class="foot"><span id="projCapPts">0 / 0 pts</span><button id="projApply" type="button">Apply plan</button></div>
+              </div>
+            </div>
+            <div class="proj-board" id="projBoard" aria-label="Project kanban board. Drag cards between columns."></div>
+          </div>
+          <div class="kanbo-panel" id="projTimelinePanel">
+            <div class="card" style="box-shadow:none"><div class="card-head"><div><h3>Roadmap</h3><div class="sub">Next 28 days, by due date</div></div></div><div id="projRoadmap"></div></div>
+          </div>
+          <div class="kanbo-panel" id="projTeamPanel">
+            <div class="card" style="box-shadow:none"><div class="card-head"><div><h3>Workload</h3><div class="sub" id="projCapacity">This week vs next week, open task hours</div></div></div><div id="projWorkload"></div></div>
+          </div>
+          <div class="kanbo-panel" id="projInboxPanel"><div id="projInbox"></div></div>
+        </div>
       </div>
     </div>
-
   </section>
 
   <!-- ================= HEALTH ================= -->
@@ -961,9 +1072,6 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
         <div class="add-row"><button class="btn light" id="goalSave">Save goals</button></div>
       </div>
     </div>
-  </section>
-
-
     <div class="grid-mid" style="margin-top:16px">
       <div class="card">
         <div class="card-head"><div><h3>🍎 Apple Health import</h3><div class="sub">Pick the export.xml from the iPhone Health app — parsed here, never uploaded</div></div></div>
@@ -972,29 +1080,9 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
         <button class="btn hot" id="ahApply" disabled>Apply import</button></div>
         <p class="sync-note" id="ahPreview">No file chosen yet. On iPhone: Health app → profile → Export All Health Data, then unzip and pick export.xml.</p>
       </div>
-      <div class="card">
-        <div class="card-head"><div><h3>🔁 Device sync packet</h3><div class="sub">Move your data between phone and PC without an account or server</div></div></div>
-        <p class="sync-note">Export a packet here, import it on the other device. Logs merge by ID (newer edit wins); you see a conflict preview before anything is applied. No cloud, no account — the file is yours.</p>
-        <div class="add-row"><button class="btn" id="syncExport">Export sync packet</button>
-        <label class="btn light" style="display:inline-block;cursor:pointer">Import packet<input type="file" id="syncImport" accept="application/json" hidden></label></div>
-        
-        <div class="sync-extra">
-          <textarea id="syncPaste" placeholder="Paste a sync packet from another device…" aria-label="Paste sync packet"></textarea>
-          <div><button class="btn light" id="syncCopy">Copy packet</button> <button class="btn light" id="syncPasteImport">Import pasted packet</button>
-          <p class="sync-note" id="syncStatus">Packet v4 includes a checksum and record counts. Automatic server sync stays off until an account/server and encryption decision is made.</p></div>
-        </div>
-        <p class="sync-note" id="syncPreview">Packet merge is manual. Encrypted auto-sync below only runs to an HTTPS endpoint you own and control.</p>
-        <div class="auto-sync" id="autoSyncBox">
-          <input class="wide" id="autoSyncUrl" type="url" placeholder="Your HTTPS sync file URL (WebDAV or PUT/GET endpoint)" aria-label="Auto sync endpoint URL">
-          <input id="autoSyncUser" placeholder="Username (optional)" autocomplete="username" aria-label="Auto sync username">
-          <input id="autoSyncPass" type="password" placeholder="Endpoint password / app token (session only)" autocomplete="current-password" aria-label="Auto sync password">
-          <input class="wide" id="autoSyncKey" type="password" placeholder="Encryption passphrase (never sent, session only)" aria-label="Encryption passphrase">
-          <label class="sync-note"><input type="checkbox" id="autoSyncEnabled"> Auto-sync every 5 minutes while this tab is open</label>
-          <span><button class="btn light" id="autoSyncPull">Pull now</button> <button class="btn" id="autoSyncPush">Push now</button></span>
-          <p class="sync-note wide" id="autoSyncStatus">Payload is AES-GCM encrypted in this browser before upload. Password and passphrase stay in session storage only and are cleared when the tab closes. The endpoint must allow CORS PUT/GET.</p>
-        </div>
-      </div>
     </div>
+  </section>
+
 
   <!-- ================= GROWTH ================= -->
   <section class="view" id="view-growth">
@@ -1061,6 +1149,30 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
       <div class="card-head"><div><h3>Search your board</h3><div class="sub">Priorities, plan, workouts, meals, journal and challenges — on this device only</div></div></div>
       <div class="add-row"><input id="globalSearch" placeholder="Search, e.g. squat, protein, exam…" maxlength="60" aria-label="Search your board"></div>
       <div class="search-results" id="searchResults"><p class="sub">Type at least 2 characters.</p></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+<div class="card">
+        <div class="card-head"><div><h3>🔁 Device sync packet</h3><div class="sub">Move your data between phone and PC without an account or server</div></div></div>
+        <p class="sync-note">Export a packet here, import it on the other device. Logs merge by ID (newer edit wins); you see a conflict preview before anything is applied. No cloud, no account — the file is yours.</p>
+        <div class="add-row"><button class="btn" id="syncExport">Export sync packet</button>
+        <label class="btn light" style="display:inline-block;cursor:pointer">Import packet<input type="file" id="syncImport" accept="application/json" hidden></label></div>
+        
+        <div class="sync-extra">
+          <textarea id="syncPaste" placeholder="Paste a sync packet from another device…" aria-label="Paste sync packet"></textarea>
+          <div><button class="btn light" id="syncCopy">Copy packet</button> <button class="btn light" id="syncPasteImport">Import pasted packet</button>
+          <p class="sync-note" id="syncStatus">Packet v4 includes a checksum and record counts. Automatic server sync stays off until an account/server and encryption decision is made.</p></div>
+        </div>
+        <p class="sync-note" id="syncPreview">Packet merge is manual. Encrypted auto-sync below only runs to an HTTPS endpoint you own and control.</p>
+        <div class="auto-sync" id="autoSyncBox">
+          <input class="wide" id="autoSyncUrl" type="url" placeholder="Your HTTPS sync file URL (WebDAV or PUT/GET endpoint)" aria-label="Auto sync endpoint URL">
+          <input id="autoSyncUser" placeholder="Username (optional)" autocomplete="username" aria-label="Auto sync username">
+          <input id="autoSyncPass" type="password" placeholder="Endpoint password / app token (session only)" autocomplete="current-password" aria-label="Auto sync password">
+          <input class="wide" id="autoSyncKey" type="password" placeholder="Encryption passphrase (never sent, session only)" aria-label="Encryption passphrase">
+          <label class="sync-note"><input type="checkbox" id="autoSyncEnabled"> Auto-sync every 5 minutes while this tab is open</label>
+          <span><button class="btn light" id="autoSyncPull">Pull now</button> <button class="btn" id="autoSyncPush">Push now</button></span>
+          <p class="sync-note wide" id="autoSyncStatus">Payload is AES-GCM encrypted in this browser before upload. Password and passphrase stay in session storage only and are cleared when the tab closes. The endpoint must allow CORS PUT/GET.</p>
+        </div>
+      </div>
     </div>
     <div class="card">
       <div class="card" id="deviceCheckCard" style="margin-bottom:16px">
@@ -2625,32 +2737,101 @@ $$('#musclePeriod button').forEach(b => b.onclick = () => { muscleDays = +b.data
 
 
 /* ================= Projects (board / roadmap / workload) ================= */
-const PROJ_COLS=[['backlog','Backlog'],['progress','In progress'],['review','Review'],['done','Done']];
-let projFanned=false;
+const PROJ_COLS=[['backlog','Backlog','◌'],['progress','In progress','◐'],['review','Review','◑'],['done','Done','✓']];
+const PROJ_COLORS=['#e86a4a','#22a35a','#4a90d9','#7c4dff','#d9a441','#cf1f5f'];
+let projFanned=false,projTab='board',projScope='all',projSearch='',projComposerCol='backlog';
 function projWeekRange(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);const s=d.toISOString().slice(0,10);const e=new Date(d);e.setDate(e.getDate()+6);return[s,e.toISOString().slice(0,10)];}
+function projDueLabel(t,today){if(!t.due)return['',''];const diff=Math.round((new Date(t.due)-new Date(today))/864e5);
+  if(t.col!=='done'&&diff<0)return['overdue','⚠ Overdue · '+t.due.slice(5)];
+  if(diff===0)return['today','📅 Today'];if(diff===1)return['tomorrow','📅 Tomorrow'];
+  return['','📅 '+new Date(t.due+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'} )];}
 function renderProjects(){
   const board=$('#projBoard'); if(!board) return;
   const sel=$('#taskProject'); const cur=sel.value;
   sel.innerHTML=S.projects.length?S.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join(''):'<option value="">Add a project first</option>';
   if(S.projects.some(p=>p.id===cur)) sel.value=cur;
-  $('#projFilters').innerHTML=['all',...S.projects.map(p=>p.id)].map(id=>{
-    const label=id==='all'?'All projects':esc(S.projects.find(p=>p.id===id).name);
-    return `<button class="chip ${S.projectFilter===id?'dark':''}" data-proj-filter="${id}">${label}</button>`;}).join('');
-  $$('[data-proj-filter]').forEach(b=>b.onclick=()=>{S.projectFilter=b.dataset.projFilter;save();renderProjects();});
-  const tasks=S.projectTasks.filter(t=>S.projectFilter==='all'||t.projectId===S.projectFilter);
+  else if(S.projectFilter!=='all'&&S.projects.some(p=>p.id===S.projectFilter)) sel.value=S.projectFilter;
   const today=todayISO();
-  board.innerHTML=PROJ_COLS.map(([col,label])=>{
+  const selected=S.projects.find(p=>p.id===S.projectFilter)||null;
+  // inner rail: search counts + project rows with progress
+  const openAll=S.projectTasks.filter(t=>t.col!=='done');
+  $('#railMine').textContent=openAll.length;
+  $('#railStarred').textContent=S.projectTasks.filter(t=>t.col==='done').length;
+  $('#projSideList').innerHTML=S.projects.length?S.projects.map((p,i)=>{
+    const list=S.projectTasks.filter(t=>t.projectId===p.id);
+    const done=list.filter(t=>t.col==='done').length;
+    const pct=list.length?Math.round(done/list.length*100):0;
+    const open=list.length-done;
+    return `<button type="button" class="kanbo-proj ${S.projectFilter===p.id?'active':''}" data-proj-filter="${p.id}">
+      <span class="row"><span class="pdot" style="background:${PROJ_COLORS[i%PROJ_COLORS.length]}"></span><b>${esc(p.name)}</b><span class="pct">${pct}%</span></span>
+      <span class="track"><i style="width:${pct}%;background:${PROJ_COLORS[i%PROJ_COLORS.length]}"></i></span>
+      <small>${open} open · cap ${p.capacityH||0}h/wk</small></button>`;}).join('')
+    :'<p class="sub" style="padding:4px 6px">No projects yet — tap + to add the first one.</p>';
+  $$('[data-proj-filter]').forEach(b=>b.onclick=()=>{S.projectFilter=S.projectFilter===b.dataset.projFilter?'all':b.dataset.projFilter;save();renderProjects();});
+  const [w0,w1]=projWeekRange(0);
+  const fmtD=d=>new Date(d+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  const overdue=S.projectTasks.filter(t=>t.col!=='done'&&t.due&&t.due<today);
+  $('#projWrap').innerHTML=`<b>This week wraps ${fmtD(w1)}</b><p>${openAll.length} task(s) to go${overdue.length?` · ${overdue.length} overdue`:''}. ${openAll.length?'Keep the board moving.':'Board is clear.'}</p>
+    <div class="segs">${[0,1,2,3,4,5,6].map(i=>{const d=new Date(w0+'T00:00');d.setDate(d.getDate()+i);return `<i class="${d.toISOString().slice(0,10)<=today?'on':''}"></i>`;}).join('')}</div>
+    <small><span>${fmtD(w0)} – ${fmtD(w1)}</span><span>${S.projectTasks.length?Math.round(S.projectTasks.filter(t=>t.col==='done').length/S.projectTasks.length*100):0}%</span></small>`;
+  // header
+  $('#projCrumb').innerHTML=`Projects <span>›</span> This week · ${fmtD(w0)} – ${fmtD(w1)} <span class="kanbo-ontrack">● ${overdue.length?'At risk':'On track'}</span>`;
+  $('#projTitle').textContent=selected?selected.name:'All projects';
+  const scoped=S.projectTasks.filter(t=>S.projectFilter==='all'||t.projectId===S.projectFilter);
+  const totalPts=scoped.reduce((a,t)=>a+(+t.hours||0),0);
+  const donePts=scoped.filter(t=>t.col==='done').reduce((a,t)=>a+(+t.hours||0),0);
+  const pct=totalPts?Math.round(donePts/totalPts*100):0;
+  $('#projRing').style.setProperty('--p',pct+'%');$('#projRingPct').textContent=pct;
+  $('#projPts').textContent=`${donePts}/${totalPts} pts`;
+  const daysLeft=Math.max(0,Math.round((new Date(w1)-new Date(today))/864e5)+1);
+  $('#projDays').textContent=`${daysLeft} of 7`;
+  $('#projDayDots').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=new Date(w0+'T00:00');d.setDate(d.getDate()+i);const iso=d.toISOString().slice(0,10);return `<i class="${iso<today?'on':iso===today?'hot':''}"></i>`;}).join('');
+  const badge=$('#projInboxBadge');badge.hidden=!overdue.length;badge.textContent=overdue.length;
+  // tabs + panels
+  $$('#projTabs [data-proj-tab]').forEach(b=>b.classList.toggle('active',b.dataset.projTab===projTab));
+  $$('#projScope [data-proj-scope]').forEach(b=>b.classList.toggle('active',b.dataset.projScope===projScope));
+  $('#projBoardPanel').style.display=projTab==='board'?'':'none';
+  $('#projTimelinePanel').classList.toggle('open',projTab==='timeline');
+  $('#projTeamPanel').classList.toggle('open',projTab==='team');
+  $('#projInboxPanel').classList.toggle('open',projTab==='inbox');
+  // hero capacity: open hours vs weekly capacity
+  const cap=selected?(+selected.capacityH||0):S.projects.reduce((a,p)=>a+(+p.capacityH||0),0);
+  const openH=scoped.filter(t=>t.col!=='done').reduce((a,t)=>a+(+t.hours||0),0);
+  const capPct=cap?Math.min(100,Math.round(openH/cap*100)):0;
+  $('#projGauge').style.setProperty('--p',(capPct/2)+'%');
+  $('#projGaugePct').textContent=capPct+'%';
+  $('#projCapPts').textContent=`${openH} / ${cap} pts`;
+  $('#projCapLabel').textContent=(selected?selected.name+' capacity':'Next week capacity');
+  const backlogN=scoped.filter(t=>t.col==='backlog').length;
+  $('#projBacklogText').textContent=`Read ${backlogN} backlog item${backlogN===1?'':'s'}`;
+  // board tasks: project + search + scope filters
+  let tasks=scoped;
+  if(projScope==='bugs')tasks=tasks.filter(t=>/bug/i.test(t.tag||''));
+  if(projSearch)tasks=tasks.filter(t=>(t.title+' '+(t.tag||'')).toLowerCase().includes(projSearch));
+  board.innerHTML=PROJ_COLS.map(([col,label,icon])=>{
     const list=tasks.filter(t=>t.col===col);
-    const hrs=list.reduce((a,t)=>a+(+t.hours||0),0);
+    const shipped=col==='done'?`<div class="proj-shipped"><small>🚀 Shipped this week</small><div><b>${scoped.filter(t=>t.col==='done').length}</b> <span class="sub">done · ${donePts} pts</span></div>
+      <div class="bars">${PROJ_COLS.map(([c])=>{const n=scoped.filter(t=>t.col===c).length;const mx=Math.max(1,...PROJ_COLS.map(([x])=>scoped.filter(t=>t.col===x).length));return `<i style="height:${Math.max(14,n/mx*100)}%" title="${c}: ${n}"></i>`;}).join('')}<i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i></div>
+      <div class="blabels"><span>${fmtD(w0)}</span><span>See all</span><span>Today</span></div></div>`:'';
     return `<div class="proj-col ${col} ${col==='done'&&projFanned?'fanned':''}" data-proj-col="${col}">
-      <h4>${label}<span>${list.length}</span></h4><div class="col-sub">${hrs}h planned</div>
-      ${list.length?list.map(t=>{const p=S.projects.find(x=>x.id===t.projectId);const ci=PROJ_COLS.findIndex(c=>c[0]===col);
-        return `<article class="proj-task" draggable="true" data-task="${t.id}">
-        <b>${esc(t.title)}</b>
-        <div class="meta"><span>${esc(p?p.name:'Project')}</span>${t.tag?`<span>${esc(t.tag)}</span>`:''}<span>${+t.hours||0}h</span>${t.due?`<span class="${t.due<today&&col!=='done'?'overdue':''}">${t.due}</span>`:''}</div>
+      <div class="proj-colhead"><span class="cicon">${icon}</span><h4>${label}</h4><span class="ccnt">${list.length}</span>
+      ${col==='done'?`<button type="button" class="fanout" id="projFanOut">Fan out ⌄</button>`:`<button type="button" data-col-add="${col}" aria-label="Add task to ${label}">+</button><button type="button" aria-label="${label} options">···</button>`}</div>
+      ${list.length?list.map((t,ti)=>{const p=S.projects.find(x=>x.id===t.projectId);const ci=PROJ_COLS.findIndex(c=>c[0]===col);
+        const [dueCls,dueTxt]=projDueLabel(t,today);
+        const segs=6,on=col==='done'?6:Math.max(1,Math.round((ci+1)/4*6));
+        return `<article class="proj-task ${col==='done'?'done-task':''} ${col==='progress'&&ti===0?'editing':''}" draggable="true" data-task="${t.id}">
+        ${col==='progress'&&ti===0?'<span class="editing-tag">● You are editing ···</span>':''}
+        <div class="tags"><span style="background:#e6defc;color:#5b4bc4">${esc(t.tag||'Task')}</span><span style="background:#fdf0b8;color:#7a5b00">${esc(p?p.name:'Project')}</span><span class="tid">LB-${String(S.projectTasks.indexOf(t)+101)}</span></div>
+        <b>${col==='done'?'✅ ':''}${esc(t.title)}</b>
+        <div class="segs">${Array.from({length:segs},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div>
+        <div class="seglabel">${on}/${segs}</div>
+        <div class="meta">${dueTxt?`<span class="due ${dueCls}">${dueTxt}</span>`:''}<span>◷ ${+t.hours||0}h</span><span class="avatar" style="background:#f7d9c4">L</span></div>
         <div class="ops">${ci>0?`<button data-task-move="${t.id}|-1" aria-label="Move left">‹</button>`:''}${ci<3?`<button data-task-move="${t.id}|1" aria-label="Move right">›</button>`:''}<button data-task-del="${t.id}">Delete</button></div>
         </article>`;}).join(''):'<div class="proj-empty">Drop cards here</div>'}
+      ${shipped}
     </div>`;}).join('');
+  const fan=$('#projFanOut');if(fan)fan.onclick=()=>{projFanned=!projFanned;renderProjects();};
+  $$('[data-col-add]').forEach(b=>b.onclick=()=>{projComposerCol=b.dataset.colAdd;$('#projComposer').classList.add('open');$('#taskTitle').focus();toast('New task will land in '+b.dataset.colAdd+'.');});
   $$('.proj-task').forEach(card=>{
     card.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',card.dataset.task);e.dataTransfer.effectAllowed='move';});
   });
@@ -2664,6 +2845,11 @@ function renderProjects(){
   $$('[data-task-move]').forEach(b=>b.onclick=()=>{const[id,dir]=b.dataset.taskMove.split('|');const t=S.projectTasks.find(x=>x.id===id);if(!t)return;
     const ci=PROJ_COLS.findIndex(c=>c[0]===t.col);t.col=PROJ_COLS[Math.min(3,Math.max(0,ci+ +dir))][0];save();renderProjects();});
   $$('[data-task-del]').forEach(b=>b.onclick=()=>deleteWithUndo(S.projectTasks,b.dataset.taskDel,'Task'));
+  // Inbox: overdue first, then backlog
+  const inbox=[...overdue,...scoped.filter(t=>t.col==='backlog'&&!overdue.includes(t))];
+  $('#projInbox').innerHTML=inbox.length?inbox.map(t=>`<div class="kanbo-inbox-row"><span>${t.due&&t.due<today&&t.col!=='done'?'⚠':'✉'}</span><b>${esc(t.title)}</b><span class="sub">${esc(t.tag||'')} ${t.due?'· '+t.due:''} · ${+t.hours||0}h</span><button class="btn light" data-inbox-start="${t.id}" type="button">Start</button></div>`).join('')
+    :'<p class="sub">Inbox clear — nothing overdue, nothing waiting in backlog.</p>';
+  $$('[data-inbox-start]').forEach(b=>b.onclick=()=>{const t=S.projectTasks.find(x=>x.id===b.dataset.inboxStart);if(t){t.col='progress';save();projTab='board';renderProjects();toast('Moved to In progress.');}});
   // Roadmap: next 28 days
   const horizon=new Date();horizon.setDate(horizon.getDate()+28);const horizonISO=horizon.toISOString().slice(0,10);
   const road=tasks.filter(t=>t.col!=='done'&&t.due&&t.due<=horizonISO).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,8);
@@ -2676,10 +2862,10 @@ function renderProjects(){
   const [s0,e0]=projWeekRange(0),[s1,e1]=projWeekRange(1);
   const open=S.projectTasks.filter(t=>t.col!=='done');
   const sum=(list,a,b)=>list.filter(t=>t.due&&t.due>=a&&t.due<=b).reduce((x,t)=>x+(+t.hours||0),0);
-  const cap=S.projects.reduce((a,p)=>a+(+p.capacityH||0),0);
+  const capAll=S.projects.reduce((a,p)=>a+(+p.capacityH||0),0);
   const thisH=sum(open,s0,e0),nextH=sum(open,s1,e1);
-  $('#projCapacity').textContent=`This week ${thisH}h · next week ${nextH}h · capacity ${cap||0}h/week${cap&&nextH>cap?' — next week is over capacity':''}`;
-  $('#projSummary').textContent=S.projects.length?`${S.projects.length} project(s) · ${open.length} open task(s) · ${tasks.filter(t=>t.col==='done').length} done. Drag cards between columns.`:'Add a project, drop tasks into columns, and check whether next week still fits.';
+  $('#projCapacity').textContent=`This week ${thisH}h · next week ${nextH}h · capacity ${capAll||0}h/week${capAll&&nextH>capAll?' — next week is over capacity':''}`;
+  $('#projSummary').textContent=S.projects.length?`${S.projects.length} project(s) · ${open.length} open task(s) · ${scoped.filter(t=>t.col==='done').length} done. Drag cards between columns.`:'Add a project, drop tasks into columns, and check whether next week still fits.';
   $('#projWorkload').innerHTML=S.projects.length?S.projects.map(p=>{
     const list=open.filter(t=>t.projectId===p.id);const a=sum(list,s0,e0),b=sum(list,s1,e1);const max=Math.max(a,b,p.capacityH||1,1);
     return `<div class="work-row"><b>${esc(p.name)}</b> <span class="sub">this ${a}h · next ${b}h · cap ${p.capacityH||0}h</span>
@@ -2687,12 +2873,13 @@ function renderProjects(){
     :'<p class="sub">No projects yet — workload appears once tasks have hours and due dates.</p>';
 }
 function addProject(){const name=$('#projName').value.trim();if(!name)return toast('Name the project first.');
-  S.projects.push({id:uid(),name,capacityH:Math.min(80,Math.max(1,+$('#projCapH').value||20))});
+  const p={id:uid(),name,capacityH:Math.min(80,Math.max(1,+$('#projCapH').value||20))};
+  S.projects.push(p);S.projectFilter=p.id;
   $('#projName').value='';save();renderProjects();toast('Project added.');}
 function addProjectTask(){const title=$('#taskTitle').value.trim();const pid=$('#taskProject').value;
   if(!S.projects.length)return toast('Add a project first.');if(!title)return toast('Name the task first.');
-  S.projectTasks.push({id:uid(),projectId:pid,title,col:'backlog',hours:Math.min(80,Math.max(0.5,+$('#taskHours').value||2)),due:$('#taskDue').value||'',tag:$('#taskTag').value.trim()});
-  $('#taskTitle').value='';$('#taskTag').value='';save();renderProjects();toast('Task added to Backlog.');}
+  S.projectTasks.push({id:uid(),projectId:pid,title,col:projComposerCol,hours:Math.min(80,Math.max(0.5,+$('#taskHours').value||2)),due:$('#taskDue').value||'',tag:$('#taskTag').value.trim()});
+  $('#taskTitle').value='';$('#taskTag').value='';save();renderProjects();toast('Task added to '+projComposerCol+'.');}
 
 function renderAll() {
   renderGreeting(); renderWeekMini(); renderPriorities(); renderHabits(); renderRings();
@@ -2707,11 +2894,33 @@ $('#projAdd')?.addEventListener('click',addProject);
 $('#taskAdd')?.addEventListener('click',addProjectTask);
 $('#projName')?.addEventListener('keydown',e=>{if(e.key==='Enter')addProject();});
 $('#taskTitle')?.addEventListener('keydown',e=>{if(e.key==='Enter')addProjectTask();});
-$('#projFanOut')?.addEventListener('click',()=>{projFanned=!projFanned;renderProjects();});
 $('#projDelete')?.addEventListener('click',()=>{const pid=$('#taskProject').value;const p=S.projects.find(x=>x.id===pid);if(!p)return toast('No project selected.');
   const removedTasks=S.projectTasks.filter(t=>t.projectId===pid);S.projects=S.projects.filter(x=>x.id!==pid);S.projectTasks=S.projectTasks.filter(t=>t.projectId!==pid);
   if(S.projectFilter===pid)S.projectFilter='all';save();renderProjects();
   toast('Project deleted.',()=>{S.projects.push(p);S.projectTasks.push(...removedTasks);save();renderProjects();});});
+$$('#projTabs [data-proj-tab]').forEach(b=>b.onclick=()=>{projTab=b.dataset.projTab;renderProjects();});
+$$('#projScope [data-proj-scope]').forEach(b=>b.onclick=()=>{projScope=b.dataset.projScope;renderProjects();});
+$$('[data-rail]').forEach(b=>b.onclick=()=>{if(b.dataset.rail==='activity'){projTab='inbox';}else if(b.dataset.rail==='starred'){projTab='board';}else{projScope='mine';projTab='board';}renderProjects();});
+$('#projNewTask')?.addEventListener('click',()=>{projComposerCol='backlog';$('#projComposer').classList.toggle('open');$('#taskTitle').focus();});
+$('#projRailAdd')?.addEventListener('click',()=>{$('#projComposer').classList.add('open');$('#projName').focus();});
+$('#projSearch')?.addEventListener('input',e=>{projSearch=e.target.value.trim().toLowerCase();const v=e.target.value;renderProjects();const el=$('#projSearch');el.value=v;el.focus();el.setSelectionRange(v.length,v.length);});
+function heroAdd(){const title=$('#projHeroInput').value.trim();if(!title)return toast('Type a task first.');
+  const pid=(S.projectFilter!=='all'&&S.projects.some(p=>p.id===S.projectFilter))?S.projectFilter:(S.projects[0]&&S.projects[0].id);
+  if(!pid)return toast('Add a project first.');
+  S.projectTasks.push({id:uid(),projectId:pid,title,col:'backlog',hours:2,due:'',tag:'Plan'});
+  $('#projHeroInput').value='';save();renderProjects();toast('Added to Backlog.');}
+$('#projHeroAdd')?.addEventListener('click',heroAdd);
+$('#projHeroInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')heroAdd();});
+$('#projBacklogChip')?.addEventListener('click',()=>{projTab='inbox';renderProjects();});
+$('#projApply')?.addEventListener('click',()=>{
+  const scoped=S.projectTasks.filter(t=>S.projectFilter==='all'||t.projectId===S.projectFilter);
+  const cap=S.projectFilter!=='all'?(+(S.projects.find(p=>p.id===S.projectFilter)||{}).capacityH||0):S.projects.reduce((a,p)=>a+(+p.capacityH||0),0);
+  if(!cap)return toast('Set a weekly capacity first.');
+  let load=scoped.filter(t=>t.col==='progress'||t.col==='review').reduce((a,t)=>a+(+t.hours||0),0);
+  let moved=0;
+  for(const t of scoped.filter(t=>t.col==='backlog')){if(load+(+t.hours||0)<=cap){t.col='progress';load+=(+t.hours||0);moved++;}}
+  save();renderProjects();toast(moved?`Plan applied — ${moved} task(s) moved to In progress (${load}/${cap}h).`:'Nothing fits the remaining capacity.');});
+$('#projInvite')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('Board link copied.');}catch(e){toast(location.href);}});
 $('#setupRoutines')?.addEventListener('click', addStarterRoutines); $('#starterRoutinesBtn')?.addEventListener('click', addStarterRoutines);
 $('#setupHabits')?.addEventListener('click', addSuggestedHabits);
 /* Account sync via the free Cloudflare Workers server in server/ (SPEC 3.15).

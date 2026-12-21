@@ -247,13 +247,12 @@
 - 주간 시간 그리드(기능만 애플/구글 캘린더식, 디자인은 Life-board 유지): 시간 거터+7일 열, 오늘 열·현재 시각선, 일정 블록의 시작/길이 비례 배치, 겹침 레인, Pointer Events 기반 마우스·터치 드래그 이동(15분 스냅, 고스트, 드롭 하이라이트, 실행 취소), 하단 가장자리 드래그 길이 조절, 템플릿 칩 드래그로 생성/탭으로 폼 채우기, 빈 슬롯 탭으로 날짜·시간 채우기, 포커스 블록 화살표 이동·Enter 완료·Delete 삭제. 모바일은 시간 거터 고정 + 가로 스크롤이다.
 - 캘린더 연동 가능한 범위: 전체 일정 `.ics` 내보내기(Apple/Google Calendar 가져오기용), `.ics` 가져오기(중복 제외), 일정 블록별 Google Calendar 추가 링크(GCal ↗). 계정 자동 동기화 차단 조건: Google은 OAuth 클라이언트+토큰 보관 서버, Apple은 CalDAV 자격/앱 암호와 서버 중계가 필요해 정적 단일 HTML·무서버 구조에서는 안전하게 구현할 수 없다. 가짜 연동을 만들지 않으며, lee가 OAuth/CalDAV 서버 운영을 승인하면 별도 단계로 진행한다.
 
-### 3.14 프로젝트 계획: 칸반 보드·로드맵·워크로드 (2026-12-22 lee 지시)
-- 레퍼런스: buildindex.dev Kanbo 릴스(2026-12-18) 실제 썸네일 프레임 확인 — Backlog/In progress/Review/Done 4열 칸반, 스프린트 용량 게이지, 타임라인/로드맵, 팀 워크로드(예약 시간·완료율) 비교. 문장·화면·코드는 복사하지 않고 기능 구성만 Life-board 레이아웃/색(크림 카드, 파스텔 열)으로 번역했다.
-- 위치: Plan 화면 하단 Projects 섹션. 프로젝트 추가(이름+주당 용량 h), 프로젝트 필터 칩, 프로젝트 삭제(작업 포함, 실행 취소).
-- 작업: 제목·시간(h)·마감일·태그로 Backlog에 추가(Enter 제출). 카드 드래그앤드롭으로 열 이동, 모바일은 ‹ › 버튼 이동, 삭제 실행 취소, 마감 지난 작업 표시, 열별 작업 수·계획 시간 합계.
-- Fan out done: Done 열 카드를 부채꼴로 펼쳐 완료를 한눈에 본다(reduced-motion 존중).
-- 로드맵: 마감 있는 열린 작업을 향후 28일 막대로 표시(마감일 순 최대 8개).
-- 워크로드: 이번 주 vs 다음 주 열린 작업 시간 합계와 프로젝트별 막대, 주당 용량 대비 초과 경고. "다음 주도 한 건 더 받을 수 있는가"를 숫자로 답한다.
+### 3.14 프로젝트 계획: Kanbo 레퍼런스 구성 재구현 (2026-12-22 lee 피드백)
+- 레퍼런스: buildindex.dev Kanbo 릴스(2026-12-18) 실제 프레임을 확대 분석했다. 이전 구현은 폼+4열만 있어 구성이 다르다는 lee 피드백으로 전체를 다시 만들었다. 문장·코드·이미지는 복사하지 않고 구성/배치/버튼 위치를 Life-board 데이터로 재현했다.
+- 구성(왼쪽→오른쪽, 위→아래): 내부 프로젝트 레일(검색, My tasks/Activity/Starred 카운트, PROJECTS +, 프로젝트별 색 점·완료율·진행바·open 수, 하단 "This week wraps" 카드) → 메인 헤더(브레드크럼+On track/At risk 칩, 큰 프로젝트 제목, Sprint progress 링+pts, Days left+요일 점, 아바타, 검은 Invite pill) → 탭 행(Board/Timeline/Team/Inbox+연체 배지, 오른쪽 All/Mine/Bugs 세그먼트+검은 + New task) → 히어로 행(Copilot 그라데이션 패널: 점묘 오브, Planning 칩, 프롬프트 입력+검은 ↵ 버튼, "Read N backlog items" 칩 / 보라색 capacity 게이지+Apply plan) → 파스텔 4열(Backlog 보라/In progress 파랑/Review 노랑/Done 초록, 열 헤더 아이콘·카운트 pill·+/···, Done은 Fan out pill).
+- 카드: 태그 칩 2개+LB-ID, 제목, 6칸 세그먼트 진행바+분수, 날짜 칩(Today/Tomorrow/Overdue), 시간, 아바타, ‹ › 이동·삭제. In progress 첫 카드는 보라 테두리+"You are editing" 태그. Done 카드는 겹친 스택 그림자, 열 하단에 Shipped this week 막대 차트.
+- 기능 연결: 레일 프로젝트 클릭=필터(재클릭=전체), 검색=카드 필터, 탭 전환(Board/Timeline=로드맵/Team=워크로드/Inbox=연체+백로그 목록에서 Start), Bugs=태그 필터, + New task/열 +=컴포저 열기(해당 열에 추가), Copilot 프롬프트=백로그 빠른 추가, Read backlog=Inbox 열기, Apply plan=용량 안에서 백로그를 In progress로 이동, Invite=보드 링크 복사, Fan out=Done 부채꼴. 드래그앤드롭 열 이동 유지.
+- 섹션 위치 수정(2026-12-22 lee 피드백): Apple Health import와 Device sync packet이 어떤 `.view`에도 속하지 않아 모든 메뉴 아래 푸터처럼 떠 있던 것을, Apple Health import는 Health log 메뉴 안으로, Device sync packet(+암호화 자동 동기화)은 Growth 메뉴의 Device check 위로 이동했다. 다른 메뉴에서는 보이지 않는다.
 - 데이터: `S.projects[]`, `S.projectTasks[]`, `S.projectFilter`. 초기 더미 없음(빈 상태). 동기화 패킷 병합·전역 검색에 포함. 외부 전송 없음.
 
 ### 3.15 동기화 서버: 구글/애플 캘린더 계정 연동 (2026-12-22 lee 지시, 무료 조건)

@@ -23,7 +23,7 @@ check(`no duplicate ids (${ids.length} ids)`, dup.length === 0);
 for (const token of ['Life-board', 'view-today', 'view-plan', 'view-health', 'view-growth', 'view-pose',
   'setupCard', 'globalSearch', 'dataHealth', 'manifest.webmanifest', 'prefers-reduced-motion',
   'routineList', 'activeStrength', 'muscleHeatmap', 'prList', 'strengthActivity', 'Superset', 'Warm-up',
-  'BODY_PATHS', 'bodyMap', 'data-body-figure', 'MuscleMap', 'AGPL-3.0', 'exerciseCatalogCard', 'catalogGrid', 'EXERCISE_CATALOG', 'exerciseArt', 'Original animated guide', 'makeSyncPacket', 'syncChecksum', 'collagePhotos', 'deviceCheckCard', 'autoSyncUrl', 'life-board-encrypted-sync', 'icon-192.png', 'emptyState', 'normalizeState', 'quickInput', 'parseQuickPlan', 'cal-grid', 'data-plan-event', 'planToICS', 'parseICS', 'googleCalUrl', 'addStarterRoutines', 'addSuggestedHabits', 'projectCard', 'projBoard', 'renderProjects', 'projectTasks', 'Fan out done', 'Roadmap', 'Workload']) {
+  'BODY_PATHS', 'bodyMap', 'data-body-figure', 'MuscleMap', 'AGPL-3.0', 'exerciseCatalogCard', 'catalogGrid', 'EXERCISE_CATALOG', 'exerciseArt', 'Original animated guide', 'makeSyncPacket', 'syncChecksum', 'collagePhotos', 'deviceCheckCard', 'autoSyncUrl', 'life-board-encrypted-sync', 'icon-192.png', 'emptyState', 'normalizeState', 'quickInput', 'parseQuickPlan', 'cal-grid', 'data-plan-event', 'planToICS', 'parseICS', 'googleCalUrl', 'addStarterRoutines', 'addSuggestedHabits', 'projectCard', 'projBoard', 'renderProjects', 'projectTasks', 'Fan out','kanbo-rail','kanbo-copilot','kanbo-capacity','projHeroInput','projApply', 'Roadmap', 'Workload']) {
   check(`contains ${token}`, html.includes(token));
 }
 check('no seed/pseudo dummy data', !/seedState|seedRoutines|seedStrengthSessions|pseudoLevel/.test(html));

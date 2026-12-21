@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — Kanbo-composition project board + section placement fix
+- rebuild: project section now matches the Kanbo reel frame composition — inner project rail (search, My tasks/Activity/Starred, per-project progress rows, week-wrap card), sprint header (breadcrumb, progress ring, days-left dots, Invite), Board/Timeline/Team/Inbox tabs with All/Mine/Bugs segment and + New task, Copilot hero with dotted orb + prompt + backlog chip beside a purple capacity gauge with Apply plan, pastel columns with icon/count headers, tag+ID cards with segmented progress and date chips, Done stack + shipped chart
+- feat: tabs actually switch (Timeline roadmap, Team workload, Inbox overdue/backlog with Start), search filters cards, column + adds into that column, Copilot prompt quick-adds to backlog, Apply plan moves backlog into In progress within capacity
+- fix: Apple Health import and Device sync packet were outside every view and showed under all menus like a footer — moved into Health log and Growth (above Device check) respectively
+- docs: SPEC §3.14 rewritten in the same commit; service worker cache v8
+
 ## 2026-12-22 — free sync server for Google/Apple Calendar account sync
 - feat: `server/` Cloudflare Workers (free tier) + D1 (free tier) sync server — single-operator password + signed session cookie, Google OAuth (calendar.events, offline refresh) and Apple CalDAV (app-specific password), credentials AES-GCM-encrypted at rest in D1, cron trigger, `POST /api/sync` upserts plan events to every connected calendar (SPEC §3.15)
 - feat: Plan screen gains sync-server connect (URL + password) and Sync now; browser never holds calendar credentials
