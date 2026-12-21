@@ -56,4 +56,28 @@ openGym's exercise stills and animations are licensed by Gym visual
 (© Aliaksandr Makatserchyk, gymvisual.com) for use within openGym only.
 That license is separate from the AGPL and does not permit reuse in
 independent apps, so **no Gym visual photo or animation is included in
-Life-board**. Exercise visuals here are the muscle map and text chips only.
+Life-board** from openGym.
+
+## ExerciseGymGifsDB — external catalogue previews
+
+Selected built-in exercises reference the public ExerciseGymGifsDB v1.1.0
+jsDelivr URLs. No GIF is copied into this repository or cached for offline use.
+Unmatched or unavailable GIFs show Life-board's original SVG. Workout records
+are not sent to the CDN, but the browser requests the displayed asset URLs.
+
+The upstream maintainer does not own the GIFs or grant reuse rights. Those
+rights remain with the respective owners; treat public API availability and
+permission to redistribute the media as separate questions.
+https://github.com/JahelCuadrado/ExerciseGymGifsDB#licencia
+
+## openGym exercise catalogue data (AGPL-3.0)
+
+Life-board adapts the user-facing English exercise names and taxonomy from
+openGym by Duarte Santos, licensed under AGPL-3.0. Pinned source:
+https://github.com/DuarteSantos8/openGym/tree/1160bc003c7f568482331a089dcba18e6a472036/catalogue
+
+The 5,632 rows in `vendor/opengym/exercise-catalogue.js` represent the items
+openGym exposes as distinct exercises; its media-only variant aliases are not
+separate exercises. Imported rows are namespaced, preserve the original source
+IDs, and include an optional ExerciseGymGifsDB path only for unique matches by
+normalized name and equipment. No openGym media or media links are included.
