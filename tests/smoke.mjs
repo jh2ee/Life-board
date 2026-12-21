@@ -21,7 +21,8 @@ check(`no duplicate ids (${ids.length} ids)`, dup.length === 0);
 
 // Required product surface
 for (const token of ['Life-board', 'view-today', 'view-plan', 'view-health', 'view-growth', 'view-pose',
-  'setupCard', 'globalSearch', 'dataHealth', 'manifest.webmanifest', 'prefers-reduced-motion']) {
+  'setupCard', 'globalSearch', 'dataHealth', 'manifest.webmanifest', 'prefers-reduced-motion',
+  'routineList', 'activeStrength', 'muscleHeatmap', 'prList', 'strengthActivity', 'Superset', 'Warm-up']) {
   check(`contains ${token}`, html.includes(token));
 }
 check('discarded hybrid garden absent', !/softhour|orchard/i.test(html));

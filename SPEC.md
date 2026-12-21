@@ -193,3 +193,13 @@
 - 미확인: lee 실기기 화면, 실제 운동 영상 자세 정확도, 실제 Apple Health 파일, GitHub Pages 배포 여부(lee 결정).
 
 - Phase 5 Effects: 레퍼런스 릴스(code.xr Dashboard V22)의 글래스모피즘·파란 글로우·광택 pill 내비 느낌을 자체 CSS/JS로 구현. 카드 포인터 스포트라이트, 샤인 스윕, 활성 내비 블루 글로우, 모바일 내비 블러. reduced-motion 존중, hover는 fine pointer만, 모바일은 그림자 축소·플로팅 애니메이션 끔.
+
+
+### 3.7 Strength studio (openGym-inspired, own implementation)
+- 레퍼런스 릴스의 openGym 기능군(루틴·가이드 운동·세트/슈퍼세트/워밍업·근육 히트맵·PR·활동 히트맵)을 Life-board 디자인 언어(크림 카드·브라운/핑크/그린 토큰·Fraunces 제목)로 번역해 Health 화면 상단에 구현한다. 외부 툴의 코드·자산·문장은 가져오지 않는다.
+- 루틴: 기본 루틴 3종(Pull + chest / Lower strength / Push + arms), 시작·삭제(실행취소), 빈 세션에서 만든 구성을 새 루틴으로 저장.
+- 가이드 운동: 종목 추가(직접 입력·빠른 추가 칩), 근육 부위, 슈퍼세트 그룹(A/B/C, 같은 문자끼리 묶음 표시), 워밍업/본세트 추가·삭제, kg·reps 인라인 수정, 세트 완료 체크 시 90초 휴식 타이머 자동 시작(60/90/180초 수동 선택 가능), 세션 취소·완료 저장.
+- 볼륨/PR: 본세트 완료분만 볼륨(kg×reps)과 PR에 반영하고 워밍업은 제외한다. PR은 종목별 최대 kg×reps, 추정 1RM(Epley), 날짜를 표시하며 완료 시 새 PR을 토스트로 알린다.
+- 근육 히트맵: 최근 7/28일 부위별 본세트 볼륨·세트 수를 전면/후면 SVG와 막대로 표시한다. 진행 중 세션의 완료 세트도 포함한다.
+- 활동 히트맵: 최근 12주 일별 근력 볼륨 강도. 완료 세션은 기존 Workout 로그·주간 리포트(Strength volume)·전역 검색·동기화 패킷 병합(routines/strengthSessions)에도 반영한다.
+- 데이터: `routines`, `strengthSessions`, `activeStrength`를 기존 localStorage 스키마에 추가하고, 기존 사용자는 기본 루틴만 마이그레이션받는다. 서버·계정 없음.

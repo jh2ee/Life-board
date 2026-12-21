@@ -40,3 +40,9 @@ Goals/design/phase process: `PRODUCT.md`. History: `CHANGELOG.md`.
 - Backup health (records, storage, last backup), Today setup checklist, global search
 - Keyboard 1–5 / `/`, skip link, reduced-motion, PWA manifest + offline shell
 - Verify: `node tests/smoke.mjs`
+
+## Strength studio (2026-12-22)
+Health view now opens with routines, a guided workout (warm-up/working sets,
+superset groups, rest timer), a 7/28-day muscle heatmap, PRs with estimated
+1RM, and a 12-week activity heatmap — same cream planner design language.
+Finished sessions also appear in the Workout log and weekly report.

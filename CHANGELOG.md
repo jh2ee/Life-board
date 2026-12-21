@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — Strength studio
+- feat: routines (3 presets, save your own), guided workout with warm-up/working sets, superset groups, inline kg/reps, rest timer
+- feat: muscle heatmap (7/28 days, front/back SVG + bars), PRs with estimated 1RM, 12-week activity heatmap
+- feat: finished sessions feed Workout log, weekly report strength volume, global search and sync-packet merge
+
 ## 2026-12-22 — glass-glow effects
 - feat: glassmorphism cards with blue glow, pointer spotlight, shine sweep on cards/buttons, glossy blue active nav, blurred mobile nav, gentle collage float; reduced-motion respected, hover effects fine-pointer only
 
