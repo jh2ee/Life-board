@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>lee — Health Dashboard</title>
+<title>Life-board — Health, Habits & Pose</title>
+<meta name="description" content="Life-board: workout, meals, body, habits, plan and on-device pose check. Your data stays in your browser.">
+<meta name="theme-color" content="#211309">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -330,9 +334,26 @@ canvas.chart{width:100%;height:190px;margin-top:12px}
 .photo-overlay{position:fixed;inset:0;background:rgba(20,12,6,.82);display:none;place-items:center;z-index:60;padding:20px}
 .photo-overlay img{max-width:min(92vw,720px);max-height:86vh;border-radius:16px}
 .sync-note{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* Phase 3: onboarding, search, data health, a11y */
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--brown);color:#fff;padding:8px 14px;border-radius:99px;z-index:99}
+.skip-link:focus{left:8px}
+.setup-card{margin-bottom:16px;border:1.5px dashed #d8b7c4;background:#fff8fa}
+.setup-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.setup-item{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:9px 11px;font-size:12.5px;text-align:left;width:100%}
+.setup-item.done{opacity:.62}.setup-item.done span{text-decoration:line-through}
+.setup-check{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:11px;background:#fff}
+.setup-item.done .setup-check{background:var(--hot);border-color:var(--hot);color:#fff}
+.data-health{font-size:11px;color:#c9b99c;line-height:1.55;margin-top:8px}
+.data-health b{color:#f3ead9}.data-health .warn{color:#f0a6c0;font-weight:700}
+.search-results{margin-top:10px;display:grid;gap:6px}
+.search-hit{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:12.5px}
+.search-hit small{color:var(--muted);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="app">
   <aside class="sidebar">
     <div class="logo"><div class="logo-mark">l</div><div><b>lee</b><small>Health Studio</small></div></div>
@@ -351,6 +372,7 @@ canvas.chart{width:100%;height:190px;margin-top:12px}
       <small id="sideWeekPct">0% of weekly workouts</small>
     </div>
     <div class="side-card"><h4>Your data</h4><p>Stored only in this browser. Export a backup before switching devices.</p>
+      <p class="data-health" id="dataHealth">Checking backup…</p>
       <div class="data-tools">
         <button class="btn light" id="exportBtn">Export JSON</button>
         <label class="btn light" style="display:inline-block;cursor:pointer">Import<input type="file" id="importFile" accept="application/json" hidden></label>
@@ -358,7 +380,7 @@ canvas.chart{width:100%;height:190px;margin-top:12px}
       </div></div>
   </aside>
 
-  <main class="main">
+  <main class="main" id="main" tabindex="-1">
   <!-- ================= TODAY ================= -->
   <section class="view active" id="view-today">
     <div class="collage" aria-hidden="true">
@@ -382,6 +404,12 @@ canvas.chart{width:100%;height:190px;margin-top:12px}
         <button class="chip" data-goto="health">+ Meal</button>
         <button class="chip" id="chipJournal">Journal</button>
       </div>
+    </div>
+
+    <div class="card setup-card" id="setupCard" hidden>
+      <div class="card-head"><div><h3>Start here</h3><div class="sub">Five small setups, then this board runs itself</div></div>
+      <button class="btn light" id="setupDismiss">Dismiss</button></div>
+      <div class="setup-list" id="setupList"></div>
     </div>
 
     <div class="grid-top">
@@ -675,6 +703,11 @@ canvas.chart{width:100%;height:190px;margin-top:12px}
       <div class="add-row" style="margin:0"><button class="btn light" id="reportCopy">Copy markdown</button><button class="btn" id="reportDownload">Download .md</button></div></div>
       <div class="report-grid" id="weeklyReport"></div>
       <p class="privacy-note" id="weeklyReportNote"></p>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><div><h3>Search your board</h3><div class="sub">Priorities, plan, workouts, meals, journal and challenges — on this device only</div></div></div>
+      <div class="add-row"><input id="globalSearch" placeholder="Search, e.g. squat, protein, exam…" maxlength="60" aria-label="Search your board"></div>
+      <div class="search-results" id="searchResults"><p class="sub">Type at least 2 characters.</p></div>
     </div>
     <div class="card">
       <div class="card-head"><div><h3>Vision board</h3><div class="sub">Photos stay in this browser on this device — nothing is uploaded</div></div>
@@ -1796,6 +1829,86 @@ if (poseResetBtn) poseResetBtn.addEventListener('click', () => {
 });
 
 renderWeeklyReport();
+</script>
+
+<script>
+'use strict';
+/* ===== Life-board phases 1-3: data trust, setup checklist, search, shortcuts, PWA ===== */
+const BACKUP_KEY = 'life-board-last-backup';
+const SETUP_KEY = 'life-board-setup-dismissed';
+function recordCount(){ return (S.priorities||[]).length+(S.plan||[]).length+(S.workouts||[]).length+(S.meals||[]).length+(S.body||[]).length+(S.sleep||[]).length+(S.poseSessions||[]).length+Object.keys(S.journal||{}).length; }
+function renderDataHealth(){
+  const el=document.querySelector('#dataHealth'); if(!el) return;
+  let kb=0; try{ kb=Math.round((localStorage.getItem(KEY)||'').length/1024); }catch(e){}
+  const last=Number(localStorage.getItem(BACKUP_KEY)||0);
+  const days=last?Math.floor((Date.now()-last)/86400000):null;
+  const backup=last?(days===0?'Backed up today':`Last backup ${days}d ago`):'No backup yet';
+  const warn=(!last||days>=7)?' <span class="warn">Export a backup.</span>':'';
+  el.innerHTML=`<b>${recordCount()}</b> records · <b>${kb} KB</b> in this browser<br>${backup}.${warn}`;
+}
+const _exportBtn=document.querySelector('#exportBtn');
+if(_exportBtn) _exportBtn.addEventListener('click',()=>{ localStorage.setItem(BACKUP_KEY,String(Date.now())); setTimeout(renderDataHealth,50); });
+const _syncExport=document.querySelector('#syncExport');
+if(_syncExport) _syncExport.addEventListener('click',()=>{ localStorage.setItem(BACKUP_KEY,String(Date.now())); setTimeout(renderDataHealth,50); });
+
+function setupItems(){
+  return [
+    {label:'Set a goal', done:!!(S.goals&&(S.goals.weight||S.goals.weeklyWorkouts||S.goals.kcal)), view:'health'},
+    {label:'Log a workout', done:(S.workouts||[]).length>0, view:'health'},
+    {label:'Log a meal', done:(S.meals||[]).length>0, view:'health'},
+    {label:'Check a habit today', done:(S.habits||[]).some(h=>h.value>0), view:'today'},
+    {label:'Export a backup', done:!!localStorage.getItem(BACKUP_KEY), view:'today'}
+  ];
+}
+let _setupSig='';
+function renderSetup(){
+  const card=document.querySelector('#setupCard'); if(!card) return;
+  const items=setupItems();
+  const sig=items.map(i=>i.done?'1':'0').join('')+(localStorage.getItem(SETUP_KEY)||'');
+  if(sig===_setupSig) return; _setupSig=sig;
+  if(localStorage.getItem(SETUP_KEY)||items.every(i=>i.done)){ card.hidden=true; return; }
+  card.hidden=false;
+  document.querySelector('#setupList').innerHTML=items.map(i=>
+    `<button class="setup-item${i.done?' done':''}" data-setup-view="${i.view}"><span class="setup-check">${i.done?'✓':''}</span><span>${i.label}</span></button>`).join('');
+  document.querySelectorAll('[data-setup-view]').forEach(b=>b.onclick=()=>goto(b.dataset.setupView));
+}
+const _dismiss=document.querySelector('#setupDismiss');
+if(_dismiss) _dismiss.onclick=()=>{ localStorage.setItem(SETUP_KEY,'1'); renderSetup(); };
+
+function searchBoard(q){
+  q=q.trim().toLowerCase(); const out=[];
+  const push=(kind,text,view,date)=>{ if(text&&String(text).toLowerCase().includes(q)) out.push({kind,text:String(text),view,date:date||''}); };
+  (S.priorities||[]).forEach(x=>push('Priority',x.title||x.text,'today'));
+  (S.plan||[]).forEach(x=>push('Plan',x.title,'plan',x.date));
+  (S.workouts||[]).forEach(x=>push('Workout',x.name||x.title,'health',x.date));
+  (S.meals||[]).forEach(x=>push('Meal',x.name||x.title,'health',x.date));
+  (S.challenges||[]).forEach(x=>push('Challenge',x.name,'growth'));
+  Object.entries(S.journal||{}).forEach(([d,t])=>push('Journal',t,'today',d));
+  return out.slice(0,12);
+}
+const _search=document.querySelector('#globalSearch');
+if(_search) _search.addEventListener('input',()=>{
+  const box=document.querySelector('#searchResults'); const q=_search.value;
+  if(q.trim().length<2){ box.innerHTML='<p class="sub">Type at least 2 characters.</p>'; return; }
+  const hits=searchBoard(q);
+  box.innerHTML=hits.length?hits.map(h=>`<button class="search-hit" data-search-view="${h.view}"><span><b>${h.kind}</b> · ${h.text.replace(/</g,'&lt;')}</span><small>${h.date}</small></button>`).join(''):'<p class="sub">No matches on this device.</p>';
+  box.querySelectorAll('[data-search-view]').forEach(b=>b.onclick=()=>goto(b.dataset.searchView));
+});
+
+document.addEventListener('keydown',e=>{
+  const tag=(e.target&&e.target.tagName)||'';
+  if(e.metaKey||e.ctrlKey||e.altKey||['INPUT','TEXTAREA','SELECT'].includes(tag)) return;
+  const views=['today','plan','health','growth','pose'];
+  if(['1','2','3','4','5'].includes(e.key)) goto(views[Number(e.key)-1]);
+  if(e.key==='/'){ e.preventDefault(); goto('growth'); setTimeout(()=>document.querySelector('#globalSearch')?.focus(),60); }
+});
+const _goto=goto;
+goto=function(view){ _goto(view); document.querySelectorAll('[data-nav]').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===view?'page':'false')); };
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+renderDataHealth(); renderSetup();
+setInterval(()=>{ renderDataHealth(); renderSetup(); }, 5000);
 </script>
 </body>
 </html>

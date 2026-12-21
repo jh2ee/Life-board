@@ -1,1 +1,1 @@
-{"background_color":"#0a0e13","display":"standalone","icons":[],"name":"FORM — Health, Habits & Pose","short_name":"FORM","start_url":".","theme_color":"#0a0e13"}
+{"name": "Life-board — Health, Habits & Pose", "short_name": "Life-board", "description": "Workout, meals, body, habits, plan and on-device pose check. Your data stays in your browser.", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#f1ede5", "theme_color": "#211309", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}

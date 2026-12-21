@@ -178,3 +178,16 @@
 - 저장소에 넣을 것: `index.html`, `SPEC.md`, `README.md`, `manifest.webmanifest`, `sw.js`, `assets/`(생성 자산), `FRAME-EVIDENCE.md`, `REFERENCE-ANALYSIS.md`.
 - 넣지 않을 것: 레퍼런스 릴스 프레임 원본(`reference-frames/`)은 타인 콘텐츠이므로 공개 저장소 제외를 기본값으로 한다. 개인 기록·사진·토큰 절대 금지.
 - 공개/비공개와 저장소 이름은 lee 결정 후 업로드한다. 임의 공개 업로드 금지.
+
+---
+
+## 4. Life-board 페이즈 실행 기록 (2026-12-22, 단독 진행)
+
+목표·설계·성공 기준·범위는 `PRODUCT.md`가 원본이다. 하이브리드 정원안은 폐기 상태 유지.
+- Phase 1 Foundation: PRODUCT.md 수립, PWA 메타데이터를 폐기된 다크 FORM에서 Life-board 크림/브라운으로 정정, `icon.svg`, 서비스워커 캐시 `life-board-v4`, `tests/smoke.mjs` 하네스.
+- Phase 2 Data trust: 사이드바에 기록 수·저장 용량·마지막 백업·7일 경과 경고 표시. JSON/동기화 패킷 내보내기 시 백업 시각을 본 데이터와 분리 저장.
+- Phase 3 Daily use: Today 시작 체크리스트(목표/운동/식단/습관/백업, 완료·닫기 시 숨김), Growth 전역 검색(우선순위·계획·운동·식단·저널·챌린지), 키보드 1–5 화면 이동·`/` 검색, skip link, aria-current, reduced-motion.
+- Phase 4 Release: README/CHANGELOG 정리, 비밀값·개인 데이터 스캔, GitHub 푸시, 단일 파일 복사본 갱신.
+- 검증: `node tests/smoke.mjs` 전 항목 통과, 로컬 서버 index/manifest/sw HTTP 200.
+- 자체 비판으로 고친 것: 체크리스트 5초 재렌더가 포커스를 뺏을 수 있어 상태 서명이 바뀔 때만 다시 그림.
+- 미확인: lee 실기기 화면, 실제 운동 영상 자세 정확도, 실제 Apple Health 파일, GitHub Pages 배포 여부(lee 결정).

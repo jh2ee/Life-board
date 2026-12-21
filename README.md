@@ -1,4 +1,4 @@
-# Life Planner — Health (rebuilt from reference frames)
+# Life-board — Health, Habits & Pose
 
 Cream planner rebuilt from scratch after discarding the dark-navy version
 (`archive-old/`). Design evidence: `FRAME-EVIDENCE.md`, frames in
@@ -32,5 +32,11 @@ Spec: `SPEC.md` §3. Implemented locally, no account/server:
 - Sync packet export/import with ID merge + conflict preview (automatic cloud sync needs an account/server decision)
 - Weekly report vs previous week, copy/download as markdown
 
-Git: repository prepared locally. Reference frames and personal exports are gitignored.
-Public/private and repository name need lee's decision before upload.
+Git: public repository https://github.com/jh2ee/Life-board
+Reference frames and personal exports are gitignored; never commit personal health data.
+
+## Life-board phases (2026-12-22)
+Goals/design/phase process: `PRODUCT.md`. History: `CHANGELOG.md`.
+- Backup health (records, storage, last backup), Today setup checklist, global search
+- Keyboard 1–5 / `/`, skip link, reduced-motion, PWA manifest + offline shell
+- Verify: `node tests/smoke.mjs`
