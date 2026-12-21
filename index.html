@@ -14,6 +14,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('life-board-glass')!=='0')document.documentElement.classList.add('glass')}catch(e){document.documentElement.classList.add('glass')}</script>
 <style>
 :root{
   --bg:#f1ede5; --card:#fffdf9; --border:#e3dccf; --ink:#241a12; --muted:#7d6e5c;
@@ -426,29 +427,49 @@ canvas.chart{width:100%;height:190px;margin-top:12px}
 .search-hit small{color:var(--muted);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* Glass-glow effect layer (own implementation, inspired by reference reel) */
-:root{--glow:#2f7bff;--glow2:#57c8ff}
-body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),transparent 60%),radial-gradient(700px 420px at -10% 20%,rgba(47,123,255,.12),transparent 60%),var(--bg)}
-.card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,253,249,.78));border-color:rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(47,90,160,.10),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(47,123,255,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,-20%),rgba(87,200,255,.22),transparent 65%);opacity:0;transition:opacity .3s}
-.card::after{content:"";position:absolute;top:-60%;left:-30%;width:45%;height:220%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg) translateX(-220%);transition:transform .9s ease}
+/* Glass mode (theme option, persisted as life-board-glass; default on).
+   Reference: frosted-glass sidebar reel (clevr_ai, 2026-12-04) — translucent dark
+   floating panel, backdrop blur, bright top/left edge highlight, glowing active pill,
+   ambient colour bleeding through. Translated to Life-board palette (cream/brown/pink),
+   not the reference's lime/black. Off = flat cream design tokens only. */
+html.glass{--glow:#cf1f5f;--glow2:#f0a6c0}
+html.glass body{background:radial-gradient(900px 520px at 88% -10%,rgba(240,166,192,.34),transparent 60%),radial-gradient(760px 460px at -12% 18%,rgba(217,231,243,.55),transparent 60%),radial-gradient(640px 420px at 55% 112%,rgba(245,201,138,.30),transparent 60%),var(--bg);background-attachment:fixed}
+html.glass .sidebar{background:linear-gradient(165deg,rgba(43,26,12,.86),rgba(33,19,9,.82) 55%,rgba(24,13,5,.88));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-right:1px solid rgba(255,255,255,.16);box-shadow:inset 1px 0 0 rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.14),18px 0 44px rgba(60,40,20,.16)}
+html.glass .side-card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+html.glass .card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,253,249,.58));backdrop-filter:blur(14px) saturate(1.45);-webkit-backdrop-filter:blur(14px) saturate(1.45);border-color:rgba(255,255,255,.75);box-shadow:0 12px 32px rgba(90,55,30,.12),inset 0 1px 0 rgba(255,255,255,.95),inset 1px 0 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(207,31,95,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+html.glass .card.schedule-card{background:radial-gradient(420px 240px at 85% -10%,rgba(64,180,110,.55),transparent 60%),linear-gradient(150deg,rgba(18,41,28,.94),rgba(10,23,16,.94) 70%)}
+html.glass .card.cal-card{background:linear-gradient(150deg,rgba(224,122,46,.95),rgba(180,74,18,.95) 55%,rgba(124,45,12,.95))}
+html.glass .card.mob-card{background:linear-gradient(150deg,rgba(164,19,76,.95),rgba(109,18,48,.95) 60%,rgba(71,9,31,.95))}
+html.glass .card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,-20%),rgba(240,166,192,.30),transparent 65%);opacity:0;transition:opacity .3s}
+html.glass .card::after{content:"";position:absolute;top:-60%;left:-30%;width:45%;height:220%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.50),transparent);transform:rotate(18deg) translateX(-220%);transition:transform .9s ease}
 @media(hover:hover) and (pointer:fine){
- .card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(47,123,255,.18),0 0 0 1px rgba(87,200,255,.35),inset 0 1px 0 #fff}
- .card:hover::before{opacity:1}
- .card:hover::after{transform:rotate(18deg) translateX(420%)}
+ html.glass .card:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(120,55,60,.18),0 0 0 1px rgba(240,166,192,.45),inset 0 1px 0 #fff}
+ html.glass .card:hover::before{opacity:1}
+ html.glass .card:hover::after{transform:rotate(18deg) translateX(420%)}
 }
-.nav-item,.mobile-nav button{position:relative;transition:transform .25s,background .25s,box-shadow .25s}
-.nav-item.active,.mobile-nav button.active{background:linear-gradient(160deg,#57c8ff,#1f6bff);color:#fff;box-shadow:0 8px 22px rgba(47,123,255,.45),inset 0 1px 0 rgba(255,255,255,.65)}
-.btn,.chip{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,filter .25s}
-.btn::after,.chip::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
-@media(hover:hover){.btn:hover,.chip:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,123,255,.28)}.btn:hover::after,.chip:hover::after{left:130%}}
-.mobile-nav{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:linear-gradient(160deg,rgba(43,26,12,.82),rgba(24,13,5,.78));border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 42px rgba(20,50,110,.35),inset 0 1px 0 rgba(255,255,255,.25)}
-.logo-mark{box-shadow:0 8px 22px rgba(207,31,95,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+html.glass .nav-item,html.glass .mobile-nav button{position:relative;transition:transform .25s,background .25s,box-shadow .25s}
+html.glass .nav-item.active,html.glass .mobile-nav button.active{background:linear-gradient(160deg,#f0a6c0,#cf1f5f);color:#fff;box-shadow:0 8px 24px rgba(207,31,95,.50),inset 0 1px 0 rgba(255,255,255,.65)}
+html.glass .btn,html.glass .chip{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,filter .25s}
+html.glass .btn::after,html.glass .chip::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
+@media(hover:hover){html.glass .btn:hover,html.glass .chip:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(207,31,95,.24)}html.glass .btn:hover::after,html.glass .chip:hover::after{left:130%}}
+html.glass .chip{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(255,255,255,.8)}
+html.glass .chip.dark{background:rgba(33,19,9,.88);border-color:rgba(255,255,255,.18)}
+html.glass .mobile-nav{backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);background:linear-gradient(160deg,rgba(43,26,12,.80),rgba(24,13,5,.76));border:1px solid rgba(255,255,255,.20);box-shadow:0 18px 42px rgba(60,30,20,.36),inset 0 1px 0 rgba(255,255,255,.28)}
+html.glass .logo-mark{box-shadow:0 8px 22px rgba(207,31,95,.45),inset 0 1px 0 rgba(255,255,255,.65)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.collage img{animation:floaty 6s ease-in-out infinite}
-.collage img:nth-child(2){animation-delay:-1.5s}.collage img:nth-child(3){animation-delay:-3s}.collage img:nth-child(4){animation-delay:-2s}.collage img:nth-child(5){animation-delay:-4s}
-@media(max-width:760px){.card{box-shadow:0 6px 18px rgba(47,90,160,.09),inset 0 1px 0 rgba(255,255,255,.9)}.collage img{animation:none}}
-@media (prefers-reduced-motion:reduce){.card::after,.btn::after,.chip::after{display:none}.card:hover,.btn:hover,.chip:hover{transform:none}}
+html.glass .collage img{animation:floaty 6s ease-in-out infinite}
+html.glass .collage img:nth-child(2){animation-delay:-1.5s}html.glass .collage img:nth-child(3){animation-delay:-3s}html.glass .collage img:nth-child(4){animation-delay:-2s}html.glass .collage img:nth-child(5){animation-delay:-4s}
+@media(max-width:760px){html.glass .card{box-shadow:0 6px 18px rgba(90,55,30,.10),inset 0 1px 0 rgba(255,255,255,.9)}html.glass .collage img{animation:none}}
+@media (prefers-reduced-motion:reduce){html.glass .card::after,html.glass .btn::after,html.glass .chip::after{display:none}html.glass .card:hover,html.glass .btn:hover,html.glass .chip:hover{transform:none}html.glass .collage img{animation:none}}
+
+/* Appearance toggle (sidebar switch + mobile nav button) */
+.glass-toggle{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;color:#e9ddc8;font-size:12.5px;font-weight:500;padding:7px 10px;border-radius:999px;margin:1px 0}
+.glass-toggle:hover{background:rgba(255,255,255,.08)}
+.glass-toggle .switch{margin-left:auto;width:38px;height:22px;flex:0 0 38px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22);position:relative;transition:background .25s,box-shadow .25s}
+.glass-toggle .switch i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#f3ead9;transition:left .25s cubic-bezier(.2,.8,.2,1)}
+.glass-toggle[aria-pressed="true"] .switch{background:linear-gradient(160deg,#f0a6c0,#cf1f5f);box-shadow:0 4px 14px rgba(207,31,95,.55),inset 0 1px 0 rgba(255,255,255,.6)}
+.glass-toggle[aria-pressed="true"] .switch i{left:18px;background:#fff}
+.mobile-nav .glass-nav-btn[aria-pressed="true"]{background:linear-gradient(160deg,#f0a6c0,#cf1f5f);color:#fff;box-shadow:0 6px 18px rgba(207,31,95,.5),inset 0 1px 0 rgba(255,255,255,.6)}
 
 /* PC grid uniformity: equal columns, aligned seams, no dead space inside cards */
 .card.schedule-card{background:radial-gradient(420px 240px at 85% -10%,rgba(64,180,110,.55),transparent 60%),linear-gradient(150deg,#12291c,#0a1710 70%)}
@@ -536,107 +557,120 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 .exercise-art .exercise-demo.is-ready{visibility:visible}
 .exercise-art .art-badge{z-index:1}
 
-/* Project planning — Kanbo reference composition: inner project rail, sprint header, tabs, copilot hero + capacity gauge, pastel columns */
-#projectCard{padding:0;overflow:hidden;border-radius:24px;background:#fffdf8}
+/* Project planning — Kanbo reference composition (inner rail, sprint header, tabs,
+   copilot hero + capacity gauge, 4 columns), Life-board design tokens only:
+   cream/card/border/ink/muted, brown primary, pink/hot, mint/amber/pink-soft/pale-blue
+   tints, Fraunces display, Inter 400-800, radius 20/16/12, soft shadow. */
+#projectCard{padding:0;overflow:hidden;border-radius:var(--r);background:var(--card)}
 .kanbo{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:640px}
-.kanbo-rail{background:linear-gradient(180deg,#f6e3da,#f3e8f5 55%,#e9e4f6);padding:16px 14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid rgba(60,40,20,.08)}
-.kanbo-brand{display:flex;align-items:center;gap:9px}.kanbo-brand .mark{width:34px;height:34px;border-radius:10px;background:#211309;color:#fff;display:grid;place-items:center;font-weight:900}
-.kanbo-brand b{font-size:19px;display:block;line-height:1}.kanbo-brand small{color:var(--muted);font-size:10.5px}
-.kanbo-search{width:100%;box-sizing:border-box;border:1px solid rgba(60,40,20,.1);background:rgba(255,255,255,.75);border-radius:999px;padding:9px 13px;font-size:12.5px}
-.kanbo-railnav{display:grid;gap:3px}.kanbo-railnav button{display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;padding:7px 9px;border-radius:10px;font-size:13px;font-weight:650;color:#4a3a2c;cursor:pointer;text-align:left}
-.kanbo-railnav button:hover{background:rgba(255,255,255,.65)}.kanbo-railnav .cnt{background:rgba(255,255,255,.85);border-radius:999px;padding:1px 7px;font-size:11px}.kanbo-railnav .dotlive{width:8px;height:8px;border-radius:50%;background:#e86a4a}
-.kanbo-railhead{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.14em;font-weight:850;color:#8a7460;margin-top:4px}
-.kanbo-railhead button{width:24px;height:24px;border-radius:8px;border:1px solid rgba(60,40,20,.12);background:rgba(255,255,255,.7);cursor:pointer;font-weight:900}
+.kanbo-rail{background:#faf6ec;padding:16px 14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--border)}
+.kanbo-brand{display:flex;align-items:center;gap:10px}.kanbo-brand .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#f0a6c0,#cf1f5f);color:#fff;display:grid;place-items:center;font-size:15px}
+.kanbo-brand b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px;display:block;line-height:1}.kanbo-brand small{color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.kanbo-search{width:100%;box-sizing:border-box;border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;outline:none}
+.kanbo-search:focus{border-color:#c9b48d}
+.kanbo-railnav{display:grid;gap:3px}.kanbo-railnav button{display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;padding:7px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:#6d5f4c;cursor:pointer;text-align:left}
+.kanbo-railnav button:hover{background:#fff}.kanbo-railnav .cnt{background:#efe8d8;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;color:var(--muted)}.kanbo-railnav .dotlive{width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.kanbo-railhead{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-top:4px}
+.kanbo-railhead button{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;font-weight:700;color:var(--ink)}
 .kanbo-projects{display:grid;gap:8px}
-.kanbo-proj{border:0;background:transparent;border-radius:15px;padding:10px 11px;text-align:left;cursor:pointer;width:100%}
-.kanbo-proj.active{background:#fff;box-shadow:0 8px 22px rgba(90,60,30,.13)}
+.kanbo-proj{border:1px solid transparent;background:transparent;border-radius:16px;padding:10px 11px;text-align:left;cursor:pointer;width:100%}
+.kanbo-proj:hover{background:#fff}.kanbo-proj.active{background:#fff;border-color:var(--border);box-shadow:var(--shadow)}
 .kanbo-proj .row{display:flex;align-items:center;gap:7px;font-size:13px}.kanbo-proj .row b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kanbo-proj .pdot{width:9px;height:9px;border-radius:50%;flex:none}.kanbo-proj .pct{font-size:11px;color:var(--muted);font-weight:750}
-.kanbo-proj .track{display:block;height:5px;border-radius:99px;background:rgba(60,40,20,.12);margin:8px 0 5px;overflow:hidden}.kanbo-proj .track i{display:block;height:100%;border-radius:99px}
+.kanbo-proj .pdot{width:9px;height:9px;border-radius:50%;flex:none}.kanbo-proj .pct{font-size:11px;color:var(--muted);font-weight:700}
+.kanbo-proj .track{display:block;height:5px;border-radius:99px;background:#efe8d8;margin:8px 0 5px;overflow:hidden}.kanbo-proj .track i{display:block;height:100%;border-radius:99px}
 .kanbo-proj small{color:var(--muted);font-size:10.5px}
-.kanbo-wrap{margin-top:auto;background:#fdf3d8;border:1px solid #f0dfae;border-radius:17px;padding:13px}
-.kanbo-wrap b{font-size:14px;line-height:1.3;display:block}.kanbo-wrap p{font-size:11.5px;color:#6b5a44;line-height:1.5;margin:6px 0}
-.kanbo-wrap .segs{display:flex;gap:4px;margin:9px 0 5px}.kanbo-wrap .segs i{height:5px;flex:1;border-radius:99px;background:rgba(60,40,20,.15)}.kanbo-wrap .segs i.on{background:#211309}
+.kanbo-wrap{margin-top:auto;background:#f9eef2;border:1px solid #f0d7e1;border-radius:16px;padding:13px}
+.kanbo-wrap b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;line-height:1.3;display:block}.kanbo-wrap p{font-size:11.5px;color:var(--muted);line-height:1.5;margin:6px 0}
+.kanbo-wrap .segs{display:flex;gap:4px;margin:9px 0 5px}.kanbo-wrap .segs i{height:5px;flex:1;border-radius:99px;background:#eadfce}.kanbo-wrap .segs i.on{background:var(--brown)}
 .kanbo-wrap small{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px}
-.kanbo-main{padding:18px 20px 20px;min-width:0;background:linear-gradient(180deg,#fffdf8,#fffaf1)}
+.kanbo-main{padding:18px 20px 20px;min-width:0;background:var(--card)}
 .kanbo-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .kanbo-crumb{font-size:11.5px;color:var(--muted);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.kanbo-ontrack{background:#dff2df;color:#24713a;border-radius:999px;padding:2px 9px;font-weight:800;font-size:10.5px}
-.kanbo-title{display:flex;align-items:center;gap:12px;margin-top:7px}.kanbo-title .icon{width:48px;height:48px;border-radius:15px;background:#f7d9c4;border:2px solid #211309;display:grid;place-items:center;font-size:21px;box-shadow:3px 3px 0 #211309}
-.kanbo-title h3{font-size:30px;margin:0;letter-spacing:-.02em;line-height:1.05}
+.kanbo-ontrack{background:#d7ecdd;color:#27573a;border-radius:999px;padding:2px 9px;font-weight:700;font-size:10.5px}
+.kanbo-title{display:flex;align-items:center;gap:12px;margin-top:7px}.kanbo-title .icon{width:44px;height:44px;border-radius:13px;background:#f7dce7;display:grid;place-items:center;font-size:19px;color:#7d2347}
+.kanbo-title h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:30px;margin:0;letter-spacing:-.01em;line-height:1.05}
 .kanbo-metrics{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.kanbo-metric{background:#fff;border:1px solid rgba(60,40,20,.09);border-radius:16px;padding:8px 13px;display:flex;gap:10px;align-items:center;box-shadow:0 5px 16px rgba(90,60,30,.07)}
-.kanbo-metric small{display:block;color:var(--muted);font-size:10px;font-weight:750}.kanbo-metric b{font-size:15px}
-.kanbo-ring{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;background:conic-gradient(#e86a4a var(--p,0%),#f1e2d2 0)}
-.kanbo-ring i{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
-.kanbo-days{display:flex;gap:4px;margin-top:4px}.kanbo-days i{width:8px;height:8px;border-radius:50%;background:#eadfce}.kanbo-days i.on{background:#211309}.kanbo-days i.hot{background:#e86a4a}
-.kanbo-avatars{display:flex}.kanbo-avatars span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:11px;font-weight:900;margin-left:-7px}
-.kanbo-invite{background:#171310;color:#fff;border:0;border-radius:999px;padding:10px 17px;font-weight:800;cursor:pointer}
-.kanbo-tabrow{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid rgba(60,40,20,.1);margin-top:14px;flex-wrap:wrap}
-.kanbo-tabs{display:flex;gap:22px}.kanbo-tabs button{border:0;background:none;padding:10px 2px;font-size:13.5px;font-weight:700;color:#8a7460;cursor:pointer;position:relative}
-.kanbo-tabs button.active{color:#211309}.kanbo-tabs button.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:99px;background:#211309}
-.kanbo-tabs .badge{background:#e86a4a;color:#fff;border-radius:999px;padding:0 6px;font-size:10px;margin-left:4px}
+.kanbo-metric{background:#faf6ec;border:1px solid #eee5d3;border-radius:16px;padding:8px 13px;display:flex;gap:10px;align-items:center}
+.kanbo-metric small{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.kanbo-metric b{font-size:15px}
+.kanbo-ring{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:conic-gradient(var(--hot) var(--p,0%),#efe8d8 0)}
+.kanbo-ring i{width:32px;height:32px;border-radius:50%;background:#fffdf9;display:grid;place-items:center;font-style:normal}
+.kanbo-days{display:flex;gap:4px;margin-top:4px}.kanbo-days i{width:8px;height:8px;border-radius:50%;background:#eadfce}.kanbo-days i.on{background:var(--brown)}.kanbo-days i.hot{background:var(--hot)}
+.kanbo-avatars{display:flex}.kanbo-avatars span{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);display:grid;place-items:center;font-size:11px;font-weight:700;margin-left:-7px}
+.kanbo-invite,.kanbo-new{background:var(--brown);color:#f3ead9;border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.kanbo-invite:active,.kanbo-new:active{transform:scale(.98)}
+.kanbo-tabrow{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid var(--border);margin-top:14px;flex-wrap:wrap}
+.kanbo-tabs{display:flex;gap:22px}.kanbo-tabs button{border:0;background:none;padding:10px 2px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;position:relative}
+.kanbo-tabs button.active{color:var(--ink);font-weight:700}.kanbo-tabs button.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:99px;background:var(--hot)}
+.kanbo-tabs .badge{background:var(--hot);color:#fff;border-radius:999px;padding:0 6px;font-size:10px;font-weight:700;margin-left:4px}
 .kanbo-scope{display:flex;gap:10px;align-items:center;padding-bottom:8px}
-.kanbo-seg{background:#f6efe3;border-radius:999px;padding:3px;display:flex}.kanbo-seg button{border:0;background:transparent;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:750;color:#8a7460;cursor:pointer}.kanbo-seg button.active{background:#fff;color:#211309;box-shadow:0 2px 8px rgba(90,60,30,.14)}
-.kanbo-new{background:#171310;color:#fff;border:0;border-radius:999px;padding:10px 17px;font-weight:850;cursor:pointer}
+.kanbo-seg{background:#e9e2d4;border-radius:999px;padding:4px;display:flex}.kanbo-seg button{border:0;background:transparent;border-radius:999px;padding:7px 15px;font-size:12px;font-weight:600;color:#6d5f4c;cursor:pointer}.kanbo-seg button.active{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
 .kanbo-hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;margin-top:16px}
-.kanbo-copilot{border-radius:21px;padding:18px;background:linear-gradient(115deg,#e9e2fb,#f8e8ef 55%,#fdf0dc);display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;overflow:hidden}
-.kanbo-orb{width:138px;height:138px;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle at 50% 45%,#fff7e8 0 12%,#f3b8d2 28%,#9b8cf2 58%,rgba(120,200,180,.0) 72%);box-shadow:inset 0 0 34px rgba(255,255,255,.85)}
-.kanbo-orb:before{content:"";position:absolute;inset:-6px;border-radius:50%;background-image:radial-gradient(#5f7f73 1.4px,transparent 1.5px);background-size:11px 11px;opacity:.55;mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
-.kanbo-orb:after{content:"LIFE-BOARD AI";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#fff;border-radius:7px;padding:2px 7px;font-size:8.5px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
-.kanbo-copilot h4{margin:0 0 10px;font-size:16px}.kanbo-copilot h4 span{background:#e6defc;color:#5b4bc4;border-radius:999px;padding:3px 9px;font-size:10.5px;margin-left:7px}
-.kanbo-prompt{display:flex;gap:8px;background:#fff;border-radius:15px;padding:7px 7px 7px 15px;box-shadow:0 8px 24px rgba(90,60,90,.13);align-items:center}
-.kanbo-prompt input{flex:1;border:0;outline:0;font-size:13.5px;min-width:0;background:transparent}
-.kanbo-prompt button{width:38px;height:38px;border-radius:11px;border:0;background:#171310;color:#fff;font-size:17px;cursor:pointer;flex:none}
-.kanbo-read{margin-top:11px;display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.85);border:0;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:750;cursor:pointer}
-.kanbo-read i{width:19px;height:19px;border-radius:50%;background:#22a35a;color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px}
-.kanbo-capacity{border-radius:21px;padding:16px;color:#fff;background:radial-gradient(circle at 85% 0,#a78bfa,transparent 55%),linear-gradient(160deg,#7c4dff,#5b2ee5);position:relative;overflow:hidden}
-.kanbo-capacity small{font-weight:750;opacity:.9}.kanbo-capacity .gauge{width:150px;height:82px;margin:12px auto 0;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#ffd166 var(--p,0%),rgba(255,255,255,.28) 0 50%,transparent 50%);display:grid;place-items:end center}
-.kanbo-capacity .gauge{position:relative}.kanbo-capacity .gauge:before{content:"";position:absolute;left:15px;right:15px;top:15px;bottom:0;border-radius:150px 150px 0 0;background:linear-gradient(160deg,#7c4dff,#5b2ee5)}.kanbo-capacity .gauge b{font-size:34px;line-height:1;background:transparent;position:relative;z-index:1}
+.kanbo-copilot{border-radius:var(--r);padding:18px;border:1px solid var(--border);background:linear-gradient(115deg,#f7dce7,#fdf6e9 55%,#d9e7f3);display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;overflow:hidden}
+.kanbo-orb{width:138px;height:138px;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle at 50% 45%,#fffdf9 0 12%,#f0a6c0 34%,#cf1f5f 62%,rgba(207,31,95,0) 74%);box-shadow:inset 0 0 34px rgba(255,255,255,.85)}
+.kanbo-orb:before{content:"";position:absolute;inset:-6px;border-radius:50%;background-image:radial-gradient(rgba(125,110,92,.55) 1.4px,transparent 1.5px);background-size:11px 11px;opacity:.55;mask-image:radial-gradient(circle,#000 55%,transparent 72%)}
+.kanbo-orb:after{content:"LIFE-BOARD AI";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#fff;border:1px solid var(--border);border-radius:7px;padding:2px 7px;font-size:8.5px;font-weight:700;letter-spacing:.08em;white-space:nowrap;color:var(--muted)}
+.kanbo-copilot h4{margin:0 0 10px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px}.kanbo-copilot h4 span{background:#f7dce7;color:#7d2347;border-radius:999px;padding:3px 9px;font-family:Inter,system-ui,sans-serif;font-size:10.5px;font-weight:700;margin-left:7px;vertical-align:2px}
+.kanbo-prompt{display:flex;gap:8px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:6px 6px 6px 14px;box-shadow:var(--shadow);align-items:center}
+.kanbo-prompt input{flex:1;border:0;outline:0;font-size:13px;min-width:0;background:transparent}
+.kanbo-prompt button{width:36px;height:36px;border-radius:11px;border:0;background:var(--brown);color:#f3ead9;font-size:16px;cursor:pointer;flex:none}
+.kanbo-read{margin-top:11px;display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:600;box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
+.kanbo-read i{width:19px;height:19px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px}
+.kanbo-capacity{border-radius:var(--r);padding:16px;color:#fff;border:1px solid var(--burgundy);background:radial-gradient(300px 180px at 85% -10%,rgba(240,166,192,.45),transparent 60%),linear-gradient(150deg,#a4134c,#6d1230 60%,#47091f);position:relative;overflow:hidden}
+.kanbo-capacity small{font-weight:700;opacity:.92}.kanbo-capacity .gauge{width:150px;height:82px;margin:12px auto 0;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#f0a6c0 var(--p,0%),rgba(255,255,255,.28) 0 50%,transparent 50%);display:grid;place-items:end center;position:relative}
+.kanbo-capacity .gauge:before{content:"";position:absolute;left:15px;right:15px;top:15px;bottom:0;border-radius:150px 150px 0 0;background:linear-gradient(160deg,#8c1440,#5c0f29)}.kanbo-capacity .gauge b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;background:transparent;position:relative;z-index:1}
 .kanbo-capacity .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11.5px}
-.kanbo-capacity .foot button{background:#fff;color:#3b1d8f;border:0;border-radius:999px;padding:8px 14px;font-weight:850;cursor:pointer}
-.kanbo-composer{display:none;margin-top:14px;background:#fff;border:1px solid rgba(60,40,20,.1);border-radius:18px;padding:14px}
+.kanbo-capacity .foot button{background:#fff;color:var(--burgundy);border:0;border-radius:12px;padding:9px 15px;font-weight:700;font-size:12.5px;cursor:pointer}
+.kanbo-composer{display:none;margin-top:14px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
 .kanbo-composer.open{display:block}
-.proj-tools label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700}.proj-tools input,.proj-tools select{width:100%;box-sizing:border-box}.proj-tools{display:grid;grid-template-columns:1.4fr .7fr .7fr .8fr auto;gap:10px;margin-top:10px}
+.proj-tools label{display:flex;flex-direction:column;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.proj-tools input,.proj-tools select{width:100%;box-sizing:border-box;border:1px solid var(--border);background:#fff;border-radius:11px;padding:9px 11px;outline:none;text-transform:none;letter-spacing:0;font-weight:500}.proj-tools{display:grid;grid-template-columns:1.4fr .7fr .7fr .8fr auto;gap:10px;margin-top:10px}
 .proj-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;align-items:start}
-.proj-col{border-radius:19px;padding:11px;min-height:230px;border:1px solid rgba(60,40,20,.06)}
-.proj-col.backlog{background:#efe7fb}.proj-col.progress{background:#e2edfc}.proj-col.review{background:#fdf2cf}.proj-col.done{background:#e0f2e2}
-.proj-col.drag-over{outline:2px dashed var(--ink);outline-offset:-6px}
-.proj-colhead{display:flex;align-items:center;gap:7px;margin:2px 2px 11px}.proj-colhead .cicon{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center;font-size:12px}
-.proj-colhead h4{margin:0;font-size:13.5px;flex:1}.proj-colhead .ccnt{background:rgba(255,255,255,.85);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:850}
-.proj-colhead button{border:0;background:transparent;font-weight:900;cursor:pointer;color:#6b5a44;padding:3px 5px}
-.proj-colhead .fanout{background:rgba(255,255,255,.85);border-radius:999px;padding:5px 10px;font-size:11px}
-.proj-task{background:rgba(255,255,255,.96);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 5px 16px rgba(60,40,20,.09);cursor:grab;transition:transform .35s;position:relative}
-.proj-task:active{cursor:grabbing}.proj-task.editing{outline:2px solid #8b6ff0}
-.proj-task .editing-tag{position:absolute;top:-10px;right:12px;background:#7c4dff;color:#fff;border-radius:999px;padding:3px 9px;font-size:9.5px;font-weight:850}
-.proj-task .tags{display:flex;gap:5px;align-items:center;margin-bottom:8px}.proj-task .tags span{border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800}
-.proj-task .tags .tid{margin-left:auto;background:none;color:#a08b74;font-weight:700}
+.proj-col{border-radius:16px;padding:11px;min-height:230px;border:1px solid #eee5d3}
+.proj-col.backlog{background:#f9eef2}.proj-col.progress{background:#eef4fa}.proj-col.review{background:#faf3e0}.proj-col.done{background:#eef6f0}
+.proj-col.drag-over{outline:2px dashed var(--hot);outline-offset:-6px}
+.proj-colhead{display:flex;align-items:center;gap:7px;margin:2px 2px 11px}.proj-colhead .cicon{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:12px}
+.proj-colhead h4{margin:0;font-size:13px;font-weight:700;flex:1}.proj-colhead .ccnt{background:rgba(255,255,255,.85);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;color:var(--muted)}
+.proj-colhead button{border:0;background:transparent;font-weight:700;cursor:pointer;color:var(--muted);padding:3px 5px}
+.proj-colhead .fanout{background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;color:var(--ink)}
+.proj-task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow);cursor:grab;transition:transform .35s;position:relative}
+.proj-task:active{cursor:grabbing}.proj-task.editing{outline:2px solid var(--hot)}
+.proj-task .editing-tag{position:absolute;top:-10px;right:12px;background:var(--hot);color:#fff;border-radius:999px;padding:3px 9px;font-size:9.5px;font-weight:700}
+.proj-task .tags{display:flex;gap:5px;align-items:center;margin-bottom:8px}.proj-task .tags span{border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700}
+.proj-task .tags .tid{margin-left:auto;background:none;color:#b3a58d;font-weight:600}
 .proj-task b{font-size:13.5px;display:block;line-height:1.35}
-.proj-task .segs{display:flex;gap:4px;margin:11px 0 4px}.proj-task .segs i{height:5px;flex:1;border-radius:99px;background:#eadfce}.proj-task .segs i.on{background:#211309}.proj-task.done-task .segs i.on{background:#22a35a}
+.proj-task .segs{display:flex;gap:4px;margin:11px 0 4px}.proj-task .segs i{height:5px;flex:1;border-radius:99px;background:#eadfce}.proj-task .segs i.on{background:var(--brown)}.proj-task.done-task .segs i.on{background:#3f8f57}
 .proj-task .seglabel{text-align:right;font-size:10px;color:var(--muted)}
-.proj-task .meta{display:flex;gap:9px;align-items:center;margin-top:8px;font-size:11px;color:#7a6752}
-.proj-task .due{border-radius:999px;padding:3px 8px;font-weight:800;background:#f6efe3}.proj-task .due.today{background:#fdf0b8}.proj-task .due.tomorrow{background:#ffe1d1}.proj-task .due.overdue{background:#ffd9d4;color:#a52a1c}
-.proj-task .avatar{margin-left:auto;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900}
-.proj-task .ops{display:flex;gap:5px;margin-top:9px}.proj-task .ops button{border:1px solid rgba(60,40,20,.14);background:#fff;border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer}
-.proj-col.done .proj-task{box-shadow:0 5px 0 rgba(255,255,255,.75),0 10px 0 rgba(255,255,255,.45),0 14px 20px rgba(60,40,20,.1)}
+.proj-task .meta{display:flex;gap:9px;align-items:center;margin-top:8px;font-size:11px;color:var(--muted)}
+.proj-task .due{border-radius:999px;padding:3px 8px;font-weight:700;background:#f0eee8;color:#5c5344}.proj-task .due.today{background:#f5e3c2;color:#74531a}.proj-task .due.tomorrow{background:#f7dce7;color:#7d2347}.proj-task .due.overdue{background:#f7dce7;color:var(--hot)}
+.proj-task .avatar{margin-left:auto;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700}
+.proj-task .ops{display:flex;gap:5px;margin-top:9px}.proj-task .ops button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer;color:var(--ink)}
+.proj-col.done .proj-task{box-shadow:0 5px 0 rgba(255,255,255,.75),0 10px 0 rgba(255,255,255,.45),var(--shadow)}
 .proj-col.done.fanned .proj-task:nth-child(odd){transform:rotate(-2.5deg) translateX(-3px)}
 .proj-col.done.fanned .proj-task:nth-child(even){transform:rotate(2.5deg) translateX(3px)}
-.proj-empty{font-size:12px;opacity:.6;padding:18px 4px;text-align:center}
-.proj-shipped{background:rgba(255,255,255,.75);border-radius:16px;padding:13px;margin-top:4px}
-.proj-shipped small{color:#4c7a58;font-weight:750}.proj-shipped b{font-size:23px}.proj-shipped .bars{display:flex;gap:6px;align-items:end;height:52px;margin-top:9px}
-.proj-shipped .bars i{flex:1;background:#8fd0a2;border-radius:6px 6px 3px 3px;min-height:7px}.proj-shipped .bars i:last-child{background:#22a35a}
+.proj-empty{font-size:11px;color:#b3a58d;font-style:italic;padding:18px 4px;text-align:center}
+.proj-shipped{background:rgba(255,255,255,.8);border:1px solid #eee5d3;border-radius:16px;padding:13px;margin-top:4px}
+.proj-shipped small{color:#27573a;font-weight:700}.proj-shipped b{font-size:23px;font-weight:800;letter-spacing:-.02em}.proj-shipped .bars{display:flex;gap:6px;align-items:end;height:52px;margin-top:9px}
+.proj-shipped .bars i{flex:1;background:#8fc79c;border-radius:6px 6px 3px 3px;min-height:7px}.proj-shipped .bars i:last-child{background:#3f8f57}
 .proj-shipped .blabels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:5px}
 .kanbo-panel{display:none;margin-top:16px}.kanbo-panel.open{display:block}
 .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .road-row{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:12px}
-.road-track{height:16px;background:#f1e7d3;border-radius:999px;position:relative;overflow:hidden}
+.road-track{height:16px;background:#efe8d8;border-radius:999px;position:relative;overflow:hidden}
 .road-bar{position:absolute;top:3px;height:10px;border-radius:999px;background:linear-gradient(90deg,#f0a6c0,#8fc79c)}
 .work-row{margin:10px 0;font-size:12px}.work-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
-.work-bar{height:12px;background:#f1e7d3;border-radius:999px;overflow:hidden}.work-bar i{display:block;height:100%;background:#7fb3e8;border-radius:999px}.work-bar.next i{background:#c9b8e8}
-.kanbo-inbox-row{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid rgba(60,40,20,.09);border-radius:15px;padding:12px 14px;margin-bottom:9px}
+.work-bar{height:12px;background:#efe8d8;border-radius:999px;overflow:hidden}.work-bar i{display:block;height:100%;background:#7fa8c9;border-radius:999px}.work-bar.next i{background:#f0a6c0}
+.kanbo-inbox-row{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:9px;box-shadow:var(--shadow)}
 .kanbo-inbox-row b{flex:1;font-size:13.5px}
+/* Glass mode inside the project board: frosted rail/columns/cards, same palette */
+html.glass #projectCard{background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,253,249,.55))}
+html.glass .kanbo-rail{background:linear-gradient(180deg,rgba(249,238,242,.72),rgba(250,246,236,.60));backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-right-color:rgba(255,255,255,.7)}
+html.glass .kanbo-main{background:transparent}
+html.glass .kanbo-metric,html.glass .kanbo-proj.active,html.glass .proj-task,html.glass .kanbo-inbox-row,html.glass .kanbo-composer{background:rgba(255,255,255,.68);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border-color:rgba(255,255,255,.8);box-shadow:0 10px 26px rgba(90,55,30,.10),inset 0 1px 0 rgba(255,255,255,.95)}
+html.glass .proj-col{backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35);border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+html.glass .proj-col.backlog{background:rgba(249,238,242,.62)}html.glass .proj-col.progress{background:rgba(238,244,250,.62)}html.glass .proj-col.review{background:rgba(250,243,224,.62)}html.glass .proj-col.done{background:rgba(238,246,240,.62)}
+html.glass .kanbo-copilot{background:linear-gradient(115deg,rgba(247,220,231,.72),rgba(253,246,233,.62) 55%,rgba(217,231,243,.72));backdrop-filter:blur(14px) saturate(1.45);-webkit-backdrop-filter:blur(14px) saturate(1.45);border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+html.glass .kanbo-capacity{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.35);box-shadow:0 14px 34px rgba(109,18,48,.30),inset 0 1px 0 rgba(255,255,255,.4)}
 @media(max-width:1180px){.proj-board{grid-template-columns:1fr 1fr}.kanbo-hero{grid-template-columns:1fr}.kanbo-capacity{min-height:170px}}
-@media(max-width:860px){.kanbo{grid-template-columns:minmax(0,1fr)}.kanbo-main{min-width:0}.kanbo-hero,.kanbo-copilot{min-width:0;max-width:100%}.kanbo-metrics{width:100%}.kanbo-summary-wrap{overflow-wrap:anywhere}.kanbo-rail{border-right:0;border-bottom:1px solid rgba(60,40,20,.08)}.kanbo-projects{display:flex;overflow-x:auto;padding-bottom:4px}.kanbo-proj{min-width:170px}.kanbo-wrap{display:none}.kanbo-railnav{grid-template-columns:repeat(3,1fr)}.kanbo-main{padding:15px 14px}.kanbo-title h3{font-size:24px}.kanbo-copilot{grid-template-columns:1fr}.kanbo-orb{width:104px;height:104px}}
+@media(max-width:860px){.kanbo{grid-template-columns:minmax(0,1fr)}.kanbo-main{min-width:0}.kanbo-hero,.kanbo-copilot{min-width:0;max-width:100%}.kanbo-metrics{width:100%}.kanbo-summary-wrap{overflow-wrap:anywhere}.kanbo-rail{border-right:0;border-bottom:1px solid var(--border)}.kanbo-projects{display:flex;overflow-x:auto;padding-bottom:4px}.kanbo-proj{min-width:170px}.kanbo-wrap{display:none}.kanbo-railnav{grid-template-columns:repeat(3,1fr)}.kanbo-main{padding:15px 14px}.kanbo-title h3{font-size:24px}.kanbo-copilot{grid-template-columns:1fr}.kanbo-orb{width:104px;height:104px}}
 @media(max-width:620px){.proj-board{grid-template-columns:1fr}.proj-tools{grid-template-columns:1fr 1fr}.road-row{grid-template-columns:96px 1fr 52px}.proj-grid{grid-template-columns:1fr}.kanbo-tabs{gap:14px;overflow-x:auto}.kanbo-scope{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.proj-task{transition:none}}
 @media(prefers-reduced-motion:reduce){.exercise-art animate,.exercise-art animateTransform{display:none}}
@@ -655,6 +689,8 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
     <button class="nav-item" data-nav="pose"><span class="dot" style="background:#f5c98a"></span>Pose check</button>
     <div class="nav-group">Mind</div>
     <button class="nav-item" data-nav="growth"><span class="dot" style="background:#c9b8e8"></span>Growth</button>
+    <div class="nav-group">Appearance</div>
+    <button class="glass-toggle" id="glassToggle" type="button" aria-pressed="true" title="Frosted glass surfaces, blur and glow"><span class="dot" style="background:#f0a6c0;width:7px;height:7px;border-radius:50%;flex:0 0 7px"></span>Glass mode<span class="switch" aria-hidden="true"><i></i></span></button>
     <div class="side-card">
       <h4>This week</h4>
       <p id="sideWeekText">Small steps, logged honestly.</p>
@@ -878,7 +914,7 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
             <div class="kanbo-metrics">
               <div class="kanbo-metric"><span class="kanbo-ring" id="projRing"><i id="projRingPct">0</i></span><span><small>Sprint progress</small><b id="projPts">0/0 pts</b></span></div>
               <div class="kanbo-metric"><span><small>Days left</small><b id="projDays">–</b><span class="kanbo-days" id="projDayDots"></span></span></div>
-              <div class="kanbo-avatars" aria-hidden="true"><span style="background:#f7d9c4">L</span><span style="background:#d9e7f3">✦</span><span style="background:#e2f1e4">✓</span></div>
+              <div class="kanbo-avatars" aria-hidden="true"><span style="background:#f5e3c2;color:#74531a">L</span><span style="background:#d9e7f3">✦</span><span style="background:#e2f1e4">✓</span></div>
               <button class="kanbo-invite" id="projInvite" type="button">＋ Invite</button>
             </div>
           </div>
@@ -1242,6 +1278,7 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
   <button data-nav="health">Health</button>
   <button data-nav="growth">Growth</button>
   <button data-nav="pose">Pose</button>
+  <button class="glass-nav-btn" id="glassToggleMobile" type="button" aria-pressed="true" title="Toggle glass mode">✦ Glass</button>
 </nav>
 <div class="toast" id="toast"></div>
 <div class="photo-overlay" id="photoOverlay"><img id="photoOverlayImg" alt="Meal photo large"></div>
@@ -2738,7 +2775,7 @@ $$('#musclePeriod button').forEach(b => b.onclick = () => { muscleDays = +b.data
 
 /* ================= Projects (board / roadmap / workload) ================= */
 const PROJ_COLS=[['backlog','Backlog','◌'],['progress','In progress','◐'],['review','Review','◑'],['done','Done','✓']];
-const PROJ_COLORS=['#e86a4a','#22a35a','#4a90d9','#7c4dff','#d9a441','#cf1f5f'];
+const PROJ_COLORS=['#cf1f5f','#3f8f57','#c85a1e','#6d1230','#c98a2d','#2c4a66'];
 let projFanned=false,projTab='board',projScope='all',projSearch='',projComposerCol='backlog';
 function projWeekRange(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);const s=d.toISOString().slice(0,10);const e=new Date(d);e.setDate(e.getDate()+6);return[s,e.toISOString().slice(0,10)];}
 function projDueLabel(t,today){if(!t.due)return['',''];const diff=Math.round((new Date(t.due)-new Date(today))/864e5);
@@ -2821,11 +2858,11 @@ function renderProjects(){
         const segs=6,on=col==='done'?6:Math.max(1,Math.round((ci+1)/4*6));
         return `<article class="proj-task ${col==='done'?'done-task':''} ${col==='progress'&&ti===0?'editing':''}" draggable="true" data-task="${t.id}">
         ${col==='progress'&&ti===0?'<span class="editing-tag">● You are editing ···</span>':''}
-        <div class="tags"><span style="background:#e6defc;color:#5b4bc4">${esc(t.tag||'Task')}</span><span style="background:#fdf0b8;color:#7a5b00">${esc(p?p.name:'Project')}</span><span class="tid">LB-${String(S.projectTasks.indexOf(t)+101)}</span></div>
+        <div class="tags"><span style="background:#f7dce7;color:#7d2347">${esc(t.tag||'Task')}</span><span style="background:#f5e3c2;color:#74531a">${esc(p?p.name:'Project')}</span><span class="tid">LB-${String(S.projectTasks.indexOf(t)+101)}</span></div>
         <b>${col==='done'?'✅ ':''}${esc(t.title)}</b>
         <div class="segs">${Array.from({length:segs},(_,i)=>`<i class="${i<on?'on':''}"></i>`).join('')}</div>
         <div class="seglabel">${on}/${segs}</div>
-        <div class="meta">${dueTxt?`<span class="due ${dueCls}">${dueTxt}</span>`:''}<span>◷ ${+t.hours||0}h</span><span class="avatar" style="background:#f7d9c4">L</span></div>
+        <div class="meta">${dueTxt?`<span class="due ${dueCls}">${dueTxt}</span>`:''}<span>◷ ${+t.hours||0}h</span><span class="avatar" style="background:#f5e3c2;color:#74531a">L</span></div>
         <div class="ops">${ci>0?`<button data-task-move="${t.id}|-1" aria-label="Move left">‹</button>`:''}${ci<3?`<button data-task-move="${t.id}|1" aria-label="Move right">›</button>`:''}<button data-task-del="${t.id}">Delete</button></div>
         </article>`;}).join(''):'<div class="proj-empty">Drop cards here</div>'}
       ${shipped}
@@ -3449,6 +3486,22 @@ setInterval(()=>{ renderDataHealth(); renderSetup(); }, 5000);
 </script>
 
 <script>
+// Glass mode theme option: persisted, default on, synced across sidebar + mobile toggles
+(function(){
+  const KEY='life-board-glass';
+  function applyGlass(on,saveIt){
+    document.documentElement.classList.toggle('glass',on);
+    document.querySelectorAll('#glassToggle,#glassToggleMobile').forEach(b=>b.setAttribute('aria-pressed',on?'true':'false'));
+    if(saveIt){try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}}
+  }
+  let on=true; try{on=localStorage.getItem(KEY)!=='0'}catch(e){}
+  applyGlass(on,false);
+  document.querySelectorAll('#glassToggle,#glassToggleMobile').forEach(b=>b.addEventListener('click',()=>{
+    const next=!document.documentElement.classList.contains('glass');
+    applyGlass(next,true);
+    if(typeof toast==='function')toast(next?'Glass mode on — frosted surfaces and glow.':'Glass mode off — flat cream design.');
+  }));
+})();
 // Pointer spotlight for glass cards (fine pointers only; respects reduced motion)
 (function(){
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
@@ -3458,6 +3511,7 @@ setInterval(()=>{ renderDataHealth(); renderSetup(); }, 5000);
     if(ticking) return; ticking=true;
     requestAnimationFrame(()=>{
       ticking=false;
+      if(!document.documentElement.classList.contains('glass')) return;
       const card=e.target.closest&&e.target.closest('.card');
       if(!card) return;
       const r=card.getBoundingClientRect();

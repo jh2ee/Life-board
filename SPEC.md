@@ -59,6 +59,13 @@
 - 토스트: 하단 중앙 브라운 pill, 2.4초, 실행취소 액션 포함 가능.
 - 빈 상태: 이탤릭 muted 문장 1줄 + 다음 행동 안내. 빈 카드 금지.
 
+### 1.5b Glass 모드 (테마 옵션, 2026-12-22 lee 지시)
+- 레퍼런스: clevr_ai frosted glass sidebar 릴스(2026-12-04) 실제 썸네일 프레임 확인 — 반투명 다크 플로팅 패널, backdrop blur, 상단/좌측 밝은 엣지 하이라이트, 빛나는 활성 pill, 배경 색이 비쳐 보이는 앰비언트 글로우. 라임/블랙 색은 복사하지 않고 Life-board 팔레트(크림/브라운/핑크)로 번역한다.
+- 토글: 사이드바 Appearance > Glass mode 스위치 + 모바일 하단 내비 ✦ Glass 버튼. `aria-pressed` 동기화, 선택은 localStorage `life-board-glass`(`1`/`0`)에 저장돼 새로고침·재방문에도 유지된다. 기본값 ON(기존 glass 레이어 유지). `<head>` 인라인 스크립트가 첫 페인트 전에 `html.glass`를 적용해 깜빡임이 없다.
+- ON: 페이지 배경에 핑크/pale-blue/앰버 앰비언트 글로우, 사이드바는 반투명 다크 브라운 frosted 패널(blur 18px+saturate, 밝은 엣지), 카드/칩/모바일 내비는 반투명 크림 glass(blur 14px, inset 하이라이트), 활성 내비는 핑크→hot 글로우 pill, hover 리프트+샤인 스윕+포인터 스포트라이트, 콜라주 float. 프로젝트 보드 레일/열/작업 카드/Copilot/capacity도 같은 frosted 처리.
+- OFF: glass 레이어 전체 제거, §1.2 플랫 크림 토큰만 적용(활성 내비 pale-blue, 카드 불투명). 레이아웃·구성·기능은 두 모드 동일하다.
+- `prefers-reduced-motion`에서는 샤인/리프트/float 비활성. blur 미지원 브라우저에서는 반투명 배경만으로 동작한다.
+
 ### 1.6 PC/모바일 배치
 - ≤1020px: grid-train 2열, Plan 보드 4열.
 - ≤820px: 사이드바 숨김 → 하단 플로팅 브라운 내비(활성 pale-blue pill, safe-area), 모든 그리드 1열, 주간 미니 가로 스크롤 스냅, Plan 보드 2열, 콜라주 112px, Pose 스테이지 4/5 비율.
@@ -249,8 +256,9 @@
 
 ### 3.14 프로젝트 계획: Kanbo 레퍼런스 구성 재구현 (2026-12-22 lee 피드백)
 - 레퍼런스: buildindex.dev Kanbo 릴스(2026-12-18) 실제 프레임을 확대 분석했다. 이전 구현은 폼+4열만 있어 구성이 다르다는 lee 피드백으로 전체를 다시 만들었다. 문장·코드·이미지는 복사하지 않고 구성/배치/버튼 위치를 Life-board 데이터로 재현했다.
-- 구성(왼쪽→오른쪽, 위→아래): 내부 프로젝트 레일(검색, My tasks/Activity/Starred 카운트, PROJECTS +, 프로젝트별 색 점·완료율·진행바·open 수, 하단 "This week wraps" 카드) → 메인 헤더(브레드크럼+On track/At risk 칩, 큰 프로젝트 제목, Sprint progress 링+pts, Days left+요일 점, 아바타, 검은 Invite pill) → 탭 행(Board/Timeline/Team/Inbox+연체 배지, 오른쪽 All/Mine/Bugs 세그먼트+검은 + New task) → 히어로 행(Copilot 그라데이션 패널: 점묘 오브, Planning 칩, 프롬프트 입력+검은 ↵ 버튼, "Read N backlog items" 칩 / 보라색 capacity 게이지+Apply plan) → 파스텔 4열(Backlog 보라/In progress 파랑/Review 노랑/Done 초록, 열 헤더 아이콘·카운트 pill·+/···, Done은 Fan out pill).
-- 카드: 태그 칩 2개+LB-ID, 제목, 6칸 세그먼트 진행바+분수, 날짜 칩(Today/Tomorrow/Overdue), 시간, 아바타, ‹ › 이동·삭제. In progress 첫 카드는 보라 테두리+"You are editing" 태그. Done 카드는 겹친 스택 그림자, 열 하단에 Shipped this week 막대 차트.
+- 구성(왼쪽→오른쪽, 위→아래): 내부 프로젝트 레일(검색, My tasks/Activity/Starred 카운트, PROJECTS +, 프로젝트별 색 점·완료율·진행바·open 수, 하단 "This week wraps" 카드) → 메인 헤더(브레드크럼+On track/At risk 칩, 큰 프로젝트 제목, Sprint progress 링+pts, Days left+요일 점, 아바타, Invite 버튼) → 탭 행(Board/Timeline/Team/Inbox+연체 배지, 오른쪽 All/Mine/Bugs 세그먼트++ New task) → 히어로 행(Copilot 패널: 점묘 오브, Planning 칩, 프롬프트 입력+↵ 버튼, "Read N backlog items" 칩 / capacity 게이지+Apply plan) → 4열(열 헤더 아이콘·카운트 pill·+/···, Done은 Fan out pill).
+- 카드: 태그 칩 2개+LB-ID, 제목, 6칸 세그먼트 진행바+분수, 날짜 칩(Today/Tomorrow/Overdue), 시간, 아바타, ‹ › 이동·삭제. In progress 첫 카드는 hot 테두리+"You are editing" 태그. Done 카드는 겹친 스택 그림자, 열 하단에 Shipped this week 막대 차트.
+- 디자인 일관성(2026-12-22 lee 피드백): 구성은 유지하고 색/폰트/카드/버튼은 §1.2–1.5 토큰만 쓴다. 레일 크림(#faf6ec)+헤어라인, 브랜드 마크는 로고와 같은 핑크 그라데이션, 프로젝트 제목·Copilot·wrap 제목은 Fraunces 600, 본문 Inter 400–800(850/900 금지). Invite/New task/프롬프트 버튼은 .btn 문법(브라운, radius 12), 세그먼트는 베이지 트랙+흰 활성 pill, 검색/입력 radius 12. Copilot은 pink-soft→크림→pale-blue, capacity는 Mobility 버건디 카드 문법(핑크 게이지), 4열은 pink-soft/pale-blue/amber/mint 틴트, 작업 카드는 --card+헤어라인+radius 16+소프트 섀도, 태그는 pink-soft/amber, 프로젝트 색 점은 hot/그린/오렌지/버건디/앰버/네이비. 보라·라벤더·검은 pill·네오브루탈 그림자는 쓰지 않는다. Glass 모드에서는 레일/열/카드가 §1.5b frosted 처리된다.
 - 기능 연결: 레일 프로젝트 클릭=필터(재클릭=전체), 검색=카드 필터, 탭 전환(Board/Timeline=로드맵/Team=워크로드/Inbox=연체+백로그 목록에서 Start), Bugs=태그 필터, + New task/열 +=컴포저 열기(해당 열에 추가), Copilot 프롬프트=백로그 빠른 추가, Read backlog=Inbox 열기, Apply plan=용량 안에서 백로그를 In progress로 이동, Invite=보드 링크 복사, Fan out=Done 부채꼴. 드래그앤드롭 열 이동 유지.
 - 섹션 위치 수정(2026-12-22 lee 피드백): Apple Health import와 Device sync packet이 어떤 `.view`에도 속하지 않아 모든 메뉴 아래 푸터처럼 떠 있던 것을, Apple Health import는 Health log 메뉴 안으로, Device sync packet(+암호화 자동 동기화)은 Growth 메뉴의 Device check 위로 이동했다. 다른 메뉴에서는 보이지 않는다.
 - 데이터: `S.projects[]`, `S.projectTasks[]`, `S.projectFilter`. 초기 더미 없음(빈 상태). 동기화 패킷 병합·전역 검색에 포함. 외부 전송 없음.

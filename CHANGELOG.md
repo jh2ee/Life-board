@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — design consistency for project board + Glass mode theme option
+- fix: project/Kanbo board keeps the reel composition but now uses only Life-board tokens — cream rail, pink-gradient brand mark, Fraunces titles, Inter 400–800, brown radius-12 buttons, beige segment track, pink-soft→cream→pale-blue Copilot, burgundy capacity card with pink gauge, pink-soft/pale-blue/amber/mint columns, card-token task cards; purple/lavender/black-pill/neo-brutalist styling removed (SPEC §3.14)
+- feat: Glass mode theme option (SPEC §1.5b) — sidebar Appearance switch + mobile ✦ Glass button, persisted in localStorage `life-board-glass`, default on, applied before first paint; frosted translucent sidebar/cards/columns with backdrop blur, bright edge highlight, ambient pink/pale-blue/amber glow and glowing pink active pill, translated from the clevr_ai frosted-glass-sidebar reel frame into the Life-board palette; off restores the flat cream design
+- docs: SPEC §1.5b + §3.14 in the same commit; service worker cache v9
+
 ## 2026-12-22 — Kanbo-composition project board + section placement fix
 - rebuild: project section now matches the Kanbo reel frame composition — inner project rail (search, My tasks/Activity/Starred, per-project progress rows, week-wrap card), sprint header (breadcrumb, progress ring, days-left dots, Invite), Board/Timeline/Team/Inbox tabs with All/Mine/Bugs segment and + New task, Copilot hero with dotted orb + prompt + backlog chip beside a purple capacity gauge with Apply plan, pastel columns with icon/count headers, tag+ID cards with segmented progress and date chips, Done stack + shipped chart
 - feat: tabs actually switch (Timeline roadmap, Team workload, Inbox overdue/backlog with Start), search filters cards, column + adds into that column, Copilot prompt quick-adds to backlog, Apply plan moves backlog into In progress within capacity
