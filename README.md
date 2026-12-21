@@ -1,0 +1,36 @@
+# Life Planner — Health (rebuilt from reference frames)
+
+Cream planner rebuilt from scratch after discarding the dark-navy version
+(`archive-old/`). Design evidence: `FRAME-EVIDENCE.md`, frames in
+`reference-frames/`, screenshots + side-by-side in `screenshots/`.
+
+Run:
+```bash
+cd ~/workspace/health-dashboard-mvp
+python3 -m http.server 8787
+# http://localhost:8787
+```
+Phone: same network via PC IP, or HTTPS static hosting + Add to Home Screen.
+
+Views: Today / Plan / Health / Growth / Pose check. Records in localStorage
+(`lee.health.cream.v1`). Pose video processed on-device via MediaPipe
+(tasks-vision CDN + model download on first use). Collage/vision tiles are
+local generated assets in `assets/` — replace with your own photos in Growth.
+
+## v2 (2026-12-22)
+- Spec first: see `SPEC.md` (design tokens, components, screens, data model, validation).
+- Added: JSON export/import/reset, undo-on-delete, habit add/delete + streaks,
+  Plan week navigation + done toggle, Readiness hint score, body trend stats,
+  pose session saving, focus-visible states, single-file build (assets inlined)
+  copied to `~/workspace/your_files/health-dashboard.html`.
+
+## v3 advanced (2026-12-22)
+Spec: `SPEC.md` §3. Implemented locally, no account/server:
+- Apple Health `export.xml` import (steps/weight/body fat/sleep/workouts, preview → confirm, parsed on-device; direct HealthKit needs a native iOS app)
+- Meal photo attachment (shrunk to ≤800px JPEG, stored only in this browser; no auto nutrition estimation)
+- Pose report: left–right gap, avg tempo/rep, depth consistency, previous-session comparison
+- Sync packet export/import with ID merge + conflict preview (automatic cloud sync needs an account/server decision)
+- Weekly report vs previous week, copy/download as markdown
+
+Git: repository prepared locally. Reference frames and personal exports are gitignored.
+Public/private and repository name need lee's decision before upload.

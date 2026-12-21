@@ -1,0 +1,23 @@
+# secrets / env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+# personal health data exports — never commit
+health-studio-*.json
+health-sync-*.json
+weekly-report-*.md
+export.xml
+export_cda.xml
+apple_health_export/
+# third-party reference frames (not ours to redistribute)
+reference-frames/
+screenshots/comparison.jpg
+# discarded version
+archive-old/
+# deps / OS
+node_modules/
+.DS_Store
