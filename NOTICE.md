@@ -69,3 +69,15 @@ The upstream maintainer does not own the GIFs or grant reuse rights. Those
 rights remain with the respective owners; treat public API availability and
 permission to redistribute the media as separate questions.
 https://github.com/JahelCuadrado/ExerciseGymGifsDB#licencia
+
+## openGym exercise catalogue data (AGPL-3.0)
+
+Life-board adapts the user-facing English exercise names and taxonomy from
+openGym by Duarte Santos, licensed under AGPL-3.0. Pinned source:
+https://github.com/DuarteSantos8/openGym/tree/1160bc003c7f568482331a089dcba18e6a472036/catalogue
+
+The 5,632 rows in `vendor/opengym/exercise-catalogue.js` represent the items
+openGym exposes as distinct exercises; its media-only variant aliases are not
+separate exercises. Imported rows are namespaced, preserve the original source
+IDs, and include an optional ExerciseGymGifsDB path only for unique matches by
+normalized name and equipment. No openGym media or media links are included.

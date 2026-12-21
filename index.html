@@ -783,6 +783,7 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
           <select id="catalogSort" aria-label="Sort catalogue"><option value="name">Name A–Z</option><option value="muscle">Muscle</option><option value="level">Beginner first</option><option value="favorite">Favorites first</option></select>
         </div>
         <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="add-row" aria-label="Exercise pages"><button class="btn light" id="catalogPrevious" type="button">Previous</button><span class="sub" id="catalogRange" aria-live="polite"></span><button class="btn light" id="catalogNext" type="button">Next</button></div>
         <div id="catalogDetail"></div>
         <p class="privacy-note">Animated guides are original Life-board SVG illustrations made for this project — no Gym visual GIFs or third-party exercise media are copied. They are form cues, not medical instruction; stop if a movement hurts.</p>
       </div>
@@ -1044,6 +1045,7 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 <div class="toast" id="toast"></div>
 <div class="photo-overlay" id="photoOverlay"><img id="photoOverlayImg" alt="Meal photo large"></div>
 
+<script src="vendor/opengym/exercise-catalogue.js"></script>
 <script>
 'use strict';
 /* ================= State ================= */
@@ -1978,7 +1980,23 @@ const EXERCISE_CATALOG=[
  ['Standing calf raise','Calves','Quads','Machine','calf','Beginner'],['Seated calf raise','Calves','Hamstrings','Machine','calf','Beginner'],['Dead bug','Core','Glutes','Bodyweight','core','Beginner'],['Cable crunch','Core','Arms','Cable','core','Intermediate'],['Plank','Core','Shoulders · Glutes','Bodyweight','core','Beginner'],['Farmer carry','Core','Arms · Back','Dumbbell','carry','Beginner']
 ].map(([name,muscle,secondary,equipment,pattern,level])=>({id:'cat-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,muscle,secondary,equipment,pattern,level,...CATALOG_PATTERNS[pattern]}));
 let catalogSelected=EXERCISE_CATALOG[0].id;
-function catalogAll(){return [...EXERCISE_CATALOG,...(S.customExercises||[])];}
+const OPEN_GYM_MUSCLE_GROUPS={
+ pectorals:'Chest', 'serratus anterior':'Chest', lats:'Back', 'upper back':'Back', traps:'Back', spine:'Back',
+ 'front delts':'Shoulders','side delts':'Shoulders','rear delts':'Shoulders',biceps:'Arms',triceps:'Arms',forearms:'Arms',
+ abs:'Core',obliques:'Core','hip flexors':'Core',quads:'Quads',adductors:'Quads',abductors:'Glutes',
+ glutes:'Glutes',hamstrings:'Hamstrings',calves:'Calves',shins:'Calves','cardiovascular system':'Cardio','levator scapulae':'Neck'
+};
+const openGymRows=typeof OPEN_GYM_CATALOG==='undefined'?[]:OPEN_GYM_CATALOG;
+const openGymExercises=openGymRows.map(([id,name,bodyPart,equipment,target,secondary,category,demo,otherTracking])=>{
+ const muscle=OPEN_GYM_MUSCLE_GROUPS[target]||target;
+ return {id:'og-'+id,name,muscle,bodyPart,equipment:equipment==='body weight'?'Bodyweight':equipment.charAt(0).toUpperCase()+equipment.slice(1),
+   target,secondary:secondary.join(' · '),category,demo,imported:true,
+   canAdd:!otherTracking&&MUSCLES.includes(muscle)&&['strength','calisthenics','plyometrics','olympic'].includes(category)};
+});
+const openGymById=new Map(openGymExercises.map(ex=>[ex.id,ex]));
+const CATALOG_PAGE_SIZE=36;
+let catalogPage=0;
+function catalogAll(){return [...EXERCISE_CATALOG,...(S.customExercises||[]),...openGymExercises];}
 function posePoints(pattern){
  const P={
   squat:[[150,38],[150,82],[118,62],[182,62],[132,124],[168,124],[122,158],[178,158]],
@@ -2069,12 +2087,12 @@ const CATALOG_DEMO_PATHS={
   "cat-farmer-carry": "quads/farmers-walk"
 };
 function catalogDemoUrl(id){
- const path=Object.hasOwn(CATALOG_DEMO_PATHS,id)?CATALOG_DEMO_PATHS[id]:'';
- return path?CATALOG_DEMO_BASE+path+'.gif':'';
+ const path=Object.hasOwn(CATALOG_DEMO_PATHS,id)?CATALOG_DEMO_PATHS[id]:(openGymById.get(id)?.demo||'');
+ return /^[a-z0-9-]+\/[a-z0-9-]+$/.test(path)?CATALOG_DEMO_BASE+path+'.gif':'';
 }
 function catalogExerciseArt(ex,detail=false){
  const demoUrl=matchMedia('(prefers-reduced-motion: reduce)').matches?'':catalogDemoUrl(ex.id);
- return `<div class="exercise-art"><span class="art-badge">${detail?'Original animated guide':esc(ex.equipment)+' · animated'}</span>${exerciseArt(ex)}${demoUrl?`<img class="exercise-demo" src="${demoUrl}" alt="${esc(ex.name)} exercise demonstration" referrerpolicy="no-referrer" loading="${detail?'eager':'lazy'}" decoding="async">`:''}</div>`;
+ return `<div class="exercise-art"><span class="art-badge">${ex.imported?(demoUrl?'Demo preview':'No GIF available'):detail?'Original animated guide':esc(ex.equipment)+' · animated'}</span>${ex.imported?'':exerciseArt(ex)}${demoUrl?`<img class="exercise-demo" src="${demoUrl}" alt="${esc(ex.name)} exercise demonstration" referrerpolicy="no-referrer" loading="${detail?'eager':'lazy'}" decoding="async">`:''}</div>`;
 }
 function bindCatalogDemos(root){
  root.querySelectorAll('.exercise-demo').forEach(demoImage=>{
@@ -2086,34 +2104,55 @@ function bindCatalogDemos(root){
    art.querySelector('.art-badge').textContent='ExerciseGymGifsDB';
   }
   demoImage.onload=showDemo;
-  demoImage.onerror=()=>demoImage.remove();
+  demoImage.onerror=()=>{
+   demoImage.remove();
+   if(!art.querySelector('svg'))art.querySelector('.art-badge').textContent='GIF unavailable';
+  };
   if(demoImage.complete){
    if(demoImage.naturalWidth)showDemo();
-   else demoImage.remove();
+   else demoImage.onerror();
   }
  });
 }
-function renderCatalog(){
+function renderCatalog(reset=false){
  const grid=$('#catalogGrid'); if(!grid)return;
- const q=($('#catalogSearch').value||'').toLowerCase(), mus=$('#catalogMuscle').value, eq=$('#catalogEquipment').value, sort=$('#catalogSort').value;
+ if(reset)catalogPage=0;
+ const all=catalogAll(), q=($('#catalogSearch').value||'').trim().toLowerCase();
+ const mus=$('#catalogMuscle').value, eq=$('#catalogEquipment').value, sort=$('#catalogSort').value;
  const favs=new Set(S.favoriteExercises||[]), levelRank={Beginner:0,Intermediate:1,Advanced:2};
- let list=catalogAll().filter(ex=>(!mus||ex.muscle===mus)&&(!eq||ex.equipment===eq)&&(!q||`${ex.name} ${ex.muscle} ${ex.secondary} ${ex.equipment}`.toLowerCase().includes(q)));
- list.sort((a,b)=>sort==='muscle'?a.muscle.localeCompare(b.muscle)||a.name.localeCompare(b.name):sort==='level'?levelRank[a.level]-levelRank[b.level]||a.name.localeCompare(b.name):sort==='favorite'?(favs.has(b.id)-favs.has(a.id))||a.name.localeCompare(b.name):a.name.localeCompare(b.name));
- $('#catalogCount').textContent=list.length+' / '+catalogAll().length+' exercises';
- grid.innerHTML=list.length?list.map(ex=>`<article class="exercise-card">${catalogExerciseArt(ex)}<div class="exercise-body"><b>${esc(ex.name)}</b><div class="exercise-meta">${esc(ex.muscle)} · ${esc(ex.secondary)}<br>${esc(ex.level)} · tempo ${esc(ex.tempo)}</div><div class="exercise-actions"><button class="btn" data-catalog-add="${ex.id}">Add</button><button class="btn light" data-catalog-view="${ex.id}">Form</button><button class="fav-btn ${favs.has(ex.id)?'on':''}" data-catalog-fav="${ex.id}" aria-label="Favorite ${esc(ex.name)}" aria-pressed="${favs.has(ex.id)}">♥</button></div></div></article>`).join(''):'<div class="catalog-empty">No exercises match. Clear the search or filters.</div>';
- const ex=catalogAll().find(x=>x.id===catalogSelected)||list[0]||catalogAll()[0]; catalogSelected=ex.id;
- $('#catalogDetail').innerHTML=`<div class="catalog-detail">${catalogExerciseArt(ex,true)}<div><div class="eyebrow">${esc(ex.muscle)} · ${esc(ex.equipment)} · ${esc(ex.level)}</div><h4>${esc(ex.name)}</h4><div class="exercise-meta">Primary: ${esc(ex.muscle)} · Also works: ${esc(ex.secondary)}</div><ol class="cue-list">${ex.cue.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="detail-grid"><div><b>Tempo</b><br>${esc(ex.tempo)} (lower-pause-lift)</div><div><b>Watch out</b><br>${esc(ex.mistake)}</div><div><b>Start</b><br>Warm-up set, then 2–4 working sets</div><div><b>Progress</b><br>Add reps first, then the smallest load jump</div></div><div class="add-row"><button class="btn hot" data-catalog-add="${ex.id}">Add ${esc(ex.name)} to session</button></div></div></div>`;
+ const list=all.filter(ex=>(!mus||ex.muscle===mus)&&(!eq||ex.equipment===eq)&&
+  (!q||q.split(/\s+/).every(token=>[ex.name,ex.muscle,ex.secondary,ex.equipment,ex.bodyPart,ex.target,ex.category].join(' ').toLowerCase().includes(token))));
+ list.sort((a,b)=>sort==='muscle'?a.muscle.localeCompare(b.muscle)||a.name.localeCompare(b.name):
+  sort==='level'?(levelRank[a.level]??3)-(levelRank[b.level]??3)||a.name.localeCompare(b.name):
+  sort==='favorite'?(favs.has(b.id)-favs.has(a.id))||a.name.localeCompare(b.name):a.name.localeCompare(b.name));
+ catalogPage=Math.min(catalogPage,Math.max(0,Math.ceil(list.length/CATALOG_PAGE_SIZE)-1));
+ const start=catalogPage*CATALOG_PAGE_SIZE;
+ const page=list.slice(start,start+CATALOG_PAGE_SIZE);
+ $('#catalogCount').textContent=list.length+' / '+all.length+' exercises';
+ $('#catalogRange').textContent=list.length?`${start+1}–${start+page.length} of ${list.length}`:'0 results';
+ const prev=$('#catalogPrevious'), next=$('#catalogNext');
+ prev.disabled=catalogPage===0; next.disabled=start+page.length>=list.length;
+ prev.onclick=()=>{if(!prev.disabled){catalogPage--;renderCatalog();}};
+ next.onclick=()=>{if(!next.disabled){catalogPage++;renderCatalog();}};
+ const canAdd=ex=>!ex.imported||ex.canAdd;
+ grid.innerHTML=page.length?page.map(ex=>`<article class="exercise-card">${catalogExerciseArt(ex)}<div class="exercise-body"><b>${esc(ex.name)}</b><div class="exercise-meta">${esc(ex.muscle)} · ${esc(ex.equipment)}<br>${ex.imported?esc(ex.category||ex.bodyPart):esc(ex.level)+' · tempo '+esc(ex.tempo)}</div><div class="exercise-actions">${canAdd(ex)?`<button class="btn" data-catalog-add="${esc(ex.id)}">Add</button>`:''}<button class="btn light" data-catalog-view="${esc(ex.id)}">Form</button><button class="fav-btn ${favs.has(ex.id)?'on':''}" data-catalog-fav="${esc(ex.id)}" aria-label="Favorite ${esc(ex.name)}" aria-pressed="${favs.has(ex.id)}">♥</button></div></div></article>`).join(''):'<div class="catalog-empty">No exercises match. Clear the search or filters.</div>';
+ const ex=page.find(x=>x.id===catalogSelected)||page[0];
+ catalogSelected=ex?.id||catalogSelected;
+ const detail=$('#catalogDetail');
+ detail.innerHTML=ex?`<div class="catalog-detail">${catalogExerciseArt(ex,true)}<div><div class="eyebrow">${esc(ex.muscle)} · ${esc(ex.equipment)} · ${esc(ex.category||ex.level)}</div><h4>${esc(ex.name)}</h4><div class="exercise-meta">Primary: ${esc(ex.target||ex.muscle)} · Also works: ${esc(ex.secondary||'—')}</div>${ex.imported?`<p class="sub">openGym catalogue · ${esc(ex.bodyPart)}</p>`:`<ol class="cue-list">${ex.cue.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="detail-grid"><div><b>Tempo</b><br>${esc(ex.tempo)} (lower-pause-lift)</div><div><b>Watch out</b><br>${esc(ex.mistake)}</div><div><b>Start</b><br>Warm-up set, then 2–4 working sets</div><div><b>Progress</b><br>Add reps first, then the smallest load jump</div></div>`}${canAdd(ex)?`<div class="add-row"><button class="btn hot" data-catalog-add="${esc(ex.id)}">Add ${esc(ex.name)} to session</button></div>`:'<p class="sub">Browse only: this exercise does not use strength-set logging.</p>'}</div></div>`:'';
  bindCatalogDemos(grid);
- bindCatalogDemos($('#catalogDetail'));
- $('[data-catalog-add]').forEach(b=>b.onclick=()=>{const item=catalogAll().find(x=>x.id===b.dataset.catalogAdd); if(item)addStrengthExercise(item.name,item.muscle,$('#strengthGroup').value);});
- $$('[data-catalog-view]').forEach(b=>b.onclick=()=>{catalogSelected=b.dataset.catalogView;renderCatalog();$('#catalogDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});
+ bindCatalogDemos(detail);
+ const byId=new Map(page.map(item=>[item.id,item]));
+ $$('[data-catalog-add]').forEach(b=>b.onclick=()=>{const item=byId.get(b.dataset.catalogAdd);if(item&&canAdd(item))addStrengthExercise(item.name,item.muscle,$('#strengthGroup').value);});
+ $$('[data-catalog-view]').forEach(b=>b.onclick=()=>{catalogSelected=b.dataset.catalogView;renderCatalog();detail.scrollIntoView({behavior:'smooth',block:'nearest'});});
  $$('[data-catalog-fav]').forEach(b=>b.onclick=()=>{S.favoriteExercises=S.favoriteExercises||[];const id=b.dataset.catalogFav;S.favoriteExercises=S.favoriteExercises.includes(id)?S.favoriteExercises.filter(x=>x!==id):[...S.favoriteExercises,id];save();renderCatalog();});
 }
 function initCatalog(){
  const mus=$('#catalogMuscle'),eq=$('#catalogEquipment'); if(!mus)return;
- mus.innerHTML='<option value="">All muscles</option>'+MUSCLES.map(m=>`<option>${m}</option>`).join('');
- eq.innerHTML='<option value="">All equipment</option>'+[...new Set(catalogAll().map(x=>x.equipment))].sort().map(m=>`<option>${m}</option>`).join('');
- ['catalogSearch','catalogMuscle','catalogEquipment','catalogSort'].forEach(id=>$('#'+id).addEventListener('input',renderCatalog));
+ const all=catalogAll();
+ mus.innerHTML='<option value="">All muscles</option>'+[...new Set([...MUSCLES,...all.map(x=>x.muscle)])].sort().map(m=>`<option>${esc(m)}</option>`).join('');
+ eq.innerHTML='<option value="">All equipment</option>'+[...new Set(all.map(x=>x.equipment))].sort().map(m=>`<option>${esc(m)}</option>`).join('');
+ ['catalogSearch','catalogMuscle','catalogEquipment','catalogSort'].forEach(id=>$('#'+id).addEventListener('input',()=>renderCatalog(true)));
  renderCatalog();
 }
 
