@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22 — free sync server for Google/Apple Calendar account sync
+- feat: `server/` Cloudflare Workers (free tier) + D1 (free tier) sync server — single-operator password + signed session cookie, Google OAuth (calendar.events, offline refresh) and Apple CalDAV (app-specific password), credentials AES-GCM-encrypted at rest in D1, cron trigger, `POST /api/sync` upserts plan events to every connected calendar (SPEC §3.15)
+- feat: Plan screen gains sync-server connect (URL + password) and Sync now; browser never holds calendar credentials
+- docs: `server/README.md` free deploy steps; actual Cloudflare deploy + Google/Apple account connection remain lee approval steps
+
 ## 2026-12-22 — project planning board, roadmap, workload
 - feat: Plan gains Projects — Kanban board (Backlog/In progress/Review/Done) with drag-and-drop + mobile move buttons, project filters, capacity h/week, fan-out done cards, 28-day roadmap bars, this-vs-next-week workload with over-capacity warning (SPEC §3.14)
 - data: `projects`/`projectTasks` in state, sync-packet merge and global search; empty by default, no dummy data

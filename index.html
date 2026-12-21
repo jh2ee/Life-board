@@ -799,7 +799,8 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
       <div class="repeat-row" id="planRepeat"></div>
     </div>
     <div class="cal-shell" id="calShell"><div class="board cal-grid" id="planBoard" aria-label="Weekly calendar. Drag events to move them; drag the bottom edge to resize."></div></div><p class="cal-hint">Drag a block to another day/time · drag its bottom edge to change length · tap an empty slot to fill the form · arrow keys move a focused block.</p>
-    <div class="add-row"><button class="btn light" id="icsExport" type="button">Export .ics (Apple/Google)</button><label class="btn light" style="display:inline-block;cursor:pointer">Import .ics<input type="file" id="icsImport" accept=".ics,text/calendar" hidden></label><span class="sub" style="align-self:center">File/link interop only — account sync needs OAuth/CalDAV + a server, so it is not faked here.</span></div>
+    <div class="add-row"><button class="btn light" id="icsExport" type="button">Export .ics (Apple/Google)</button><label class="btn light" style="display:inline-block;cursor:pointer">Import .ics<input type="file" id="icsImport" accept=".ics,text/calendar" hidden></label><span class="sub" style="align-self:center">File/link interop, or connect the free sync server below for account sync.</span></div>
+    <div class="add-row"><input id="syncServerUrl" type="url" placeholder="Sync server URL (https://life-board-sync.…workers.dev)" style="flex:2"><input id="syncServerPass" type="password" placeholder="Server password" autocomplete="current-password"><button class="btn light" id="syncServerLogin" type="button">Connect server</button><button class="btn" id="syncNow" type="button">Sync now</button><span class="sub" id="syncServerStatus" style="align-self:center"></span></div>
     <div class="section-head" style="margin-top:22px"><h2>Projects <span class="serif">— board, roadmap, workload</span></h2></div>
     <div class="card" id="projectCard">
       <div class="card-head"><div><h3>Project planning</h3><div class="sub" id="projSummary">Add a project, drop tasks into columns, and check whether next week still fits.</div></div>
@@ -2713,6 +2714,34 @@ $('#projDelete')?.addEventListener('click',()=>{const pid=$('#taskProject').valu
   toast('Project deleted.',()=>{S.projects.push(p);S.projectTasks.push(...removedTasks);save();renderProjects();});});
 $('#setupRoutines')?.addEventListener('click', addStarterRoutines); $('#starterRoutinesBtn')?.addEventListener('click', addStarterRoutines);
 $('#setupHabits')?.addEventListener('click', addSuggestedHabits);
+/* Account sync via the free Cloudflare Workers server in server/ (SPEC 3.15).
+   The server holds Google/Apple credentials encrypted; the browser only
+   sends plan events with a session cookie. */
+const syncBase = () => (localStorage.getItem('life-board-sync-url') || '').replace(/\/$/, '');
+async function syncCall(path, opts = {}) {
+  const r = await fetch(syncBase() + path, {credentials: 'include', headers: {'content-type': 'application/json'}, ...opts});
+  if (!r.ok) throw new Error(path + ' ' + r.status);
+  return r.json();
+}
+$('#syncServerLogin')?.addEventListener('click', async () => {
+  const url = $('#syncServerUrl').value.trim().replace(/\/$/, '');
+  if (!/^https:\/\//.test(url)) return toast('Enter the https sync server URL first.');
+  localStorage.setItem('life-board-sync-url', url);
+  try {
+    await syncCall('/api/login', {method: 'POST', body: JSON.stringify({password: $('#syncServerPass').value})});
+    const st = await syncCall('/api/status');
+    $('#syncServerStatus').textContent = 'Google ' + (st.google ? 'connected' : 'not connected') + ' · Apple ' + (st.apple ? 'connected' : 'not connected');
+    toast('Sync server connected.');
+  } catch (e) { toast('Server login failed: ' + e.message); }
+});
+$('#syncNow')?.addEventListener('click', async () => {
+  if (!syncBase()) return toast('Connect the sync server first.');
+  try {
+    const out = await syncCall('/api/sync', {method: 'POST', body: JSON.stringify({events: S.plan})});
+    toast('Synced ' + out.accepted + ' event(s) to connected calendars.');
+  } catch (e) { toast('Sync failed: ' + e.message); }
+});
+if ($('#syncServerUrl')) $('#syncServerUrl').value = syncBase();
 $('#icsExport')?.addEventListener('click', () => {
   if (!S.plan.length) return toast('No plan events to export yet.');
   const blob = new Blob([planToICS(S.plan)], {type:'text/calendar'});

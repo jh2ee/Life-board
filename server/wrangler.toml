@@ -1,0 +1,14 @@
+# Life-board sync — Cloudflare Workers FREE tier (100k req/day) + D1 FREE tier.
+# Deploy: see README.md in this folder. No paid plan required.
+name = "life-board-sync"
+main = "worker.mjs"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "life-board"
+database_id = "REPLACE_AFTER_wrangler_d1_create"
+
+[triggers]
+crons = ["*/30 * * * *"]

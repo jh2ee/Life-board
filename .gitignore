@@ -21,3 +21,6 @@ archive-old/
 # deps / OS
 node_modules/
 .DS_Store
+
+.dev.vars
+.wrangler/

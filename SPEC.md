@@ -255,3 +255,13 @@
 - 로드맵: 마감 있는 열린 작업을 향후 28일 막대로 표시(마감일 순 최대 8개).
 - 워크로드: 이번 주 vs 다음 주 열린 작업 시간 합계와 프로젝트별 막대, 주당 용량 대비 초과 경고. "다음 주도 한 건 더 받을 수 있는가"를 숫자로 답한다.
 - 데이터: `S.projects[]`, `S.projectTasks[]`, `S.projectFilter`. 초기 더미 없음(빈 상태). 동기화 패킷 병합·전역 검색에 포함. 외부 전송 없음.
+
+### 3.15 동기화 서버: 구글/애플 캘린더 계정 연동 (2026-12-22 lee 지시, 무료 조건)
+- 구성: `server/worker.mjs` Cloudflare Workers 무료 플랜(일 10만 요청) + D1 무료 플랜 + 무료 cron. 유료 플랜·카드 불필요. 배포 절차는 `server/README.md`.
+- 인증: 단일 운영자. `APP_PASSWORD` 확인 후 HMAC 서명 HttpOnly 세션 쿠키(30일). `/api/login`·`/health` 외 전 라우트 세션 필수.
+- 토큰 보관: Google refresh token과 Apple 앱 암호는 `TOKEN_ENCRYPTION_KEY`(Worker secret)로 AES-GCM 암호화해 D1에 저장. 평문 저장·로그 금지. 비밀값은 `wrangler secret`/`.dev.vars`(git 제외)에만 둔다.
+- Google: OAuth 2.0 authorization code + offline refresh, scope는 `calendar.events`만. 동기화는 저장된 event id 기준 upsert, `lifeboardId` 확장 속성으로 식별.
+- Apple: CalDAV PUT(UID `lifeboard-<id>`)으로 일정 반영. 앱 전용 암호 사용, 기본 Apple ID 암호 금지.
+- 프론트: Plan 화면에서 서버 URL+비밀번호로 연결하고 Sync now로 `S.plan`을 전송. 브라우저는 캘린더 자격을 보유하지 않는다.
+- lee 승인 분리 지점: Cloudflare 계정 로그인·배포, Google OAuth 클라이언트 생성과 동의, Apple 앱 암호 발급은 lee가 직접 수행한다. 그 전까지 서버는 코드·테스트까지만 준비 상태이며 실제 계정 연결은 하지 않는다.
+- 검증: `node server/test.mjs`(Google/CalDAV 목킹, 암호화 저장·인증 게이트·양쪽 푸시·연결 해제).
