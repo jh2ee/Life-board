@@ -535,6 +535,39 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 .exercise-art .exercise-demo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;visibility:hidden}
 .exercise-art .exercise-demo.is-ready{visibility:visible}
 .exercise-art .art-badge{z-index:1}
+
+/* Project planning (Kanbo-style board, Life-board palette) */
+.proj-tools label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700}.proj-tools input,.proj-tools select{width:100%;box-sizing:border-box}.proj-tools{display:grid;grid-template-columns:1.4fr .7fr .7fr .8fr auto;gap:10px;margin-top:12px}
+.proj-filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.proj-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;align-items:start}
+.proj-col{border-radius:18px;padding:12px;min-height:180px;border:1px solid rgba(60,40,20,.08)}
+.proj-col.backlog{background:#efe7f7}.proj-col.progress{background:#e3eefb}.proj-col.review{background:#fbf0d3}.proj-col.done{background:#e2f1e4}
+.proj-col.drag-over{outline:2px dashed var(--ink);outline-offset:-6px}
+.proj-col h4{margin:0 0 4px;font-size:13px;display:flex;justify-content:space-between}
+.proj-col .col-sub{font-size:11px;opacity:.65;margin-bottom:10px}
+.proj-task{background:rgba(255,255,255,.92);border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 3px 10px rgba(60,40,20,.08);cursor:grab;transition:transform .35s}
+.proj-task:active{cursor:grabbing}
+.proj-task b{font-size:13px;display:block;line-height:1.35}
+.proj-task .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:10.5px}
+.proj-task .meta span{background:#f3ead9;border-radius:999px;padding:2px 8px;font-weight:700}
+.proj-task .meta span.overdue{background:#f6c9c9}
+.proj-task .ops{display:flex;gap:5px;margin-top:9px}
+.proj-task .ops button{border:1px solid rgba(60,40,20,.15);background:#fff;border-radius:999px;padding:3px 9px;font-size:11px;cursor:pointer}
+.proj-col.done.fanned .proj-task:nth-child(odd){transform:rotate(-2.5deg) translateX(-3px)}
+.proj-col.done.fanned .proj-task:nth-child(even){transform:rotate(2.5deg) translateX(3px)}
+.proj-empty{font-size:12px;opacity:.6;padding:14px 4px;text-align:center}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;align-items:start}
+.road-row{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;margin:9px 0;font-size:12px}
+.road-track{height:16px;background:#f1e7d3;border-radius:999px;position:relative;overflow:hidden}
+.road-bar{position:absolute;top:3px;height:10px;border-radius:999px;background:linear-gradient(90deg,#f0a6c0,#8fc79c)}
+.work-row{margin:10px 0;font-size:12px}
+.work-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
+.work-bar{height:12px;background:#f1e7d3;border-radius:999px;overflow:hidden}
+.work-bar i{display:block;height:100%;background:#7fb3e8;border-radius:999px}
+.work-bar.next i{background:#c9b8e8}
+@media(max-width:1020px){.proj-board{grid-template-columns:1fr 1fr}.proj-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.proj-board{grid-template-columns:1fr}.proj-tools{grid-template-columns:1fr 1fr}.road-row{grid-template-columns:96px 1fr 52px}}
+@media(prefers-reduced-motion:reduce){.proj-task{transition:none}}
 @media(prefers-reduced-motion:reduce){.exercise-art .exercise-demo.is-ready{visibility:hidden}}
 .exercise-art .art-badge{position:absolute;left:9px;top:9px;background:rgba(255,253,249,.92);border:1px solid var(--border);border-radius:99px;padding:4px 8px;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .exercise-body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
@@ -767,6 +800,32 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
     </div>
     <div class="cal-shell" id="calShell"><div class="board cal-grid" id="planBoard" aria-label="Weekly calendar. Drag events to move them; drag the bottom edge to resize."></div></div><p class="cal-hint">Drag a block to another day/time · drag its bottom edge to change length · tap an empty slot to fill the form · arrow keys move a focused block.</p>
     <div class="add-row"><button class="btn light" id="icsExport" type="button">Export .ics (Apple/Google)</button><label class="btn light" style="display:inline-block;cursor:pointer">Import .ics<input type="file" id="icsImport" accept=".ics,text/calendar" hidden></label><span class="sub" style="align-self:center">File/link interop only — account sync needs OAuth/CalDAV + a server, so it is not faked here.</span></div>
+    <div class="section-head" style="margin-top:22px"><h2>Projects <span class="serif">— board, roadmap, workload</span></h2></div>
+    <div class="card" id="projectCard">
+      <div class="card-head"><div><h3>Project planning</h3><div class="sub" id="projSummary">Add a project, drop tasks into columns, and check whether next week still fits.</div></div>
+      <button class="btn light" id="projFanOut" type="button">Fan out done</button></div>
+      <div class="proj-tools">
+        <label>New project<input id="projName" placeholder="e.g. Life-board v2" maxlength="60"></label>
+        <label>Capacity h/week<input id="projCapH" type="number" min="1" max="80" value="20"></label>
+        <label>&nbsp;<button class="btn" id="projAdd" type="button" style="width:100%">Add project</button></label>
+        <label>Task for<select id="taskProject"></select></label>
+        <label>&nbsp;<button class="btn light" id="projDelete" type="button" style="width:100%">Delete project</button></label>
+      </div>
+      <div class="proj-tools">
+        <label>New task<input id="taskTitle" placeholder="e.g. Ship weekly calendar drag" maxlength="90"></label>
+        <label>Hours<input id="taskHours" type="number" min="0.5" max="80" step="0.5" value="2"></label>
+        <label>Due<input id="taskDue" type="date"></label>
+        <label>Tag<input id="taskTag" placeholder="Design / Dev / Research" maxlength="24"></label>
+        <label>&nbsp;<button class="btn hot" id="taskAdd" type="button" style="width:100%">Add task</button></label>
+      </div>
+      <div class="proj-filters" id="projFilters" aria-label="Filter by project"></div>
+      <div class="proj-board" id="projBoard" aria-label="Project kanban board. Drag cards between columns."></div>
+      <div class="proj-grid">
+        <div class="card" style="box-shadow:none"><div class="card-head"><div><h3>Roadmap</h3><div class="sub">Next 28 days, by due date</div></div></div><div id="projRoadmap"></div></div>
+        <div class="card" style="box-shadow:none"><div class="card-head"><div><h3>Workload</h3><div class="sub" id="projCapacity">This week vs next week, open task hours</div></div></div><div id="projWorkload"></div></div>
+      </div>
+    </div>
+
   </section>
 
   <!-- ================= HEALTH ================= -->
@@ -1126,9 +1185,9 @@ function starterRoutineTemplates() {
     ]}
   ];
 }
-function emptyState(){return{energy:null,priorities:[],habitDate:todayISO(),habits:[],steps:{},mobility:[],plan:[],workouts:[],meals:[],body:[],sleep:[],goals:{kg:null,workoutsPerWeek:null,kcal:null},challenges:[],bigGoal:'',tiny:[],journal:{},vision:[],progressMode:'weekly',collagePhotos:[null,null,null,null,null],v:2,habitLog:{},poseSessions:[],routines:[],strengthSessions:[],activeStrength:null,favoriteExercises:[],customExercises:[]};}
+function emptyState(){return{energy:null,priorities:[],habitDate:todayISO(),habits:[],steps:{},mobility:[],plan:[],workouts:[],meals:[],body:[],sleep:[],goals:{kg:null,workoutsPerWeek:null,kcal:null},challenges:[],bigGoal:'',tiny:[],journal:{},vision:[],progressMode:'weekly',collagePhotos:[null,null,null,null,null],v:2,habitLog:{},poseSessions:[],routines:[],strengthSessions:[],activeStrength:null,favoriteExercises:[],customExercises:[],projects:[],projectTasks:[],projectFilter:'all'};}
 function normalizeState(state){const out=Object.assign(emptyState(),state||{});
-['priorities','habits','mobility','plan','workouts','meals','body','sleep','challenges','tiny','vision','poseSessions','routines','strengthSessions','favoriteExercises','customExercises'].forEach(k=>{if(!Array.isArray(out[k]))out[k]=[];});
+['priorities','habits','mobility','plan','workouts','meals','body','sleep','challenges','tiny','vision','poseSessions','routines','strengthSessions','favoriteExercises','customExercises','projects','projectTasks'].forEach(k=>{if(!Array.isArray(out[k]))out[k]=[];});
 ['steps','journal','habitLog'].forEach(k=>{if(!out[k]||typeof out[k]!=='object'||Array.isArray(out[k]))out[k]={};});
 out.goals=Object.assign({kg:null,workoutsPerWeek:null,kcal:null},out.goals||{});
 if(!Array.isArray(out.collagePhotos))out.collagePhotos=[null,null,null,null,null];
@@ -2563,15 +2622,95 @@ $('#routineBlank').onclick = () => startStrengthSession($('#routineName').value.
 $('#strengthAddExercise').onclick = () => { addStrengthExercise($('#strengthExName').value, $('#strengthMuscle').value, $('#strengthGroup').value); $('#strengthExName').value = ''; };
 $$('#musclePeriod button').forEach(b => b.onclick = () => { muscleDays = +b.dataset.days; $$('#musclePeriod button').forEach(x => x.classList.toggle('active', x === b)); renderStrength(); });
 
+
+/* ================= Projects (board / roadmap / workload) ================= */
+const PROJ_COLS=[['backlog','Backlog'],['progress','In progress'],['review','Review'],['done','Done']];
+let projFanned=false;
+function projWeekRange(offset){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);const s=d.toISOString().slice(0,10);const e=new Date(d);e.setDate(e.getDate()+6);return[s,e.toISOString().slice(0,10)];}
+function renderProjects(){
+  const board=$('#projBoard'); if(!board) return;
+  const sel=$('#taskProject'); const cur=sel.value;
+  sel.innerHTML=S.projects.length?S.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join(''):'<option value="">Add a project first</option>';
+  if(S.projects.some(p=>p.id===cur)) sel.value=cur;
+  $('#projFilters').innerHTML=['all',...S.projects.map(p=>p.id)].map(id=>{
+    const label=id==='all'?'All projects':esc(S.projects.find(p=>p.id===id).name);
+    return `<button class="chip ${S.projectFilter===id?'dark':''}" data-proj-filter="${id}">${label}</button>`;}).join('');
+  $$('[data-proj-filter]').forEach(b=>b.onclick=()=>{S.projectFilter=b.dataset.projFilter;save();renderProjects();});
+  const tasks=S.projectTasks.filter(t=>S.projectFilter==='all'||t.projectId===S.projectFilter);
+  const today=todayISO();
+  board.innerHTML=PROJ_COLS.map(([col,label])=>{
+    const list=tasks.filter(t=>t.col===col);
+    const hrs=list.reduce((a,t)=>a+(+t.hours||0),0);
+    return `<div class="proj-col ${col} ${col==='done'&&projFanned?'fanned':''}" data-proj-col="${col}">
+      <h4>${label}<span>${list.length}</span></h4><div class="col-sub">${hrs}h planned</div>
+      ${list.length?list.map(t=>{const p=S.projects.find(x=>x.id===t.projectId);const ci=PROJ_COLS.findIndex(c=>c[0]===col);
+        return `<article class="proj-task" draggable="true" data-task="${t.id}">
+        <b>${esc(t.title)}</b>
+        <div class="meta"><span>${esc(p?p.name:'Project')}</span>${t.tag?`<span>${esc(t.tag)}</span>`:''}<span>${+t.hours||0}h</span>${t.due?`<span class="${t.due<today&&col!=='done'?'overdue':''}">${t.due}</span>`:''}</div>
+        <div class="ops">${ci>0?`<button data-task-move="${t.id}|-1" aria-label="Move left">‹</button>`:''}${ci<3?`<button data-task-move="${t.id}|1" aria-label="Move right">›</button>`:''}<button data-task-del="${t.id}">Delete</button></div>
+        </article>`;}).join(''):'<div class="proj-empty">Drop cards here</div>'}
+    </div>`;}).join('');
+  $$('.proj-task').forEach(card=>{
+    card.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',card.dataset.task);e.dataTransfer.effectAllowed='move';});
+  });
+  $$('[data-proj-col]').forEach(colEl=>{
+    colEl.addEventListener('dragover',e=>{e.preventDefault();colEl.classList.add('drag-over');});
+    colEl.addEventListener('dragleave',()=>colEl.classList.remove('drag-over'));
+    colEl.addEventListener('drop',e=>{e.preventDefault();colEl.classList.remove('drag-over');
+      const t=S.projectTasks.find(x=>x.id===e.dataTransfer.getData('text/plain'));
+      if(t&&t.col!==colEl.dataset.projCol){t.col=colEl.dataset.projCol;save();renderProjects();toast('Moved to '+colEl.dataset.projCol+'.');}});
+  });
+  $$('[data-task-move]').forEach(b=>b.onclick=()=>{const[id,dir]=b.dataset.taskMove.split('|');const t=S.projectTasks.find(x=>x.id===id);if(!t)return;
+    const ci=PROJ_COLS.findIndex(c=>c[0]===t.col);t.col=PROJ_COLS[Math.min(3,Math.max(0,ci+ +dir))][0];save();renderProjects();});
+  $$('[data-task-del]').forEach(b=>b.onclick=()=>deleteWithUndo(S.projectTasks,b.dataset.taskDel,'Task'));
+  // Roadmap: next 28 days
+  const horizon=new Date();horizon.setDate(horizon.getDate()+28);const horizonISO=horizon.toISOString().slice(0,10);
+  const road=tasks.filter(t=>t.col!=='done'&&t.due&&t.due<=horizonISO).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,8);
+  $('#projRoadmap').innerHTML=road.length?road.map(t=>{
+    const days=Math.max(0,Math.round((new Date(t.due)-new Date(today))/864e5));
+    const left=Math.min(92,days/28*100), width=Math.max(8,100-left);
+    return `<div class="road-row"><span>${esc(t.title)}</span><div class="road-track"><i class="road-bar" style="left:${left}%;width:${width}%"></i></div><span>${t.due.slice(5)}</span></div>`;}).join('')
+    :'<p class="sub">No dated open tasks in the next 28 days. Add a due date to see the roadmap unfold.</p>';
+  // Workload this vs next week + capacity
+  const [s0,e0]=projWeekRange(0),[s1,e1]=projWeekRange(1);
+  const open=S.projectTasks.filter(t=>t.col!=='done');
+  const sum=(list,a,b)=>list.filter(t=>t.due&&t.due>=a&&t.due<=b).reduce((x,t)=>x+(+t.hours||0),0);
+  const cap=S.projects.reduce((a,p)=>a+(+p.capacityH||0),0);
+  const thisH=sum(open,s0,e0),nextH=sum(open,s1,e1);
+  $('#projCapacity').textContent=`This week ${thisH}h · next week ${nextH}h · capacity ${cap||0}h/week${cap&&nextH>cap?' — next week is over capacity':''}`;
+  $('#projSummary').textContent=S.projects.length?`${S.projects.length} project(s) · ${open.length} open task(s) · ${tasks.filter(t=>t.col==='done').length} done. Drag cards between columns.`:'Add a project, drop tasks into columns, and check whether next week still fits.';
+  $('#projWorkload').innerHTML=S.projects.length?S.projects.map(p=>{
+    const list=open.filter(t=>t.projectId===p.id);const a=sum(list,s0,e0),b=sum(list,s1,e1);const max=Math.max(a,b,p.capacityH||1,1);
+    return `<div class="work-row"><b>${esc(p.name)}</b> <span class="sub">this ${a}h · next ${b}h · cap ${p.capacityH||0}h</span>
+      <div class="work-bars"><div class="work-bar"><i style="width:${a/max*100}%"></i></div><div class="work-bar next"><i style="width:${b/max*100}%"></i></div></div></div>`;}).join('')
+    :'<p class="sub">No projects yet — workload appears once tasks have hours and due dates.</p>';
+}
+function addProject(){const name=$('#projName').value.trim();if(!name)return toast('Name the project first.');
+  S.projects.push({id:uid(),name,capacityH:Math.min(80,Math.max(1,+$('#projCapH').value||20))});
+  $('#projName').value='';save();renderProjects();toast('Project added.');}
+function addProjectTask(){const title=$('#taskTitle').value.trim();const pid=$('#taskProject').value;
+  if(!S.projects.length)return toast('Add a project first.');if(!title)return toast('Name the task first.');
+  S.projectTasks.push({id:uid(),projectId:pid,title,col:'backlog',hours:Math.min(80,Math.max(0.5,+$('#taskHours').value||2)),due:$('#taskDue').value||'',tag:$('#taskTag').value.trim()});
+  $('#taskTitle').value='';$('#taskTag').value='';save();renderProjects();toast('Task added to Backlog.');}
+
 function renderAll() {
   renderGreeting(); renderWeekMini(); renderPriorities(); renderHabits(); renderRings();
   renderSteps(); renderSchedule(); renderCalories(); renderMobility(); renderProgress();
-  renderJournal(); renderPlan(); renderHealth(); renderGrowth(); renderPoseSessions(); renderStrength();
+  renderJournal(); renderPlan(); renderProjects(); renderHealth(); renderGrowth(); renderPoseSessions(); renderStrength();
   if ($('#view-health').classList.contains('active')) drawWeightChart();
 }
 ['#woDate','#bodyDate','#sleepDate'].forEach(id => $(id).value = todayISO());
 
 $('#quickAdd').onclick = submitQuickAdd;
+$('#projAdd')?.addEventListener('click',addProject);
+$('#taskAdd')?.addEventListener('click',addProjectTask);
+$('#projName')?.addEventListener('keydown',e=>{if(e.key==='Enter')addProject();});
+$('#taskTitle')?.addEventListener('keydown',e=>{if(e.key==='Enter')addProjectTask();});
+$('#projFanOut')?.addEventListener('click',()=>{projFanned=!projFanned;renderProjects();});
+$('#projDelete')?.addEventListener('click',()=>{const pid=$('#taskProject').value;const p=S.projects.find(x=>x.id===pid);if(!p)return toast('No project selected.');
+  const removedTasks=S.projectTasks.filter(t=>t.projectId===pid);S.projects=S.projects.filter(x=>x.id!==pid);S.projectTasks=S.projectTasks.filter(t=>t.projectId!==pid);
+  if(S.projectFilter===pid)S.projectFilter='all';save();renderProjects();
+  toast('Project deleted.',()=>{S.projects.push(p);S.projectTasks.push(...removedTasks);save();renderProjects();});});
 $('#setupRoutines')?.addEventListener('click', addStarterRoutines); $('#starterRoutinesBtn')?.addEventListener('click', addStarterRoutines);
 $('#setupHabits')?.addEventListener('click', addSuggestedHabits);
 $('#icsExport')?.addEventListener('click', () => {
@@ -2727,14 +2866,14 @@ function deviceId() {
 }
 
 function syncChecksum(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');}
-function syncCounts(d){return Object.fromEntries(['routines','strengthSessions','workouts','meals','body','sleep','plan','habits','poseSessions','customExercises'].map(k=>[k,(d[k]||[]).length]));}
+function syncCounts(d){return Object.fromEntries(['routines','strengthSessions','workouts','meals','body','sleep','plan','habits','poseSessions','customExercises','projects','projectTasks'].map(k=>[k,(d[k]||[]).length]));}
 function makeSyncPacket(){const data=JSON.parse(JSON.stringify(S));const body=JSON.stringify(data);return {kind:'health-studio-sync',v:4,deviceId:deviceId(),exportedAt:new Date().toISOString(),counts:syncCounts(data),checksum:syncChecksum(body),data};}
 async function importSyncPacket(packet){
  const prev=document.querySelector('#syncPreview');
  if(!packet||packet.kind!=='health-studio-sync'||!packet.data)throw new Error('bad packet');
  if(packet.checksum&&packet.checksum!==syncChecksum(JSON.stringify(packet.data)))throw new Error('checksum');
  const d=packet.data;
- const lists=['priorities','habits','plan','workouts','meals','body','sleep','challenges','tiny','poseSessions','routines','strengthSessions','customExercises'];
+ const lists=['priorities','habits','plan','workouts','meals','body','sleep','challenges','tiny','poseSessions','routines','strengthSessions','customExercises','projects','projectTasks'];
  let added=0,updated=0;const merged={};
  lists.forEach(k=>{const r=mergeById(S[k],d[k]);merged[k]=r.list;added+=r.added;updated+=r.updated;});
  const conflicts=['steps','journal','habitLog'].reduce((n,k)=>n+Object.keys(d[k]||{}).filter(key=>S[k]&&S[k][key]!==undefined&&JSON.stringify(S[k][key])!==JSON.stringify(d[k][key])).length,0);
@@ -2923,7 +3062,7 @@ function searchBoard(q){
   const push=(kind,text,view,date)=>{ if(text&&String(text).toLowerCase().includes(q)) out.push({kind,text:String(text),view,date:date||''}); };
   (S.priorities||[]).forEach(x=>push('Priority',x.title||x.text,'today'));
   (S.plan||[]).forEach(x=>push('Plan',x.title,'plan',x.date));
-  (S.workouts||[]).forEach(x=>push('Workout',x.name||x.title,'health',x.date)); (S.strengthSessions||[]).forEach(x=>push('Strength',x.name,'health',x.date)); (S.routines||[]).forEach(x=>push('Routine',x.name,'health',''));
+  (S.workouts||[]).forEach(x=>push('Workout',x.name||x.title,'health',x.date)); (S.strengthSessions||[]).forEach(x=>push('Strength',x.name,'health',x.date)); (S.routines||[]).forEach(x=>push('Routine',x.name,'health','')); (S.projects||[]).forEach(x=>push('Project',x.name,'plan','')); (S.projectTasks||[]).forEach(x=>push('Task',x.title,'plan',x.due||''));
   (S.meals||[]).forEach(x=>push('Meal',x.name||x.title,'health',x.date));
   (S.challenges||[]).forEach(x=>push('Challenge',x.name,'growth'));
   Object.entries(S.journal||{}).forEach(([d,t])=>push('Journal',t,'today',d));

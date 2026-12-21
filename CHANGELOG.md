@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — project planning board, roadmap, workload
+- feat: Plan gains Projects — Kanban board (Backlog/In progress/Review/Done) with drag-and-drop + mobile move buttons, project filters, capacity h/week, fan-out done cards, 28-day roadmap bars, this-vs-next-week workload with over-capacity warning (SPEC §3.14)
+- data: `projects`/`projectTasks` in state, sync-packet merge and global search; empty by default, no dummy data
+
 ## 2026-12-22 — empty state, quick add, weekly time-grid calendar, ICS interop
 - fix: removed all initial dummy data and pseudo-random activity; first run/reset start empty with onboarding, existing localStorage data is preserved (normalize-only), starter routines/suggested habits are explicit opt-in
 - feat: Today Quick add one-line parser (plan/meal/workout/priority/habit/steps/body/sleep, `;` multi-add), one-tap chips, repeat-from-history, Enter-to-add everywhere, planner defaults (today/next hour/type inference/60m), add-tomorrow and weekly ×4
