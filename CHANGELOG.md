@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — uniform PC grid, detailed muscle map, spec sync
+- fix: PC columns are uniform (2-col 1:1 seams aligned, 3-col equal, form/stat/report 4-col, setup 5-col, equal collage tiles); card content flex-distributes so no dead space at card bottoms; sidebar cards pinned to bottom
+- fix: glass layer no longer washes out Schedule/Calories/Mobility color cards
+- feat: detailed anatomical front/back muscle map (own SVG shapes) with Volume / Recovering / Untrained modes and an insight line naming untrained or recovering muscles
+- docs: SPEC/PRODUCT/CHANGELOG synced with implementation; openGym integration, what was/was not taken, licenses and data flow documented in SPEC §3.8
+
 ## 2026-12-22 — Strength studio
 - feat: routines (3 presets, save your own), guided workout with warm-up/working sets, superset groups, inline kg/reps, rest timer
 - feat: muscle heatmap (7/28 days, front/back SVG + bars), PRs with estimated 1RM, 12-week activity heatmap

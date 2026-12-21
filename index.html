@@ -427,6 +427,71 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 .collage img:nth-child(2){animation-delay:-1.5s}.collage img:nth-child(3){animation-delay:-3s}.collage img:nth-child(4){animation-delay:-2s}.collage img:nth-child(5){animation-delay:-4s}
 @media(max-width:760px){.card{box-shadow:0 6px 18px rgba(47,90,160,.09),inset 0 1px 0 rgba(255,255,255,.9)}.collage img{animation:none}}
 @media (prefers-reduced-motion:reduce){.card::after,.btn::after,.chip::after{display:none}.card:hover,.btn:hover,.chip:hover{transform:none}}
+
+/* PC grid uniformity: equal columns, aligned seams, no dead space inside cards */
+.card.schedule-card{background:radial-gradient(420px 240px at 85% -10%,rgba(64,180,110,.55),transparent 60%),linear-gradient(150deg,#12291c,#0a1710 70%)}
+.card.cal-card{background:linear-gradient(150deg,#e07a2e,#b44a12 55%,#7c2d0c)}
+.card.mob-card{background:linear-gradient(150deg,#a4134c,#6d1230 60%,#47091f)}
+.card.workout-card{background:#2c4a2e}
+@media(min-width:1021px){
+ .main{max-width:1400px}
+ .sidebar{display:flex;flex-direction:column}
+ .sidebar .side-card:first-of-type{margin-top:auto}
+ .collage{height:138px}
+ .collage img{width:21%!important;height:122px!important}
+ .collage img:nth-child(1){left:0;top:10px}.collage img:nth-child(2){left:19.75%;top:2px}
+ .collage img:nth-child(3){left:39.5%;top:12px}.collage img:nth-child(4){left:59.25%;top:2px}
+ .collage img:nth-child(5){left:79%;top:10px}
+ .grid-top,.grid-mid,.grid-strength{grid-template-columns:1fr 1fr;align-items:stretch}
+ .grid-train{grid-template-columns:repeat(3,1fr);align-items:stretch}
+ .grid-top>.card,.grid-mid>.card,.grid-train>.card,.grid-strength>.card{display:flex;flex-direction:column;min-width:0}
+ .setup-list{grid-template-columns:repeat(5,1fr)}
+ .week-mini{flex:1;align-items:stretch}
+ .day-col{min-height:0;height:100%}
+ .rings{flex:1;align-items:stretch}
+ .ring-box{display:flex;flex-direction:column;justify-content:center}
+ .prio-list{flex:1}
+ .prio{flex:1;min-height:52px}
+ .habit{flex:1}
+ .grid-mid>.card>.add-row{margin-top:auto;padding-top:12px}
+ .bars{flex:1;height:auto;min-height:96px}
+ .sched-row{flex:1}
+ .macro-row{margin-top:auto;padding-top:16px}
+ .mob-row{flex:1;margin-top:0}
+ .cells{flex:1;align-content:space-between}
+ .grid-train>.card>.legend{margin-top:auto;padding-top:12px}
+ .workout-card{min-height:0}
+ .routine-list{flex:1}
+ .routine{flex:1;display:flex;flex-direction:column;justify-content:center}
+ .strength-card>.add-row{margin-top:auto;padding-top:12px}
+ .muscle-layout{flex:1;align-items:stretch}
+ .body-map{height:100%}
+ .muscle-bars{height:100%;align-content:space-between}
+ .pr-list{flex:1;align-content:start}
+ .activity-heatmap{margin-top:auto}
+ .form-grid{grid-template-columns:repeat(4,1fr)}
+ .stat-grid,.report-grid{grid-template-columns:repeat(4,1fr)}
+ .angle-grid{grid-template-columns:repeat(4,1fr)}
+ .board-day{display:flex;flex-direction:column}
+ .board-day .empty-note{margin-top:auto}
+ .log-list{flex:1}
+}
+
+/* Detailed muscle map (own anatomical shapes; see SPEC openGym integration) */
+.body-map{width:210px}
+.body-map text{font-size:9px;font-weight:700;fill:#7d6e5c;letter-spacing:.12em}
+.body-map .silhouette{fill:#eadfce}
+.body-map .inert{fill:#eadfce}
+.body-map [data-muscle-shape]{fill:#f3e3ea;stroke:#fffdf9;stroke-width:1.1;stroke-linejoin:round;transition:fill .35s}
+.muscle-mode{margin-top:12px;width:fit-content}
+.muscle-insight{margin-top:auto;padding-top:14px;font-size:12px;line-height:1.55;color:var(--muted)}
+.muscle-insight b{color:var(--ink)}
+@media(min-width:1021px){.muscle-layout{grid-template-columns:220px 1fr;align-items:center}.body-map{height:auto}.muscle-bars{align-content:center;gap:13px}}
+@media(max-width:560px){.body-map{width:150px}.muscle-layout{grid-template-columns:152px 1fr}}
+
+@media(min-width:1021px){.muscle-layout{grid-template-columns:264px 1fr}.body-map{width:252px}.muscle-bars{gap:20px}.muscle-bar{font-size:12.5px}.muscle-bar .track{height:12px}}
+
+@media(min-width:1021px){.muscle-layout{align-items:stretch}.body-map{align-self:center}.muscle-bars{height:100%;align-content:space-between}}
 </style>
 </head>
 <body>
@@ -665,32 +730,25 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 
       <div class="card strength-card">
         <div class="card-head"><div><h3>Muscle heatmap</h3><div class="sub" id="muscleNote">Working-set volume by muscle</div></div></div>
+        <div class="seg muscle-mode" role="group" aria-label="Muscle map mode"><button data-muscle-mode="volume" class="active">Volume</button><button data-muscle-mode="recovery">Recovering</button><button data-muscle-mode="untrained">Untrained</button></div>
         <div class="muscle-layout">
-          <svg class="body-map" viewBox="0 0 150 230" role="img" aria-label="Front and back muscle heatmap">
-            <text x="37" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#7d6e5c">FRONT</text>
-            <text x="113" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#7d6e5c">BACK</text>
-            <circle cx="37" cy="29" r="10" fill="#eadfce"/><circle cx="113" cy="29" r="10" fill="#eadfce"/>
-            <rect data-muscle-shape="Shoulders" x="17" y="42" width="40" height="15" rx="8" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Chest" x="22" y="58" width="30" height="28" rx="9" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Arms" x="8" y="58" width="11" height="52" rx="6" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Arms" x="55" y="58" width="11" height="52" rx="6" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Core" x="25" y="88" width="24" height="34" rx="8" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Quads" x="19" y="126" width="16" height="55" rx="8" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Quads" x="39" y="126" width="16" height="55" rx="8" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Calves" x="21" y="186" width="13" height="34" rx="7" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Calves" x="40" y="186" width="13" height="34" rx="7" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Shoulders" x="93" y="42" width="40" height="15" rx="8" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Back" x="98" y="58" width="30" height="48" rx="9" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Arms" x="84" y="58" width="11" height="52" rx="6" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Arms" x="131" y="58" width="11" height="52" rx="6" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Glutes" x="97" y="110" width="32" height="25" rx="10" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Hamstrings" x="95" y="139" width="16" height="45" rx="8" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Hamstrings" x="115" y="139" width="16" height="45" rx="8" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Calves" x="97" y="188" width="13" height="32" rx="7" fill="#f3e3ea"/>
-            <rect data-muscle-shape="Calves" x="116" y="188" width="13" height="32" rx="7" fill="#f3e3ea"/>
-          </svg>
+          <svg class="body-map" viewBox="0 0 220 252" role="img" aria-label="Front and back detailed muscle heatmap">
+<text x="55" y="13" text-anchor="middle">FRONT</text><text x="165" y="13" text-anchor="middle">BACK</text>
+<path class="silhouette" d="M55 40 C38 42 24 52 22 72 L26 136 C27 142 33 142 34 136 L36 112 L34 184 L38 232 L48 232 L53 190 L55 150 L57 190 L62 232 L72 232 L76 184 L74 112 L76 136 C77 142 83 142 84 136 L88 72 C86 52 72 42 55 40 Z"/>
+<path class="silhouette" d="M165 40 C148 42 134 52 132 72 L136 139 C137 145 143 145 144 139 L146 114 L144 186 L148 232 L158 232 L163 192 L165 152 L167 192 L172 232 L182 232 L186 186 L184 114 L186 139 C187 145 193 145 194 139 L198 72 C196 52 182 42 165 40 Z"/>
+<ellipse class="inert" cx="55" cy="29" rx="11" ry="14"/><ellipse class="inert" cx="165" cy="29" rx="11" ry="14"/>
+<g><path data-muscle-shape="Shoulders" d="M55 42 L37 50 L45 61 L55 56 Z"/><path data-muscle-shape="Shoulders" d="M38 49 C27 51 23 62 25 73 C31 78 40 76 43 67 C45 58 43 51 38 49 Z"/><path data-muscle-shape="Chest" d="M55 57 L42 59 C37 66 38 77 45 81 C50 83 54 81 55 76 Z"/><path data-muscle-shape="Arms" d="M26 75 C22 85 23 97 27 104 C32 102 35 91 34 78 C32 73 28 72 26 75 Z"/><path data-muscle-shape="Arms" d="M27 106 C24 118 25 130 29 137 C34 133 35 118 33 107 Z"/><path data-muscle-shape="Core" d="M41 82 C38 94 39 107 43 115 L49 113 L49 84 C46 80 43 79 41 82 Z"/><path data-muscle-shape="Core" d="M43 116 L54 116 L53 129 L44 127 Z"/><path data-muscle-shape="Quads" d="M37 128 C33 146 34 165 39 178 C45 173 46 146 43 129 Z"/><path data-muscle-shape="Quads" d="M44 128 C43 147 44 163 48 176 C52 171 53 144 52 128 Z"/><path data-muscle-shape="Quads" d="M52 130 C51 146 51 159 53 169 L55 169 L55 129 Z"/><path data-muscle-shape="Calves" d="M38 191 C36 205 37 219 41 230 C46 224 47 203 44 191 Z"/><path data-muscle-shape="Calves" d="M45 191 C44 205 45 217 48 226 C52 217 52 201 50 191 Z"/></g><g transform="translate(110 0) scale(-1 1)"><path data-muscle-shape="Shoulders" d="M55 42 L37 50 L45 61 L55 56 Z"/><path data-muscle-shape="Shoulders" d="M38 49 C27 51 23 62 25 73 C31 78 40 76 43 67 C45 58 43 51 38 49 Z"/><path data-muscle-shape="Chest" d="M55 57 L42 59 C37 66 38 77 45 81 C50 83 54 81 55 76 Z"/><path data-muscle-shape="Arms" d="M26 75 C22 85 23 97 27 104 C32 102 35 91 34 78 C32 73 28 72 26 75 Z"/><path data-muscle-shape="Arms" d="M27 106 C24 118 25 130 29 137 C34 133 35 118 33 107 Z"/><path data-muscle-shape="Core" d="M41 82 C38 94 39 107 43 115 L49 113 L49 84 C46 80 43 79 41 82 Z"/><path data-muscle-shape="Core" d="M43 116 L54 116 L53 129 L44 127 Z"/><path data-muscle-shape="Quads" d="M37 128 C33 146 34 165 39 178 C45 173 46 146 43 129 Z"/><path data-muscle-shape="Quads" d="M44 128 C43 147 44 163 48 176 C52 171 53 144 52 128 Z"/><path data-muscle-shape="Quads" d="M52 130 C51 146 51 159 53 169 L55 169 L55 129 Z"/><path data-muscle-shape="Calves" d="M38 191 C36 205 37 219 41 230 C46 224 47 203 44 191 Z"/><path data-muscle-shape="Calves" d="M45 191 C44 205 45 217 48 226 C52 217 52 201 50 191 Z"/></g><rect data-muscle-shape="Core" x="46" y="84" width="8" height="10" rx="3"/><rect data-muscle-shape="Core" x="46" y="96" width="8" height="10" rx="3"/><rect data-muscle-shape="Core" x="46" y="108" width="8" height="10" rx="3"/><rect data-muscle-shape="Core" x="56" y="84" width="8" height="10" rx="3"/><rect data-muscle-shape="Core" x="56" y="96" width="8" height="10" rx="3"/><rect data-muscle-shape="Core" x="56" y="108" width="8" height="10" rx="3"/>
+<g><path data-muscle-shape="Back" d="M165 42 L145 53 L155 69 L165 62 Z"/><path data-muscle-shape="Shoulders" d="M146 51 C135 53 131 64 133 75 C139 80 148 78 151 69 C153 60 151 53 146 51 Z"/><path data-muscle-shape="Back" d="M165 63 L154 69 L157 85 L165 80 Z"/><path data-muscle-shape="Back" d="M155 70 C145 79 143 97 149 114 L163 105 L164 76 C162 70 158 68 155 70 Z"/><path data-muscle-shape="Arms" d="M134 77 C130 89 131 101 135 108 C140 104 143 91 142 79 C140 75 136 74 134 77 Z"/><path data-muscle-shape="Arms" d="M135 110 C132 122 133 133 137 140 C142 136 143 122 141 111 Z"/><path data-muscle-shape="Back" d="M156 96 L163 96 L163 118 L156 118 Z"/><path data-muscle-shape="Glutes" d="M145 120 C141 133 145 143 153 145 C160 143 164 135 164 122 C158 117 149 117 145 120 Z"/><path data-muscle-shape="Hamstrings" d="M145 147 C142 163 143 177 148 187 C153 181 154 161 152 148 Z"/><path data-muscle-shape="Hamstrings" d="M153 148 C152 163 153 177 157 185 C161 177 162 159 161 148 Z"/><path data-muscle-shape="Calves" d="M145 193 C142 207 144 219 149 228 C153 220 153 203 151 193 Z"/><path data-muscle-shape="Calves" d="M152 193 C151 207 152 219 156 226 C160 216 160 201 158 193 Z"/></g><g transform="translate(330 0) scale(-1 1)"><path data-muscle-shape="Back" d="M165 42 L145 53 L155 69 L165 62 Z"/><path data-muscle-shape="Shoulders" d="M146 51 C135 53 131 64 133 75 C139 80 148 78 151 69 C153 60 151 53 146 51 Z"/><path data-muscle-shape="Back" d="M165 63 L154 69 L157 85 L165 80 Z"/><path data-muscle-shape="Back" d="M155 70 C145 79 143 97 149 114 L163 105 L164 76 C162 70 158 68 155 70 Z"/><path data-muscle-shape="Arms" d="M134 77 C130 89 131 101 135 108 C140 104 143 91 142 79 C140 75 136 74 134 77 Z"/><path data-muscle-shape="Arms" d="M135 110 C132 122 133 133 137 140 C142 136 143 122 141 111 Z"/><path data-muscle-shape="Back" d="M156 96 L163 96 L163 118 L156 118 Z"/><path data-muscle-shape="Glutes" d="M145 120 C141 133 145 143 153 145 C160 143 164 135 164 122 C158 117 149 117 145 120 Z"/><path data-muscle-shape="Hamstrings" d="M145 147 C142 163 143 177 148 187 C153 181 154 161 152 148 Z"/><path data-muscle-shape="Hamstrings" d="M153 148 C152 163 153 177 157 185 C161 177 162 159 161 148 Z"/><path data-muscle-shape="Calves" d="M145 193 C142 207 144 219 149 228 C153 220 153 203 151 193 Z"/><path data-muscle-shape="Calves" d="M152 193 C151 207 152 219 156 226 C160 216 160 201 158 193 Z"/></g>
+<circle class="inert" cx="30" cy="142" r="5"/><circle class="inert" cx="80" cy="142" r="5"/>
+<circle class="inert" cx="138" cy="145" r="5"/><circle class="inert" cx="192" cy="145" r="5"/>
+<circle class="inert" cx="46" cy="184" r="6"/><circle class="inert" cx="64" cy="184" r="6"/>
+<ellipse class="inert" cx="43" cy="240" rx="10" ry="4"/><ellipse class="inert" cx="67" cy="240" rx="10" ry="4"/>
+<ellipse class="inert" cx="153" cy="240" rx="10" ry="4"/><ellipse class="inert" cx="177" cy="240" rx="10" ry="4"/>
+</svg>
           <div class="muscle-bars" id="muscleHeatmap"></div>
         </div>
+        <div class="strength-stats" id="muscleStats"></div>
+        <p class="muscle-insight" id="muscleInsight"></p>
       </div>
 
       <div class="card strength-card">
@@ -1756,6 +1814,7 @@ $('#poseSaveSession').onclick = () => {
 
 /* ================= Strength studio ================= */
 let muscleDays = 7;
+let muscleMode = 'volume';
 let restSeconds = 0;
 let restTimerId = null;
 const cloneStrengthExercises = exercises => (exercises || []).map(ex => strengthExercise(ex.name, ex.muscle, (ex.sets || []).map(set => strengthSet(set.type, +set.kg || 0, +set.reps || 0, false)), ex.group || ''));
@@ -1862,7 +1921,33 @@ function renderStrength() {
   if (S.activeStrength) collect(S.activeStrength);
   const maxVolume = Math.max(1, ...Object.values(totals).map(x => x.volume));
   const heatColor = ratio => ratio <= 0 ? '#f3e3ea' : ratio < .25 ? '#f6c3d6' : ratio < .55 ? '#f0a6c0' : ratio < .85 ? '#e05c8f' : '#cf1f5f';
-  $$('[data-muscle-shape]').forEach(shape => { const m = shape.dataset.muscleShape; shape.setAttribute('fill', heatColor((totals[m]?.volume || 0) / maxVolume)); });
+  const lastTrained = {};
+  (S.strengthSessions || []).forEach(session => (session.exercises || []).forEach(ex => {
+    if (workingSets(ex).some(set => set.done) && (!lastTrained[ex.muscle] || session.date > lastTrained[ex.muscle])) lastTrained[ex.muscle] = session.date;
+  }));
+  if (S.activeStrength) (S.activeStrength.exercises || []).forEach(ex => {
+    if (workingSets(ex).some(set => set.done)) lastTrained[ex.muscle] = iso(new Date());
+  });
+  const daysSince = m => lastTrained[m] ? Math.round((new Date(iso(new Date())) - new Date(lastTrained[m])) / 86400000) : Infinity;
+  const modeColor = m => {
+    if (muscleMode === 'recovery') { const d = daysSince(m); return d <= 1 ? '#cf1f5f' : d <= 2 ? '#e07a2e' : d <= 4 ? '#f0c36d' : '#bcd8c2'; }
+    if (muscleMode === 'untrained') return (totals[m]?.volume || 0) > 0 ? '#d7ecdd' : '#cf1f5f';
+    return heatColor((totals[m]?.volume || 0) / maxVolume);
+  };
+  $$('[data-muscle-mode]').forEach(b => { b.classList.toggle('active', b.dataset.muscleMode === muscleMode); b.onclick = () => { muscleMode = b.dataset.muscleMode; renderStrength(); }; });
+  $$('[data-muscle-shape]').forEach(shape => { shape.style.fill = modeColor(shape.dataset.muscleShape); });
+  const untrained = MUSCLES.filter(m => !(totals[m]?.volume > 0));
+  const recovering = MUSCLES.filter(m => daysSince(m) <= 2);
+  $('#muscleInsight').innerHTML = `<b>${muscleMode === 'recovery' ? 'Still recovering' : muscleMode === 'untrained' ? 'Not trained in this window' : 'Where the work went'}:</b> ` +
+    (muscleMode === 'recovery' ? (recovering.length ? recovering.join(', ') + ' — trained in the last 2 days.' : 'Nothing trained in the last 2 days.')
+      : muscleMode === 'untrained' ? (untrained.length ? untrained.join(', ') + ` — no working sets in ${muscleDays} days.` : 'Every muscle group got work in this window.')
+      : (untrained.length ? 'No work yet for ' + untrained.join(', ') + '.' : 'Every muscle group got work in this window.'));
+  const topMuscle = [...MUSCLES].sort((a,b) => totals[b].volume - totals[a].volume)[0];
+  $('#muscleStats').innerHTML = [
+    [fmt(MUSCLES.reduce((a,m) => a + totals[m].volume, 0)) + ' kg', `Volume · ${muscleDays}d`],
+    [topMuscle, 'Top muscle'],
+    [untrained.length, 'Untrained groups']
+  ].map(([v,l]) => `<div class="strength-stat"><b>${v}</b><span>${l}</span></div>`).join('');
   $('#muscleNote').textContent = `Working-set volume · last ${muscleDays} days · warm-ups excluded`;
   $('#muscleHeatmap').innerHTML = MUSCLES.map(m => `<div class="muscle-bar"><span>${m}</span><div class="track"><i style="width:${Math.round(totals[m].volume / maxVolume * 100)}%"></i></div><output>${fmt(totals[m].volume)} kg · ${totals[m].sets} sets</output></div>`).join('');
 

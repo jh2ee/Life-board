@@ -46,3 +46,11 @@ Health view now opens with routines, a guided workout (warm-up/working sets,
 superset groups, rest timer), a 7/28-day muscle heatmap, PRs with estimated
 1RM, and a 12-week activity heatmap — same cream planner design language.
 Finished sessions also appear in the Workout log and weekly report.
+
+## openGym integration
+Strength studio follows openGym's feature structure (routines, guided sets,
+supersets, warm-ups, muscle map modes, PRs, activity heatmap) in Life-board's
+layout/colors. No server/API connection and no copied code: openGym code is
+AGPL-3.0, its exercise photos/animations are Gym visual-licensed for openGym
+only, and the muscle diagram is an own detailed SVG (original MuscleMap paths
+are MIT; see SPEC.md §3.8 for the full integration/license/data-flow note).

@@ -18,19 +18,19 @@
 | 매일 열기 쉬움 | Today 첫 화면에서 오늘 할 일·에너지·습관·운동 요약을 스크롤 없이 파악 |
 | 기록 속도 | 우선순위/습관/운동/식단 추가가 각 3탭 이내 |
 | 데이터 신뢰 | 백업 상태·저장 용량·기록 수를 앱 안에서 확인 가능, 가져오기 실패 시 기존 데이터 무손상 |
-| 반응형 | 390px 모바일 가로 넘침 0, PC 1240px 그리드 유지 |
+| 반응형 | 390px 모바일 가로 넘침 0, PC 균일 그리드(2열 1:1·3열 동일 너비, 카드 하단 빈 공간 없음) |
 | 프라이버시 | 계정·서버·업로드 없음. 영상·사진·건강 파일은 기기 안에서만 처리 |
 | 유지보수 | 단일 HTML + 명세/변경 로그/스모크 테스트로 회귀 확인 가능 |
 
 ## 4. 범위 / 비범위
-범위: Today, Plan, Health log, Growth, Pose check, Apple Health 파일 가져오기, 식단 사진, 동기화 패킷, 주간 리포트, PWA 설치/오프라인 셸.
+범위: Today, Plan, Health log(Strength studio 포함), Growth, Pose check, Apple Health 파일 가져오기, 식단 사진, 동기화 패킷, 주간 리포트, PWA 설치/오프라인 셸.
 비범위: 하이브리드 정원안(폐기), 의료 진단·영양 자동 추정, 계정/클라우드 자동 동기화, 소셜/랭킹, 결제.
 차단 조건: HealthKit 직접 연동은 네이티브 iOS 앱 필요. 자동 동기화는 lee 소유 저장소 결정 전 금지.
 
 ## 5. 정보구조
 - Today: 인사말 → 시작 체크리스트(미완료 시) → 주간 미니/링 → 우선순위/습관 → Training 요약 → Journal
 - Plan: 주간 보드, 이벤트 추가/완료
-- Health: Training/Fueling/Body/Readiness/Goals + Apple Health/동기화
+- Health: Strength studio(루틴/가이드 운동/근육 맵 3모드/PR/활동 히트맵) → Training/Fueling/Body/Readiness/Goals + Apple Health/동기화
 - Growth: Challenges, Big goal, Weekly reset/report, Timer, Year, Vision, Search
 - Pose: 종목 선택 → 영상 → 각도/피드백/반복 → 세션 리포트
 
@@ -52,3 +52,9 @@ localStorage 단일 키 + 스키마 버전. 로그는 id+updatedAt 보유(동기
 
 ## 9. 자체 비판 기준
 lee가 지적하기 전에 스스로 폐기한다: 색만 바꾼 재설계, 타이포 전용 장면, 의미 없는 컬러 카드, 추정값을 기록처럼 표시, 백업 없는 데이터 손실 경로, 모바일 가로 넘침.
+
+## 10. openGym 연결 원칙 (2026-12-22 lee 확정)
+- 연결은 서버/API 연동이 아니라 기능 구성 레퍼런스다. 데이터는 Life-board localStorage 안에서만 흐른다.
+- 디자인 일관성은 레이아웃·색만 Life-board를 따르고, 기능과 운동 에셋 수준은 openGym 수준을 유지한다.
+- 라이선스: openGym 코드 AGPL v3.0이라 복사하지 않고 자체 구현. 운동 사진/애니메이션은 Gym visual 전용이라 재사용 금지. 근육 도형 원본(MuscleMap MIT)은 출처 표기 시 사용 가능하나 실행 위험 검사 승인 전에는 자체 세분화 SVG를 쓴다. 상세는 SPEC.md §3.8.
+- 기능 명세는 구현 변경 때마다 SPEC.md/PRODUCT.md/CHANGELOG.md를 같은 커밋에서 최신화한다(lee 지시).
