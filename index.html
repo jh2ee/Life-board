@@ -674,6 +674,189 @@ html.glass .kanbo-capacity{backdrop-filter:blur(14px) saturate(1.4);-webkit-back
 @media(max-width:620px){.proj-board{grid-template-columns:1fr}.proj-tools{grid-template-columns:1fr 1fr}.road-row{grid-template-columns:96px 1fr 52px}.proj-grid{grid-template-columns:1fr}.kanbo-tabs{gap:14px;overflow-x:auto}.kanbo-scope{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.proj-task{transition:none}}
 @media(prefers-reduced-motion:reduce){.exercise-art animate,.exercise-art animateTransform{display:none}}
+
+/* ===== iPhone-first responsive redesign (2026-12-22 lee: 모바일 너무 깨짐, 아이폰부터) =====
+   Design order: 320–430px iPhone first, then widen. No element may rely on
+   horizontal page scroll; only the week time-grid scrolls inside its shell. */
+html,body{overflow-x:clip;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+@media(max-width:820px){
+  body{font-size:15px;-webkit-text-size-adjust:100%}
+  .main{padding:12px 12px calc(104px + env(safe-area-inset-bottom));width:100%}
+  .card{padding:16px;border-radius:18px;overflow:visible}
+  .grid-top,.grid-mid,.grid-train{gap:12px;margin-bottom:12px}
+  .section-head{margin:22px 2px 12px;gap:10px}
+  .section-head h2{font-size:26px;line-height:1.12;overflow-wrap:anywhere}
+  .section-head h2 .serif{font-size:21px}
+  .greet{margin:10px 2px 14px;gap:12px}
+  .greet h1{font-size:34px}
+  .greet p{font-size:13.5px}
+  .eyebrow{letter-spacing:.16em}
+  /* collage: shorter, tape never covers the edge tiles */
+  .collage{height:104px;margin:0 0 4px}
+  .collage img{height:88px!important}
+  .collage img:nth-child(2),.collage img:nth-child(4){height:100px!important}
+  .collage .tape{left:50%;transform:translateX(-50%) rotate(-3deg);font-size:8.5px;padding:3px 8px;white-space:nowrap}
+  /* chips: even wrapped rows, nothing clipped at the edge */
+  .chips{flex-wrap:wrap;max-width:100%}
+  .chip{flex:1 1 auto;min-height:44px;padding:10px 12px;font-size:12.5px;text-align:center;white-space:nowrap}
+  .quick-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .quick-chip{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* inputs: 16px stops iOS focus zoom; 48px touch targets */
+  input,select,textarea{font-size:16px!important}
+  .btn{min-height:48px;padding:12px 16px;font-size:14px;white-space:normal;text-align:center;line-height:1.25}
+  .quick-capture{flex-direction:column;gap:8px}
+  .quick-capture input{width:100%;min-height:52px;padding:14px}
+  .quick-capture .btn{width:100%}
+  .quick-chip{min-height:44px;padding:10px 6px;font-size:12.5px}
+  .add-row{flex-wrap:wrap;gap:8px}
+  .add-row input,.add-row select{flex:1 1 128px;min-height:48px;padding:12px;min-width:0}
+  .add-row .btn,.add-row label.btn{flex:1 1 128px;display:grid;place-items:center}
+  .add-row .sub,.add-row .sync-note{flex:1 1 100%}
+  .form-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .form-grid label{min-width:0}
+  .form-grid input,.form-grid select{min-height:48px;padding:11px 10px;min-width:0}
+  .card-head{gap:8px}
+  .card-head>div{min-width:0}
+  .card-head .btn{flex:0 0 auto}
+  .pill-tag{white-space:nowrap}
+  /* week at a glance: all 7 days fit, no sideways scroll */
+  .week-mini{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;overflow:visible}
+  .day-col{min-height:86px;padding:7px 3px;border-radius:11px;min-width:0}
+  .day-col .dow{font-size:8px;letter-spacing:.06em}
+  .day-col .dnum{font-size:16px}
+  .ev{font-size:8.5px;padding:3px 4px;border-radius:6px;overflow-wrap:anywhere}
+  /* rings side by side again, compact */
+  .rings{flex-direction:row;gap:10px}
+  .ring-box{flex:1;min-width:0;padding:14px 6px 12px}
+  .stepper button{width:44px;height:44px}
+  /* tabs / segmented: swipeable, never clipped */
+  .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;min-height:40px;padding:9px 14px;white-space:nowrap}
+  .cells{grid-template-columns:repeat(7,1fr);gap:6px}
+  .cell{aspect-ratio:1;height:auto}
+  /* heatmaps fit the card instead of clipping on the right */
+  .heatmap{overflow:visible;grid-auto-columns:minmax(0,1fr);gap:2px;width:100%}
+  .hcell{width:100%;height:auto;aspect-ratio:1;border-radius:2px}
+  .stat-grid,.report-grid,.angle-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-box,.report-cell,.angle-box{padding:14px 10px;min-width:0}
+  .stat-box b{font-size:22px;overflow-wrap:anywhere}
+  .setup-list{grid-template-columns:1fr}
+  .setup-item{min-height:52px;padding:12px}
+  /* calendar: the one intentional inner scroll, narrower days + snap */
+  .cal-shell{max-height:64vh;border-radius:16px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .cal-grid{min-width:588px;grid-template-columns:42px repeat(7,minmax(78px,1fr))}
+  .cal-day{scroll-snap-align:start}
+  .cal-head{padding:8px 4px}
+  .cal-head .dnum{font-size:19px}
+  .cal-event{font-size:10.5px;padding:5px 6px 14px}
+  /* strength */
+  .strength-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .set-row{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px 32px;gap:6px}
+  .set-row input{min-height:44px;font-size:16px!important}
+  .exercise-quick button{min-height:40px;padding:9px 12px}
+  .muscle-layout{grid-template-columns:1fr!important;gap:14px}
+  .body-map-wrap{margin:0 auto}
+  .body-map{width:190px;margin:0 auto}
+  .muscle-bar{grid-template-columns:74px minmax(0,1fr) auto;gap:8px}
+  .muscle-bar .track{grid-column:auto;order:0}
+  /* catalogue: 2 readable columns, search full width */
+  .catalog-tools{grid-template-columns:1fr 1fr;gap:8px}
+  .catalog-tools input:first-child{grid-column:1/-1}
+  .catalog-tools input,.catalog-tools select{min-height:48px;padding:11px 10px}
+  .catalog-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .exercise-art{height:112px}
+  .exercise-body{padding:11px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .exercise-body b{font-size:13.5px;line-height:1.3;overflow-wrap:anywhere}
+  .exercise-meta{font-size:11px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+  .exercise-actions{display:flex;gap:5px;margin-top:auto;padding-top:6px;flex-wrap:nowrap}
+  .exercise-actions .btn{flex:1 1 0;min-width:0;min-height:44px;padding:10px 2px;font-size:13px}
+  .exercise-actions .fav-btn{flex:0 0 40px;min-height:44px;border:1px solid var(--border);background:#fff;border-radius:12px;font-size:15px}
+  #catalogRange{flex:0 0 auto;align-self:center;font-weight:700}
+  #syncServerUrl{flex:1 1 100%!important}
+  #syncServerPass{flex:1 1 100%}
+  .catalog-detail{display:grid;gap:12px;margin-top:14px}
+  .catalog-detail .exercise-art{height:200px;border-radius:16px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .cue-list{padding-left:18px;line-height:1.6}
+  /* sync / device / vision: real stacked layout (was unstyled, text mashed) */
+  .sync-extra{display:grid;gap:10px;margin-top:12px}
+  .sync-extra textarea{width:100%;min-height:84px;border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff;resize:vertical}
+  .sync-extra .btn{margin:0 6px 8px 0}
+  .auto-sync{display:grid;gap:9px;margin-top:12px}
+  .auto-sync input[type=url],.auto-sync input[type=text],.auto-sync input[type=password],.auto-sync input:not([type]){width:100%;min-height:48px;border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff;min-width:0}
+  .auto-sync .btn{min-height:48px}
+  .device-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .device-grid>div{background:#faf6ec;border:1px solid #eee5d3;border-radius:13px;padding:11px 12px;min-width:0}
+  .device-grid small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+  .device-grid b{font-size:13px;line-height:1.4;overflow-wrap:anywhere;display:block}
+  .vision-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .vision-grid img{height:118px}
+  .goal-row .g-head{gap:10px}
+  .goal-row .g-head span{text-align:right;overflow-wrap:anywhere}
+  /* pose */
+  .pose-stage{aspect-ratio:4/5;border-radius:16px}
+  .pose-empty{padding:20px}
+  .pose-empty b{font-size:20px}
+  /* kanbo project board on iPhone */
+  .kanbo-rail{padding:14px 12px}
+  .kanbo-railnav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .kanbo-railnav button{justify-content:center;gap:6px;padding:11px 4px;font-size:12px;min-height:44px;white-space:nowrap}
+  .kanbo-projects{margin:0 -12px;padding:2px 12px 8px;scrollbar-width:none}
+  .kanbo-projects::-webkit-scrollbar{display:none}
+  .kanbo-proj{min-width:168px;flex:0 0 168px}
+  .kanbo-main{padding:16px 14px}
+  .kanbo-title h3{font-size:25px;overflow-wrap:anywhere}
+  .kanbo-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%}
+  .kanbo-metric{padding:10px 12px;min-width:0}
+  .kanbo-invite{grid-column:1/-1;min-height:48px}
+  .kanbo-avatars{display:none}
+  .kanbo-tabrow{flex-direction:column;align-items:stretch;gap:8px}
+  .kanbo-tabs{gap:18px;overflow-x:auto;scrollbar-width:none}
+  .kanbo-tabs::-webkit-scrollbar{display:none}
+  .kanbo-tabs button{flex:0 0 auto;min-height:44px;white-space:nowrap}
+  .kanbo-scope{width:100%;justify-content:space-between;gap:8px;padding-bottom:10px}
+  .kanbo-seg button{padding:10px 14px;min-height:42px}
+  .kanbo-new{min-height:46px;padding:12px 14px}
+  .kanbo-hero{gap:12px;margin-top:14px}
+  .kanbo-copilot{padding:16px;gap:12px}
+  .kanbo-orb{width:92px;height:92px}
+  .kanbo-prompt{padding:6px 6px 6px 12px}
+  .kanbo-prompt input{min-height:44px}
+  .kanbo-prompt button{width:44px;height:44px}
+  .kanbo-read{min-height:44px}
+  .kanbo-capacity{min-height:0;padding:16px}
+  .proj-board{grid-template-columns:1fr;gap:12px}
+  .proj-col{min-height:0;padding:13px}
+  .road-row{grid-template-columns:88px minmax(0,1fr) 48px}
+  .kanbo-inbox-row{flex-wrap:wrap}
+  .kanbo-inbox-row b{flex:1 1 160px;overflow-wrap:anywhere}
+  /* bottom nav: full-width grid, all 6 fit even at 320px */
+  .mobile-nav{left:10px;right:10px;transform:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;max-width:none;border-radius:26px;bottom:calc(10px + env(safe-area-inset-bottom))}
+  .mobile-nav button{min-height:48px;padding:10px 1px;font-size:11.5px;border-radius:20px;white-space:nowrap;overflow:hidden}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));border-radius:18px;padding:13px 16px;width:calc(100vw - 24px);max-width:420px}
+  .data-tools .btn{flex:1 1 140px}
+}
+@media(max-width:430px){
+  .greet h1{font-size:32px}
+  .section-head h2{font-size:24px}
+  .card{padding:15px 14px}
+  .catalog-grid{gap:9px}
+  .exercise-art{height:104px}
+  .kanbo-metrics{grid-template-columns:1fr 1fr}
+}
+@media(max-width:360px){
+  .main{padding-left:10px;padding-right:10px}
+  .greet h1{font-size:29px}
+  .mobile-nav button{font-size:10.5px}
+  .form-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .catalog-grid{grid-template-columns:1fr 1fr}
+  .exercise-actions .btn{flex-basis:48px;font-size:12.5px}
+  .kanbo-railnav button{font-size:11px}
+  .kanbo-seg button{padding:10px 11px}
+  .day-col{min-height:78px}
+}
 </style>
 </head>
 <body>

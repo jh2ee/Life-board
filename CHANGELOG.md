@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — iPhone-first responsive redesign
+- fix: mobile layout rebuilt iPhone-first (320–430px) after lee feedback — full-width 6-column bottom nav that fits at 320px, 16px inputs (no iOS focus zoom), 44–48px touch targets, stacked Quick add, wrapping add-rows so buttons (Dismiss, Repeat weekly, pose controls) no longer clip
+- fix: Today week-at-a-glance shows all 7 days without sideways scroll; heatmaps shrink to card width instead of clipping; exercise catalogue is 2 readable columns on phone (was 4 cramped columns) with search full-width and Add/Form/favorite on one line; muscle map stacks map-over-bars
+- fix: Device sync packet / auto-sync / Device check / Vision board had no layout CSS and rendered as mashed text — now stacked forms and 2-column device tiles; Kanbo rail/metrics/tabs/copilot and the week time-grid (narrower days + snap) fitted to iPhone widths
+- docs: SPEC §1.6 rewritten in the same commit; service worker cache v10
+
 ## 2026-12-22 — design consistency for project board + Glass mode theme option
 - fix: project/Kanbo board keeps the reel composition but now uses only Life-board tokens — cream rail, pink-gradient brand mark, Fraunces titles, Inter 400–800, brown radius-12 buttons, beige segment track, pink-soft→cream→pale-blue Copilot, burgundy capacity card with pink gauge, pink-soft/pale-blue/amber/mint columns, card-token task cards; purple/lavender/black-pill/neo-brutalist styling removed (SPEC §3.14)
 - feat: Glass mode theme option (SPEC §1.5b) — sidebar Appearance switch + mobile ✦ Glass button, persisted in localStorage `life-board-glass`, default on, applied before first paint; frosted translucent sidebar/cards/columns with backdrop blur, bright edge highlight, ambient pink/pale-blue/amber glow and glowing pink active pill, translated from the clevr_ai frosted-glass-sidebar reel frame into the Life-board palette; off restores the flat cream design
