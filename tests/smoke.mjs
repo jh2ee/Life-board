@@ -23,7 +23,7 @@ check(`no duplicate ids (${ids.length} ids)`, dup.length === 0);
 for (const token of ['Life-board', 'view-today', 'view-plan', 'view-health', 'view-growth', 'view-pose',
   'setupCard', 'globalSearch', 'dataHealth', 'manifest.webmanifest', 'prefers-reduced-motion',
   'routineList', 'activeStrength', 'muscleHeatmap', 'prList', 'strengthActivity', 'Superset', 'Warm-up',
-  'BODY_PATHS', 'bodyMap', 'data-body-figure', 'MuscleMap', 'AGPL-3.0']) {
+  'BODY_PATHS', 'bodyMap', 'data-body-figure', 'MuscleMap', 'AGPL-3.0', 'exerciseCatalogCard', 'catalogGrid', 'EXERCISE_CATALOG', 'exerciseArt', 'Original animated guide', 'makeSyncPacket', 'syncChecksum']) {
   check(`contains ${token}`, html.includes(token));
 }
 check('discarded hybrid garden absent', !/softhour|orchard/i.test(html));

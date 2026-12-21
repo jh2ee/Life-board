@@ -33,3 +33,8 @@
 
 ## 2026-12-22 — v2
 - Spec-first redesign from reference frames; export/import, undo delete, habit streaks, readiness hint, pose sessions
+
+## 2026-12-22 — Exercise catalogue
+- Added 41-exercise catalogue with search, muscle/equipment filters, sorting, favorites, and add-to-session.
+- Added original animated SVG form guides for every catalogue exercise (no Gym visual media copied), with cues, tempo, mistakes, and progression notes.
+- Upgraded device sync packet to v4: checksum verification, record counts, clipboard copy/paste import, favorites/custom-exercise merge, last-merge status.

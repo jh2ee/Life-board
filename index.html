@@ -501,6 +501,31 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
 @media(min-width:1021px){.muscle-layout{grid-template-columns:300px 1fr}.body-map-wrap{width:292px}.body-map{width:252px}.muscle-bars{gap:20px}.muscle-bar{font-size:12.5px}.muscle-bar .track{height:12px}}
 
 @media(min-width:1021px){.muscle-layout{align-items:stretch}.body-map{align-self:center}.muscle-bars{height:100%;align-content:space-between}}
+
+/* Exercise catalogue + original animated form guides */
+.catalog-card{grid-column:1/-1}
+.catalog-tools{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin:13px 0}
+.catalog-tools input,.catalog-tools select{width:100%;border:1px solid var(--border);border-radius:11px;padding:10px;background:#fff;min-width:0}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.exercise-card{border:1px solid #eee5d3;background:#fffdf9;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.exercise-art{height:150px;background:linear-gradient(160deg,#f7e8ef,#eef4e8 58%,#d9e7f3);position:relative;overflow:hidden}
+.exercise-art svg{width:100%;height:100%;display:block}
+.exercise-art .art-badge{position:absolute;left:9px;top:9px;background:rgba(255,253,249,.92);border:1px solid var(--border);border-radius:99px;padding:4px 8px;font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.exercise-body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.exercise-body b{font-size:14px}.exercise-meta{font-size:11px;color:var(--muted);line-height:1.45}
+.exercise-actions{display:flex;gap:7px;margin-top:auto}.exercise-actions .btn{flex:1;padding:9px 10px}
+.fav-btn{width:40px;border:1px solid var(--border);background:#fff;border-radius:11px;font-size:17px;color:#b7a58c}.fav-btn.on{color:#cf1f5f;background:#fff0f5;border-color:#f0a6c0}
+.catalog-detail{margin-top:14px;border:1px solid #e8dcc8;background:#fffaf0;border-radius:18px;padding:14px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.catalog-detail .exercise-art{height:280px;border-radius:14px}
+.catalog-detail h4{font-family:Fraunces,Georgia,serif;font-size:28px;margin:2px 0 6px}
+.cue-list{margin:8px 0;padding-left:19px;line-height:1.65;font-size:13px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.detail-grid div{background:#fff;border:1px solid #eee5d3;border-radius:12px;padding:10px;font-size:12px;line-height:1.5}
+.catalog-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px}
+.sync-extra{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.sync-extra textarea{width:100%;min-height:74px;border:1px solid var(--border);border-radius:11px;padding:10px;resize:vertical}
+@media(max-width:1020px){.catalog-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){.catalog-tools{grid-template-columns:1fr 1fr}.catalog-grid{grid-template-columns:1fr 1fr}.catalog-detail{grid-template-columns:1fr}.sync-extra{grid-template-columns:1fr}}
+@media(max-width:520px){.catalog-grid{grid-template-columns:1fr}.exercise-art{height:170px}}
+@media(prefers-reduced-motion:reduce){.exercise-art animate,.exercise-art animateTransform{display:none}}
 </style>
 </head>
 <body>
@@ -737,6 +762,20 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
         <div class="exercise-quick" id="exerciseQuick" aria-label="Quick add exercises"></div>
       </div>
 
+
+      <div class="card strength-card catalog-card" id="exerciseCatalogCard">
+        <div class="card-head"><div><h3>Exercise catalogue</h3><div class="sub">Search, watch the original animated form guide, then add it to your session</div></div><span class="pill-tag" id="catalogCount">0 exercises</span></div>
+        <div class="catalog-tools">
+          <input id="catalogSearch" type="search" placeholder="Search exercise, muscle or equipment…" aria-label="Search exercise catalogue">
+          <select id="catalogMuscle" aria-label="Filter by muscle"><option value="">All muscles</option></select>
+          <select id="catalogEquipment" aria-label="Filter by equipment"><option value="">All equipment</option></select>
+          <select id="catalogSort" aria-label="Sort catalogue"><option value="name">Name A–Z</option><option value="muscle">Muscle</option><option value="level">Beginner first</option><option value="favorite">Favorites first</option></select>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <div id="catalogDetail"></div>
+        <p class="privacy-note">Animated guides are original Life-board SVG illustrations made for this project — no Gym visual GIFs or third-party exercise media are copied. They are form cues, not medical instruction; stop if a movement hurts.</p>
+      </div>
+
       <div class="card strength-card">
         <div class="card-head"><div><h3>Muscle heatmap</h3><div class="sub" id="muscleNote">Working-set volume by muscle</div></div></div>
         <div class="seg muscle-mode" role="group" aria-label="Muscle map mode"><button data-muscle-mode="volume" class="active">Volume</button><button data-muscle-mode="recovery">Recovering</button><button data-muscle-mode="untrained">Untrained</button></div>
@@ -837,6 +876,12 @@ body{background:radial-gradient(900px 500px at 85% -10%,rgba(87,200,255,.20),tra
         <p class="sync-note">Export a packet here, import it on the other device. Logs merge by ID (newer edit wins); you see a conflict preview before anything is applied. No cloud, no account — the file is yours.</p>
         <div class="add-row"><button class="btn" id="syncExport">Export sync packet</button>
         <label class="btn light" style="display:inline-block;cursor:pointer">Import packet<input type="file" id="syncImport" accept="application/json" hidden></label></div>
+        
+        <div class="sync-extra">
+          <textarea id="syncPaste" placeholder="Paste a sync packet from another device…" aria-label="Paste sync packet"></textarea>
+          <div><button class="btn light" id="syncCopy">Copy packet</button> <button class="btn light" id="syncPasteImport">Import pasted packet</button>
+          <p class="sync-note" id="syncStatus">Packet v4 includes a checksum and record counts. Automatic server sync stays off until an account/server and encryption decision is made.</p></div>
+        </div>
         <p class="sync-note" id="syncPreview">Automatic cloud sync needs an account/server decision first — see SPEC §3.4.</p>
       </div>
     </div>
@@ -1104,7 +1149,7 @@ function seedState() {
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || seedState(); }
 catch (e) { S = seedState(); }
-S.v = 2; S.habitLog = S.habitLog || {}; S.poseSessions = S.poseSessions || []; if (!Array.isArray(S.routines)) S.routines = seedRoutines(); if (!Array.isArray(S.strengthSessions)) S.strengthSessions = []; if (!('activeStrength' in S)) S.activeStrength = null;
+S.v = 2; S.habitLog = S.habitLog || {}; S.poseSessions = S.poseSessions || []; if (!Array.isArray(S.routines)) S.routines = seedRoutines(); if (!Array.isArray(S.strengthSessions)) S.strengthSessions = []; if (!('activeStrength' in S)) S.activeStrength = null; S.favoriteExercises=S.favoriteExercises||[]; S.customExercises=S.customExercises||[];
 if (S.habitDate !== todayISO()) { S.habitLog[S.habitDate] = Object.fromEntries(S.habits.map(h=>[h.id,h.value])); } 
 if (S.habitDate !== todayISO()) { S.habits.forEach(h => h.value = 0); S.habitDate = todayISO(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Storage is full — remove a vision photo.'); } };
@@ -1876,6 +1921,107 @@ function strengthPRs() {
   });
   return [...map.values()].sort((a,b) => b.e1rm - a.e1rm);
 }
+
+/* ===== Exercise catalogue: original animated SVG form guides (no Gym visual media) ===== */
+const CATALOG_PATTERNS={
+ squat:{cue:['Brace, hips back and down','Knees track over toes','Drive the floor away'],mistake:'Heels lifting or knees collapsing inward',tempo:'3-1-1'},
+ hinge:{cue:['Soft knees, hips travel back','Keep the load close','Stand by squeezing glutes'],mistake:'Rounding the lower back',tempo:'3-1-1'},
+ press:{cue:['Shoulder blades set','Wrists stacked over elbows','Press in a slight arc'],mistake:'Bouncing or flaring elbows hard',tempo:'2-1-1'},
+ overhead:{cue:['Ribs down, glutes tight','Press until biceps by ears','Lower under control'],mistake:'Arching the lower back',tempo:'2-1-2'},
+ pulldown:{cue:['Chest tall, ribs down','Elbows drive to ribs','Control the stretch'],mistake:'Swinging or shrugging',tempo:'2-1-2'},
+ row:{cue:['Flat back, neck neutral','Pull elbow past torso','Pause, then reach long'],mistake:'Using torso swing',tempo:'2-1-2'},
+ fly:{cue:['Soft elbows, wide arc','Stretch without shrugging','Hug the weight together'],mistake:'Turning it into a press',tempo:'3-1-1'},
+ raise:{cue:['Lead with elbows','Stop near shoulder height','Lower slowly'],mistake:'Swinging from the hips',tempo:'2-1-3'},
+ curl:{cue:['Elbows pinned by ribs','Curl without swinging','Lower to a full stretch'],mistake:'Elbows drifting forward',tempo:'2-1-3'},
+ extension:{cue:['Upper arms still','Extend to a firm lockout','Return under control'],mistake:'Shoulders rolling forward',tempo:'2-1-2'},
+ thrust:{cue:['Chin tucked, ribs down','Push through full feet','Pause with glutes tight'],mistake:'Over-arching at the top',tempo:'2-2-1'},
+ lunge:{cue:['Long step, torso tall','Front knee tracks forward','Push through front foot'],mistake:'Knee collapsing inward',tempo:'2-1-1'},
+ calf:{cue:['Full stretch at bottom','Rise onto big toe','Pause at the top'],mistake:'Bouncing through reps',tempo:'2-2-2'},
+ core:{cue:['Exhale and brace','Move slowly','Keep pelvis quiet'],mistake:'Holding breath or rushing',tempo:'Slow'},
+ carry:{cue:['Stand tall, ribs down','Grip hard, walk steady','Short controlled steps'],mistake:'Leaning away from load',tempo:'Steady'}
+};
+const EXERCISE_CATALOG=[
+ ['Barbell squat','Quads','Glutes · Core','Barbell','squat','Intermediate'],['Goblet squat','Quads','Glutes · Core','Dumbbell','squat','Beginner'],['Leg press','Quads','Glutes','Machine','squat','Beginner'],['Walking lunge','Quads','Glutes · Calves','Dumbbell','lunge','Intermediate'],['Bulgarian split squat','Quads','Glutes','Dumbbell','lunge','Advanced'],
+ ['Romanian deadlift','Hamstrings','Glutes · Back','Barbell','hinge','Intermediate'],['Deadlift','Hamstrings','Glutes · Back','Barbell','hinge','Advanced'],['Lying leg curl','Hamstrings','Calves','Machine','hinge','Beginner'],['Nordic curl assist','Hamstrings','Glutes','Bodyweight','hinge','Advanced'],
+ ['Hip thrust','Glutes','Hamstrings','Barbell','thrust','Intermediate'],['Glute bridge','Glutes','Hamstrings · Core','Bodyweight','thrust','Beginner'],['Cable kickback','Glutes','Hamstrings','Cable','thrust','Beginner'],
+ ['Bench press','Chest','Arms · Shoulders','Barbell','press','Intermediate'],['Incline dumbbell press','Chest','Shoulders · Arms','Dumbbell','press','Intermediate'],['Machine chest press','Chest','Arms','Machine','press','Beginner'],['Push-up','Chest','Arms · Core','Bodyweight','press','Beginner'],['Pec deck fly','Chest','Shoulders','Machine','fly','Beginner'],['Cable fly','Chest','Shoulders','Cable','fly','Intermediate'],
+ ['Lat pulldown','Back','Arms','Cable','pulldown','Beginner'],['Pull-up','Back','Arms · Core','Bodyweight','pulldown','Advanced'],['Seated cable row','Back','Arms','Cable','row','Beginner'],['Chest-supported row','Back','Arms','Machine','row','Beginner'],['One-arm dumbbell row','Back','Arms · Core','Dumbbell','row','Intermediate'],['Straight-arm pulldown','Back','Core','Cable','pulldown','Intermediate'],
+ ['Shoulder press','Shoulders','Arms','Dumbbell','overhead','Intermediate'],['Machine shoulder press','Shoulders','Arms','Machine','overhead','Beginner'],['Lateral raise','Shoulders','Arms','Dumbbell','raise','Beginner'],['Cable lateral raise','Shoulders','Arms','Cable','raise','Intermediate'],['Rear-delt fly','Shoulders','Back','Machine','fly','Beginner'],
+ ['Cable curl','Arms','Back','Cable','curl','Beginner'],['Incline dumbbell curl','Arms','Shoulders','Dumbbell','curl','Intermediate'],['Hammer curl','Arms','Back','Dumbbell','curl','Beginner'],['Triceps pushdown','Arms','Shoulders','Cable','extension','Beginner'],['Overhead cable extension','Arms','Core','Cable','extension','Intermediate'],['Dip','Arms','Chest · Shoulders','Bodyweight','press','Advanced'],
+ ['Standing calf raise','Calves','Quads','Machine','calf','Beginner'],['Seated calf raise','Calves','Hamstrings','Machine','calf','Beginner'],['Dead bug','Core','Glutes','Bodyweight','core','Beginner'],['Cable crunch','Core','Arms','Cable','core','Intermediate'],['Plank','Core','Shoulders · Glutes','Bodyweight','core','Beginner'],['Farmer carry','Core','Arms · Back','Dumbbell','carry','Beginner']
+].map(([name,muscle,secondary,equipment,pattern,level])=>({id:'cat-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,muscle,secondary,equipment,pattern,level,...CATALOG_PATTERNS[pattern]}));
+let catalogSelected=EXERCISE_CATALOG[0].id;
+function catalogAll(){return [...EXERCISE_CATALOG,...(S.customExercises||[])];}
+function posePoints(pattern){
+ const P={
+  squat:[[150,38],[150,82],[118,62],[182,62],[132,124],[168,124],[122,158],[178,158]],
+  hinge:[[132,42],[150,84],[122,116],[178,116],[138,126],[162,126],[132,160],[168,160]],
+  press:[[150,42],[150,88],[112,72],[188,72],[136,128],[164,128],[128,160],[172,160]],
+  overhead:[[150,42],[150,88],[116,38],[184,38],[138,128],[162,128],[130,160],[170,160]],
+  pulldown:[[150,44],[150,90],[112,42],[188,42],[136,128],[164,128],[128,160],[172,160]],
+  row:[[132,46],[150,88],[116,104],[184,104],[136,128],[164,128],[126,160],[174,160]],
+  fly:[[150,42],[150,88],[104,70],[196,70],[136,128],[164,128],[128,160],[172,160]],
+  raise:[[150,42],[150,88],[104,82],[196,82],[136,128],[164,128],[128,160],[172,160]],
+  curl:[[150,42],[150,88],[122,78],[178,78],[136,128],[164,128],[128,160],[172,160]],
+  extension:[[150,42],[150,88],[124,112],[176,112],[136,128],[164,128],[128,160],[172,160]],
+  thrust:[[132,58],[154,92],[118,82],[188,82],[126,122],[174,122],[116,158],[184,158]],
+  lunge:[[150,38],[150,84],[120,70],[180,70],[118,122],[182,128],[104,160],[198,158]],
+  calf:[[150,34],[150,80],[120,66],[180,66],[136,122],[164,122],[130,156],[170,156]],
+  core:[[118,62],[158,92],[102,104],[178,72],[132,126],[176,126],[112,158],[196,158]],
+  carry:[[150,38],[150,84],[116,112],[184,112],[134,126],[166,126],[120,160],[180,160]]};
+ const end={
+  squat:[[150,62],[150,104],[116,88],[184,88],[116,132],[184,132],[116,160],[184,160]],
+  hinge:[[112,58],[150,88],[120,132],[180,132],[138,128],[162,128],[132,160],[168,160]],
+  press:[[150,42],[150,88],[126,52],[174,52],[136,128],[164,128],[128,160],[172,160]],
+  overhead:[[150,42],[150,88],[128,24],[172,24],[138,128],[162,128],[130,160],[170,160]],
+  pulldown:[[150,44],[150,90],[124,82],[176,82],[136,128],[164,128],[128,160],[172,160]],
+  row:[[132,46],[150,88],[128,76],[172,76],[136,128],[164,128],[126,160],[174,160]],
+  fly:[[150,42],[150,88],[136,66],[164,66],[136,128],[164,128],[128,160],[172,160]],
+  raise:[[150,42],[150,88],[104,58],[196,58],[136,128],[164,128],[128,160],[172,160]],
+  curl:[[150,42],[150,88],[130,58],[170,58],[136,128],[164,128],[128,160],[172,160]],
+  extension:[[150,42],[150,88],[118,92],[182,92],[136,128],[164,128],[128,160],[172,160]],
+  thrust:[[138,44],[154,84],[116,66],[190,66],[122,116],[178,116],[112,158],[188,158]],
+  lunge:[[150,58],[150,100],[118,88],[182,88],[112,134],[188,136],[100,160],[202,158]],
+  calf:[[150,28],[150,74],[120,60],[180,60],[136,116],[164,116],[130,150],[170,150]],
+  core:[[128,52],[158,92],[96,88],[184,58],[126,120],[182,120],[106,158],[202,158]],
+  carry:[[150,38],[150,84],[112,108],[188,108],[128,126],[172,126],[112,160],[188,160]]};
+ return [P[pattern]||P.press,end[pattern]||end.press];
+}
+function exerciseArt(ex){
+ const [a,b]=posePoints(ex.pattern), dur='2.4s';
+ const line=(i,j,w=9,color='#211309')=>`<line x1="${a[i][0]}" y1="${a[i][1]}" x2="${a[j][0]}" y2="${a[j][1]}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"><animate attributeName="x1" values="${a[i][0]};${b[i][0]};${a[i][0]}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="y1" values="${a[i][1]};${b[i][1]};${a[i][1]}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="x2" values="${a[j][0]};${b[j][0]};${a[j][0]}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="y2" values="${a[j][1]};${b[j][1]};${a[j][1]}" dur="${dur}" repeatCount="indefinite"/></line>`;
+ const equip=ex.equipment==='Barbell'?`<g stroke="#6d1230" stroke-width="7" stroke-linecap="round"><line x1="72" y1="58" x2="228" y2="58"><animate attributeName="y1" values="58;42;58" dur="${dur}" repeatCount="indefinite"/><animate attributeName="y2" values="58;42;58" dur="${dur}" repeatCount="indefinite"/></line><line x1="82" y1="38" x2="82" y2="78"/><line x1="218" y1="38" x2="218" y2="78"/></g>`:
+  ex.equipment==='Cable'?`<path d="M238 18 V150 M238 34 L188 70" stroke="#27573a" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="226" y="142" width="24" height="22" rx="4" fill="#173d2a"/>`:
+  ex.equipment==='Machine'?`<path d="M54 164 V54 H96 M246 164 V54 H204" stroke="#7d6e5c" stroke-width="7" fill="none" stroke-linecap="round"/>`:
+  ex.equipment==='Dumbbell'?`<g fill="#c85a1e"><circle cx="112" cy="76" r="13"><animate attributeName="cy" values="76;58;76" dur="${dur}" repeatCount="indefinite"/></circle><circle cx="188" cy="76" r="13"><animate attributeName="cy" values="76;58;76" dur="${dur}" repeatCount="indefinite"/></circle></g>`:'';
+ const ghost=[[0,1],[1,4],[1,5],[4,6],[5,7],[0,2],[0,3]].map(([i,j])=>`<line x1="${b[i][0]}" y1="${b[i][1]}" x2="${b[j][0]}" y2="${b[j][1]}" stroke="#cf1f5f" stroke-width="7" stroke-linecap="round" opacity=".16"/>`).join('');
+ const torsoA=`M${a[0][0]-17} ${a[0][1]+2} L${a[0][0]+17} ${a[0][1]+2} L${a[1][0]+13} ${a[1][1]+8} L${a[1][0]-13} ${a[1][1]+8} Z`;
+ const torsoB=`M${b[0][0]-17} ${b[0][1]+2} L${b[0][0]+17} ${b[0][1]+2} L${b[1][0]+13} ${b[1][1]+8} L${b[1][0]-13} ${b[1][1]+8} Z`;
+ const glow={Chest:[150,62],Back:[150,64],Shoulders:[150,48],Arms:[126,76],Core:[150,84],Quads:[142,122],Glutes:[150,104],Hamstrings:[142,126],Calves:[140,146]}[ex.muscle]||[150,70];
+ return `<svg viewBox="0 0 300 180" role="img" aria-label="Animated ${esc(ex.name)} form guide"><circle cx="248" cy="34" r="20" fill="#f5e3c2"/><path d="M0 164 Q80 148 150 162 T300 158 V180 H0Z" fill="#d7ecdd"/><ellipse cx="150" cy="166" rx="72" ry="7" fill="#211309" opacity=".12"/>${equip}${ghost}${line(1,4,13,'#3a2415')}${line(1,5,13,'#3a2415')}${line(4,6,11,'#3a2415')}${line(5,7,11,'#3a2415')}<path d="${torsoA}" fill="#173d2a"><animate attributeName="d" values="${torsoA};${torsoB};${torsoA}" dur="${dur}" repeatCount="indefinite"/></path><circle cx="${glow[0]}" cy="${glow[1]}" r="17" fill="#cf1f5f" opacity=".28"><animate attributeName="r" values="14;20;14" dur="${dur}" repeatCount="indefinite"/></circle>${line(0,2,11,'#6d1230')}${line(0,3,11,'#6d1230')}<circle cx="${a[6][0]}" cy="${a[6][1]}" r="7" fill="#f0a6c0"/><circle cx="${a[7][0]}" cy="${a[7][1]}" r="7" fill="#f0a6c0"/><circle cx="${a[0][0]}" cy="${a[0][1]-18}" r="15" fill="#f3c6a5" stroke="#211309" stroke-width="4"><animate attributeName="cx" values="${a[0][0]};${b[0][0]};${a[0][0]}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="cy" values="${a[0][1]-18};${b[0][1]-18};${a[0][1]-18}" dur="${dur}" repeatCount="indefinite"/></circle><path d="M28 164 H272" stroke="#211309" stroke-width="4" stroke-linecap="round" opacity=".25"/></svg>`;
+}
+function renderCatalog(){
+ const grid=$('#catalogGrid'); if(!grid)return;
+ const q=($('#catalogSearch').value||'').toLowerCase(), mus=$('#catalogMuscle').value, eq=$('#catalogEquipment').value, sort=$('#catalogSort').value;
+ const favs=new Set(S.favoriteExercises||[]), levelRank={Beginner:0,Intermediate:1,Advanced:2};
+ let list=catalogAll().filter(ex=>(!mus||ex.muscle===mus)&&(!eq||ex.equipment===eq)&&(!q||`${ex.name} ${ex.muscle} ${ex.secondary} ${ex.equipment}`.toLowerCase().includes(q)));
+ list.sort((a,b)=>sort==='muscle'?a.muscle.localeCompare(b.muscle)||a.name.localeCompare(b.name):sort==='level'?levelRank[a.level]-levelRank[b.level]||a.name.localeCompare(b.name):sort==='favorite'?(favs.has(b.id)-favs.has(a.id))||a.name.localeCompare(b.name):a.name.localeCompare(b.name));
+ $('#catalogCount').textContent=list.length+' / '+catalogAll().length+' exercises';
+ grid.innerHTML=list.length?list.map(ex=>`<article class="exercise-card"><div class="exercise-art"><span class="art-badge">${esc(ex.equipment)} · animated</span>${exerciseArt(ex)}</div><div class="exercise-body"><b>${esc(ex.name)}</b><div class="exercise-meta">${esc(ex.muscle)} · ${esc(ex.secondary)}<br>${esc(ex.level)} · tempo ${esc(ex.tempo)}</div><div class="exercise-actions"><button class="btn" data-catalog-add="${ex.id}">Add</button><button class="btn light" data-catalog-view="${ex.id}">Form</button><button class="fav-btn ${favs.has(ex.id)?'on':''}" data-catalog-fav="${ex.id}" aria-label="Favorite ${esc(ex.name)}" aria-pressed="${favs.has(ex.id)}">♥</button></div></div></article>`).join(''):'<div class="catalog-empty">No exercises match. Clear the search or filters.</div>';
+ const ex=catalogAll().find(x=>x.id===catalogSelected)||list[0]||catalogAll()[0]; catalogSelected=ex.id;
+ $('#catalogDetail').innerHTML=`<div class="catalog-detail"><div class="exercise-art"><span class="art-badge">Original animated guide</span>${exerciseArt(ex)}</div><div><div class="eyebrow">${esc(ex.muscle)} · ${esc(ex.equipment)} · ${esc(ex.level)}</div><h4>${esc(ex.name)}</h4><div class="exercise-meta">Primary: ${esc(ex.muscle)} · Also works: ${esc(ex.secondary)}</div><ol class="cue-list">${ex.cue.map(c=>`<li>${esc(c)}</li>`).join('')}</ol><div class="detail-grid"><div><b>Tempo</b><br>${esc(ex.tempo)} (lower-pause-lift)</div><div><b>Watch out</b><br>${esc(ex.mistake)}</div><div><b>Start</b><br>Warm-up set, then 2–4 working sets</div><div><b>Progress</b><br>Add reps first, then the smallest load jump</div></div><div class="add-row"><button class="btn hot" data-catalog-add="${ex.id}">Add ${esc(ex.name)} to session</button></div></div></div>`;
+ $$('[data-catalog-add]').forEach(b=>b.onclick=()=>{const item=catalogAll().find(x=>x.id===b.dataset.catalogAdd); if(item)addStrengthExercise(item.name,item.muscle,$('#strengthGroup').value);});
+ $$('[data-catalog-view]').forEach(b=>b.onclick=()=>{catalogSelected=b.dataset.catalogView;renderCatalog();$('#catalogDetail').scrollIntoView({behavior:'smooth',block:'nearest'});});
+ $$('[data-catalog-fav]').forEach(b=>b.onclick=()=>{S.favoriteExercises=S.favoriteExercises||[];const id=b.dataset.catalogFav;S.favoriteExercises=S.favoriteExercises.includes(id)?S.favoriteExercises.filter(x=>x!==id):[...S.favoriteExercises,id];save();renderCatalog();});
+}
+function initCatalog(){
+ const mus=$('#catalogMuscle'),eq=$('#catalogEquipment'); if(!mus)return;
+ mus.innerHTML='<option value="">All muscles</option>'+MUSCLES.map(m=>`<option>${m}</option>`).join('');
+ eq.innerHTML='<option value="">All equipment</option>'+[...new Set(catalogAll().map(x=>x.equipment))].sort().map(m=>`<option>${m}</option>`).join('');
+ ['catalogSearch','catalogMuscle','catalogEquipment','catalogSort'].forEach(id=>$('#'+id).addEventListener('input',renderCatalog));
+ renderCatalog();
+}
+
 function renderStrength() {
   const routineList = $('#routineList'); if (!routineList) return;
   $('#routineCount').textContent = S.routines.length + (S.routines.length === 1 ? ' routine' : ' routines');
@@ -1930,6 +2076,7 @@ function renderStrength() {
     $('#strengthFinish').onclick = finishStrengthSession;
   }
 
+  renderCatalog();
   $('#exerciseQuick').innerHTML = EXERCISE_LIBRARY.map(([name,muscle]) => `<button data-quick-ex="${esc(name)}" data-quick-muscle="${muscle}">+ ${esc(name)}</button>`).join('');
   $$('[data-quick-ex]').forEach(b => b.onclick = () => addStrengthExercise(b.dataset.quickEx, b.dataset.quickMuscle, $('#strengthGroup').value));
 
@@ -2025,7 +2172,7 @@ function renderAll() {
   if ($('#view-health').classList.contains('active')) drawWeightChart();
 }
 ['#woDate','#bodyDate','#sleepDate'].forEach(id => $(id).value = todayISO());
-renderAll(); renderTimer(); save();
+initCatalog(); renderAll(); renderTimer(); save();
 </script>
 <script>
 'use strict';
@@ -2152,9 +2299,34 @@ function deviceId() {
   if (!id) { id = uid() + uid(); localStorage.setItem('lee-health-device-id', id); }
   return id;
 }
+
+function syncChecksum(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');}
+function syncCounts(d){return Object.fromEntries(['routines','strengthSessions','workouts','meals','body','sleep','plan','habits','poseSessions','customExercises'].map(k=>[k,(d[k]||[]).length]));}
+function makeSyncPacket(){const data=JSON.parse(JSON.stringify(S));const body=JSON.stringify(data);return {kind:'health-studio-sync',v:4,deviceId:deviceId(),exportedAt:new Date().toISOString(),counts:syncCounts(data),checksum:syncChecksum(body),data};}
+async function importSyncPacket(packet){
+ const prev=document.querySelector('#syncPreview');
+ if(!packet||packet.kind!=='health-studio-sync'||!packet.data)throw new Error('bad packet');
+ if(packet.checksum&&packet.checksum!==syncChecksum(JSON.stringify(packet.data)))throw new Error('checksum');
+ const d=packet.data;
+ const lists=['priorities','habits','plan','workouts','meals','body','sleep','challenges','tiny','poseSessions','routines','strengthSessions','customExercises'];
+ let added=0,updated=0;const merged={};
+ lists.forEach(k=>{const r=mergeById(S[k],d[k]);merged[k]=r.list;added+=r.added;updated+=r.updated;});
+ const conflicts=['steps','journal','habitLog'].reduce((n,k)=>n+Object.keys(d[k]||{}).filter(key=>S[k]&&S[k][key]!==undefined&&JSON.stringify(S[k][key])!==JSON.stringify(d[k][key])).length,0);
+ const favAdded=(d.favoriteExercises||[]).filter(id=>!(S.favoriteExercises||[]).includes(id)).length;
+ if(!confirm(`Sync packet v${packet.v||'?'} from ${packet.exportedAt||'another device'}: ${added} new, ${updated} updated, ${favAdded} favorites, ${conflicts} date conflicts (incoming wins). Goals/energy will be replaced. Apply?`)){prev.textContent='Import cancelled — nothing changed.';return;}
+ lists.forEach(k=>S[k]=merged[k]);
+ ['steps','journal','habitLog'].forEach(k=>S[k]=Object.assign({},S[k],d[k]||{}));
+ S.favoriteExercises=[...new Set([...(S.favoriteExercises||[]),...(d.favoriteExercises||[])])];
+ if(d.goals)S.goals=d.goals; if(typeof d.energy==='number')S.energy=d.energy;
+ localStorage.setItem('lee-health-last-sync',new Date().toISOString());
+ save();renderAll();renderWeeklyReport();
+ prev.textContent=`Merged: ${added} new, ${updated} updated, ${favAdded} favorites, ${conflicts} conflicts resolved to incoming. Checksum verified.`;
+ const st=document.querySelector('#syncStatus'); if(st)st.textContent='Last merged '+new Date().toLocaleString()+'. Automatic server sync stays off until an account/server and encryption decision is made.';
+ toast('Sync packet merged.');
+}
 const syncExportBtn = document.querySelector('#syncExport');
 if (syncExportBtn) syncExportBtn.onclick = () => {
-  const packet = { kind: 'health-studio-sync', v: 3, deviceId: deviceId(), exportedAt: new Date().toISOString(), data: S };
+  const packet = makeSyncPacket();
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(packet)], { type: 'application/json' }));
   a.download = 'health-sync-' + todayISO() + '.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -2173,29 +2345,14 @@ function mergeById(local, incoming) {
 }
 const syncImportInput = document.querySelector('#syncImport');
 if (syncImportInput) syncImportInput.addEventListener('change', async e => {
-  const file = e.target.files[0]; if (!file) return;
-  const prev = document.querySelector('#syncPreview');
-  try {
-    const packet = JSON.parse(await file.text());
-    if (packet.kind !== 'health-studio-sync' || !packet.data) throw new Error('bad packet');
-    const d = packet.data;
-    const lists = ['priorities','habits','plan','workouts','meals','body','sleep','challenges','tiny','poseSessions','routines','strengthSessions'];
-    let added = 0, updated = 0; const merged = {};
-    lists.forEach(k => { const r = mergeById(S[k], d[k]); merged[k] = r.list; added += r.added; updated += r.updated; });
-    const conflicts = ['steps','journal','habitLog'].reduce((n, k) =>
-      n + Object.keys(d[k] || {}).filter(key => S[k] && S[k][key] !== undefined && JSON.stringify(S[k][key]) !== JSON.stringify(d[k][key])).length, 0);
-    if (!confirm(`Sync packet from ${packet.exportedAt || 'another device'}: ${added} new, ${updated} updated, ${conflicts} date conflicts (incoming wins). Goals/energy will be replaced. Apply?`)) {
-      prev.textContent = 'Import cancelled — nothing changed.'; return;
-    }
-    lists.forEach(k => S[k] = merged[k]);
-    ['steps','journal','habitLog'].forEach(k => S[k] = Object.assign({}, S[k], d[k] || {}));
-    if (d.goals) S.goals = d.goals;
-    if (typeof d.energy === 'number') S.energy = d.energy;
-    save(); renderAll(); renderWeeklyReport();
-    prev.textContent = `Merged: ${added} new, ${updated} updated, ${conflicts} conflicts resolved to incoming.`;
-    toast('Sync packet merged.');
-  } catch { prev.textContent = 'That file is not a valid sync packet.'; }
+  const file=e.target.files[0]; if(!file)return;
+  try{await importSyncPacket(JSON.parse(await file.text()));}
+  catch(err){document.querySelector('#syncPreview').textContent=err.message==='checksum'?'Packet checksum failed — file may be damaged or edited. Nothing changed.':'That file is not a valid sync packet.';}
 });
+const syncCopyBtn=document.querySelector('#syncCopy');
+if(syncCopyBtn)syncCopyBtn.onclick=async()=>{const text=JSON.stringify(makeSyncPacket());try{await navigator.clipboard.writeText(text);toast('Sync packet copied.');}catch{document.querySelector('#syncPaste').value=text;toast('Packet placed in the box — copy it manually.');}};
+const syncPasteBtn=document.querySelector('#syncPasteImport');
+if(syncPasteBtn)syncPasteBtn.onclick=async()=>{try{await importSyncPacket(JSON.parse(document.querySelector('#syncPaste').value));}catch(err){document.querySelector('#syncPreview').textContent=err.message==='checksum'?'Packet checksum failed — nothing changed.':'Pasted text is not a valid sync packet.';}};
 
 /* ---------- Weekly report ---------- */
 function weekStats(offsetWeeks) {

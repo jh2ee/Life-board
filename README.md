@@ -57,3 +57,5 @@ Melih Colpan under MIT — male/female × front/back, mapped to nine muscle
 groups). No server/API connection; data stays in the browser. openGym's
 exercise photos/animations are Gym visual-licensed for openGym only and are
 **not** included. See SPEC.md §3.8 for the full integration/license note.
+
+- Exercise catalogue: 41 exercises with original animated SVG form guides, search/filters/favorites, and add-to-session. No Gym visual media is copied.
